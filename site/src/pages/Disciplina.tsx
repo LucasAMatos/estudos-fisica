@@ -1,0 +1,59 @@
+import { Link, useParams } from 'react-router-dom'
+import { disciplinaPorCodigo } from '../data/grade'
+
+export default function Disciplina() {
+  const { codigo } = useParams()
+  const ocorrencias = codigo ? disciplinaPorCodigo(codigo) : []
+
+  if (ocorrencias.length === 0) {
+    return (
+      <>
+        <h1>Disciplina não encontrada</h1>
+        <p>
+          Não achamos <code>{codigo}</code> na grade. <Link to="/grade">Veja a grade completa</Link>.
+        </p>
+      </>
+    )
+  }
+
+  const { disciplina } = ocorrencias[0]
+
+  return (
+    <>
+      <p className="breadcrumb">
+        <Link to="/grade">Grade</Link> / {disciplina.codigo}
+      </p>
+      <div className="page-head">
+        <h1>{disciplina.nome}</h1>
+        <div className="curso-meta">
+          <span className="chip">{disciplina.codigo}</span>
+          <span className="chip">{disciplina.ch} h</span>
+          {disciplina.oferta && <span className="chip">{disciplina.oferta}</span>}
+          {disciplina.prereq && <span className="chip">Pré-requisito: {disciplina.prereq}</span>}
+        </div>
+      </div>
+
+      <p className="muted">
+        Aparece em:{' '}
+        {ocorrencias.map((o, i) => (
+          <span key={`${o.curso}-${o.ano}`}>
+            {i > 0 && ', '}
+            {o.cursoNome} ({o.ano})
+          </span>
+        ))}
+      </p>
+
+      <section className="section">
+        <h2>Conteúdo</h2>
+        <div className="em-construcao">
+          <p>
+            <strong>Em construção.</strong> Esta página vai seguir o template do projeto: o que é a
+            disciplina, pré-requisitos de verdade, o que costuma cair, material, onde quebrar a cara e
+            laboratório (quando houver).
+          </p>
+          <p className="muted">Tem algo para contribuir? Abra uma issue no GitHub.</p>
+        </div>
+      </section>
+    </>
+  )
+}

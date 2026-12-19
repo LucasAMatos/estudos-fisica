@@ -1,0 +1,62 @@
+import { useEffect } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import Home from './pages/Home'
+import Grade from './pages/Grade'
+import Disciplina from './pages/Disciplina'
+import Tom from './pages/Tom'
+import NotFound from './pages/NotFound'
+
+function useTitle(title: string) {
+  useEffect(() => {
+    document.title = title ? `${title} · estudos-física` : 'estudos-física'
+  }, [title])
+}
+
+export default function App() {
+  const location = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const titles: Record<string, string> = { '/': '', '/tom': 'Guia de tom' }
+    const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
+    if (t) document.title = `${t} · estudos-física`
+    else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
+    else document.title = 'estudos-física'
+  }, [location.pathname])
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="container header-inner">
+          <Link to="/" className="brand">
+            <span className="brand-mark">⚛</span> estudos-física
+          </Link>
+          <nav className="nav">
+            <NavLink to="/" end>Início</NavLink>
+            <NavLink to="/grade">Grade</NavLink>
+            <NavLink to="/tom">Tom</NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/grade" element={<Grade />} />
+          <Route path="/grade/:curso" element={<Grade />} />
+          <Route path="/disciplina/:codigo" element={<Disciplina />} />
+          <Route path="/tom" element={<Tom />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <span>UEL · Curso de Física</span>
+          <span>
+            Conteúdo aberto sob licença MIT · <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+  )
+}

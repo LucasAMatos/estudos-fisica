@@ -2,6 +2,8 @@
 
 Material de apoio para estudantes de Física.
 
+**Site:** https://en.peeoh.workers.dev
+
 ## O que é
 
 Um site para concentrar o conteúdo que um estudante de Física precisa durante o curso: ementas, notas de aula, exercícios, referências e orientações de estudo.
@@ -22,29 +24,45 @@ Mentor informal: fala de estudante para estudante, direto ao ponto, honesto sobr
 
 ## Estrutura
 
-Conteúdo organizado **por disciplina**, em Markdown puro:
-
 ```
 estudos-fisica/
 ├── README.md
-└── docs/
-    ├── index.md
-    ├── guia-de-tom.md
-    └── disciplinas/
-        └── _template.md
+├── LICENSE
+├── docs/                  # conteúdo (fonte da verdade, em Markdown)
+│   ├── index.md
+│   ├── guia-de-tom.md
+│   ├── grade-curricular.md
+│   └── disciplinas/
+│       └── _template.md
+└── site/                  # SPA (Vite + React + TypeScript)
+    ├── scripts/
+    │   └── build-grade.mjs   # markdown da grade -> grade.json
+    ├── src/
+    └── wrangler.jsonc       # deploy no Cloudflare Workers
 ```
 
 ## Stack
 
-Site estático gerado a partir de Markdown. O gerador (MkDocs, Docusaurus ou VitePress) ainda será escolhido.
+- **Conteúdo:** Markdown em `docs/`.
+- **Site:** SPA em Vite + React + TypeScript (`site/`), lendo o Markdown em build.
+- **Deploy:** Cloudflare Workers com assets estáticos.
+
+```bash
+cd site
+npm install
+npm run dev      # desenvolvimento local
+npm run deploy   # build + deploy no Cloudflare
+```
 
 ## Próximos passos
 
 - [x] Definir o tom e a identidade do projeto
 - [x] Definir a organização do conteúdo
 - [x] Mapear a grade curricular do curso
-- [ ] Escolher o gerador de site estático
-- [ ] Preencher a primeira disciplina
+- [x] Publicar o MVP do site (grade navegável por disciplina)
+- [ ] Preencher as páginas de disciplina
+- [ ] Domínio próprio (opcional)
+- [ ] App (futuro)
 
 ## Licença
 

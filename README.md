@@ -42,7 +42,7 @@ Site estático gerado a partir de Markdown. O gerador (MkDocs, Docusaurus ou Vit
 
 - [x] Definir o tom e a identidade do projeto
 - [x] Definir a organização do conteúdo
-- [ ] Mapear a grade curricular do curso
+- [x] Mapear a grade curricular do curso
 - [ ] Escolher o gerador de site estático
 - [ ] Preencher a primeira disciplina
 

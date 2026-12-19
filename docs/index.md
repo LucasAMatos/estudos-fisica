@@ -12,6 +12,7 @@ Este site reúne, por disciplina, o que um estudante realmente precisa: ementa, 
 ## Comece por aqui
 
 - [Guia de tom](guia-de-tom.md) — como escrevemos o conteúdo (útil se você quiser contribuir).
+- [Grade curricular](grade-curricular.md) — todas as disciplinas dos cursos de Física da UEL.
 - [`disciplinas/`](disciplinas/) — as páginas de cada matéria.
 
 ---

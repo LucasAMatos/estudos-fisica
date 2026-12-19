@@ -54,6 +54,13 @@ npm run dev      # desenvolvimento local
 npm run deploy   # build + deploy no Cloudflare
 ```
 
+Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com o SHA publicado, então nada é re-publicado sem mudança.
+
+Para ativar, configure os secrets do repositório (Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN` — API token da Cloudflare com permissão de Workers
+- `CLOUDFLARE_ACCOUNT_ID`
+
 ## Próximos passos
 
 - [x] Definir o tom e a identidade do projeto

@@ -6,7 +6,7 @@
   "scripts": {
     "grade": "node scripts/build-grade.mjs",
     "dev": "npm run grade && vite",
-    "build": "npm run grade && vite build",
+    "build": "npm run grade && vite build && node scripts/write-version.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy"
   },

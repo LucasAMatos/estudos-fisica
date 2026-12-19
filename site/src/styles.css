@@ -6,6 +6,13 @@
   --line: #e7e4db;
   --accent: #3538a8;
   --accent-soft: #ececf8;
+  --on-accent: #ffffff;
+  --req: #b45309;
+  --req-bg: #fef3c7;
+  --req-ink: #3f2a08;
+  --unl: #047857;
+  --unl-bg: #d1fae5;
+  --unl-ink: #053b2e;
   --radius: 12px;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
@@ -21,6 +28,13 @@
     --line: #2b2b33;
     --accent: #9d9dff;
     --accent-soft: #24243a;
+    --on-accent: #121216;
+    --req: #fbbf24;
+    --req-bg: #2e2410;
+    --req-ink: #fde68a;
+    --unl: #34d399;
+    --unl-bg: #0f2a24;
+    --unl-ink: #a7f3d0;
   }
 }
 
@@ -259,12 +273,12 @@ h3 {
 .tab.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 @media (prefers-color-scheme: dark) {
   .tab.active {
-    color: #121216;
+    color: var(--on-accent);
   }
 }
 
@@ -426,4 +440,202 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+/* fluxograma */
+.fluxo-legend {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.fluxo-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.req { background: var(--req); }
+.dot.selected { background: var(--accent); }
+.dot.unl { background: var(--unl); }
+
+.fluxo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .fluxo-layout { grid-template-columns: 1fr; }
+}
+
+.fluxo-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fluxo-canvas {
+  position: relative;
+  padding: 1rem;
+  min-width: 880px;
+}
+
+.fluxo-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fluxo-edge {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+
+.fluxo-edge.hl { stroke: var(--accent); stroke-width: 2; }
+.fluxo-edge.dim { opacity: 0.12; }
+
+.fluxo-cols {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(160px, 1fr));
+  gap: 0.9rem;
+}
+
+.fluxo-col h3 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.fluxo-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.12s, background 0.12s, opacity 0.12s, transform 0.12s;
+}
+
+.fluxo-node .code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--accent);
+}
+
+.fluxo-node:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.fluxo-node.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.fluxo-node.selected .code { color: var(--on-accent); }
+
+.fluxo-node.req {
+  background: var(--req-bg);
+  border-color: var(--req);
+  color: var(--req-ink);
+}
+
+.fluxo-node.req .code { color: var(--req); }
+
+.fluxo-node.unl {
+  background: var(--unl-bg);
+  border-color: var(--unl);
+  color: var(--unl-ink);
+}
+
+.fluxo-node.unl .code { color: var(--unl); }
+
+.fluxo-node.dim { opacity: 0.3; }
+
+.fluxo-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+  position: sticky;
+  top: 4.5rem;
+}
+
+@media (max-width: 900px) {
+  .fluxo-panel { position: static; }
+}
+
+.fluxo-panel h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1.1rem 0 0.4rem;
+}
+
+.fluxo-panel .eyebrow { margin-bottom: 0.25rem; }
+
+.fluxo-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fluxo-panel li a {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.fluxo-clear {
+  margin-top: 1.25rem;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.fluxo-clear:hover {
+  border-color: var(--accent);
+  color: var(--ink);
 }

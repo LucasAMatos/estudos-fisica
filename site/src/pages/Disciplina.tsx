@@ -29,7 +29,19 @@ export default function Disciplina() {
           <span className="chip">{disciplina.codigo}</span>
           <span className="chip">{disciplina.ch} h</span>
           {disciplina.oferta && <span className="chip">{disciplina.oferta}</span>}
-          {disciplina.prereq && <span className="chip">Pré-requisito: {disciplina.prereq}</span>}
+          {disciplina.prereq && (
+            <span className="chip">
+              Pré-requisito:{' '}
+              {disciplina.prereqCodes?.length
+                ? disciplina.prereqCodes.map((c, i) => (
+                    <span key={c}>
+                      {i > 0 && ', '}
+                      <Link to={`/disciplina/${c}`}>{c}</Link>
+                    </span>
+                  ))
+                : disciplina.prereq}
+            </span>
+          )}
         </div>
       </div>
 

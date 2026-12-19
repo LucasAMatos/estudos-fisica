@@ -62,7 +62,14 @@ for (const line of lines) {
     oferta,
     ch: Number(ch) || 0,
     prereq: prereq ? normalize(prereq) : null,
+    prereqCodes: [],
   })
+}
+
+// Resolve os pré-requisitos (que vêm como nomes) para códigos de disciplina.
+for (const cursoId of Object.keys(cursos)) {
+  const todas = cursos[cursoId].flatMap((a) => a.disciplinas)
+  for (const d of todas) d.prereqCodes = resolvePrereqCodes(d.prereq, todas)
 }
 
 const data = { meta, cursos }
@@ -77,4 +84,45 @@ function splitRow(line) {
   const cells = t.slice(1, -1).split('|').map((c) => c.trim())
   if (cells.every((c) => /^:?-{3,}:?$/.test(c))) return null // linha separadora
   return cells
+}
+
+const STOPWORDS = new Set(['E', 'DE', 'DA', 'DO', 'DAS', 'DOS', 'A', 'O', 'AS', 'OS', 'À', 'AO', 'EM', 'NA', 'NO', 'PARA'])
+
+function norm(s) {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function resolvePrereqCodes(raw, disciplinas) {
+  if (!raw) return []
+  if (/INTEGRALIZAD/i.test(norm(raw))) return []
+
+  const tokens = raw
+    .split(/\s+e\s+/i)
+    .map((t) => t.replace(/[.…]+$/, '').trim())
+    .filter(Boolean)
+
+  const codes = []
+  for (const token of tokens) {
+    const t = norm(token)
+    if (!t || /^\d+[ºo]?$/.test(t)) continue
+
+    let match = disciplinas.find((d) => norm(d.nome) === t)
+    if (!match) match = disciplinas.find((d) => norm(d.nome).startsWith(t))
+    if (!match) {
+      const words = t.split(' ').filter((w) => w.length > 1 || /^[IVX]+$/.test(w))
+      if (words.length) {
+        match = disciplinas.find((d) => {
+          const n = norm(d.nome)
+          return words.every((w) => new RegExp(`\\b${w}\\b`).test(n))
+        })
+      }
+    }
+    if (match) codes.push(match.codigo)
+  }
+  return [...new Set(codes)]
 }

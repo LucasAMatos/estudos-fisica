@@ -6,6 +6,7 @@ export interface Disciplina {
   oferta: string
   ch: number
   prereq: string | null
+  prereqCodes: string[]
 }
 
 export interface Ano {

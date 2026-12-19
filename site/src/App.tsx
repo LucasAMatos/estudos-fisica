@@ -2,15 +2,10 @@ import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Grade from './pages/Grade'
+import Fluxograma from './pages/Fluxograma'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
-
-function useTitle(title: string) {
-  useEffect(() => {
-    document.title = title ? `${title} · estudos-física` : 'estudos-física'
-  }, [title])
-}
 
 export default function App() {
   const location = useLocation()
@@ -33,6 +28,7 @@ export default function App() {
           <nav className="nav">
             <NavLink to="/" end>Início</NavLink>
             <NavLink to="/grade">Grade</NavLink>
+            <NavLink to="/fluxograma">Fluxograma</NavLink>
             <NavLink to="/tom">Tom</NavLink>
           </nav>
         </div>
@@ -43,6 +39,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/grade" element={<Grade />} />
           <Route path="/grade/:curso" element={<Grade />} />
+          <Route path="/fluxograma" element={<Fluxograma />} />
+          <Route path="/fluxograma/:curso" element={<Fluxograma />} />
           <Route path="/disciplina/:codigo" element={<Disciplina />} />
           <Route path="/tom" element={<Tom />} />
           <Route path="*" element={<NotFound />} />

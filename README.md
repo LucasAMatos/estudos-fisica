@@ -16,18 +16,32 @@ Curso de Física da **UEL** (Universidade Estadual de Londrina). Outras institui
 - Estudantes em andamento procurando material organizado por tema.
 - Quem está se preparando para provas, monitorias ou iniciação científica.
 
-## Estrutura (em definição)
+## Tom
 
-Ainda em rascunho. A ideia inicial:
+Mentor informal: fala de estudante para estudante, direto ao ponto, honesto sobre dificuldade e rigoroso no conteúdo. O guia completo está em [`docs/guia-de-tom.md`](docs/guia-de-tom.md).
+
+## Estrutura
+
+Conteúdo organizado **por disciplina**, em Markdown puro:
 
 ```
 estudos-fisica/
 ├── README.md
-└── docs/          # conteúdo, por disciplina ou tema
+└── docs/
+    ├── index.md
+    ├── guia-de-tom.md
+    └── disciplinas/
+        └── _template.md
 ```
+
+## Stack
+
+Site estático gerado a partir de Markdown. O gerador (MkDocs, Docusaurus ou VitePress) ainda será escolhido.
 
 ## Próximos passos
 
-- [ ] Definir o tom e a identidade do projeto
+- [x] Definir o tom e a identidade do projeto
+- [x] Definir a organização do conteúdo
 - [ ] Mapear a grade curricular do curso
-- [ ] Escolher a stack do site
+- [ ] Escolher o gerador de site estático
+- [ ] Preencher a primeira disciplina

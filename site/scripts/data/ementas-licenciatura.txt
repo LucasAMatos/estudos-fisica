@@ -1,0 +1,444 @@
+                                        1ª Série
+2EDU046  LIBRAS - LÍNGUA BRASILEIRA DE SINAIS
+O sujeito surdo: conceitos, cultura e a relação histórica da surdez com a
+língua de sinais; análise das tendências educacionais: segregação,
+inclusão e bilinguismo. Noções linguísticas de Libras: aspectos lógicos,
+morfológicos e gramaticais (sintaxe). Noções básicas contextualizadas de
+língua de sinais. Análise do processo de tradução e interpretação: Libras
+- Português, Português - Libras. O papel do intérprete. A leitura e a
+escrita dos surdos. Avaliação da produção dos estudantes surdos em suas
+mais diversas manifestações.
+
+2FIS115  INTRODUÇÃO À FÍSICA E AO LABORATÓRIO DE FÍSICA
+Física teórica: Relações entre equações e dados empíricos. Aplicação de
+gráficos ao estudo da Física. Métodos de resolução de problemas físicos.
+Vetores e cálculo vetorial. Princípios básicos de geometria analítica
+aplicados na Física: sistemas de coordenadas cartesianas, cilíndricas e
+esféricas, gráficos e ajustes de curvas. Cinemática em uma (1D), duas (2D)
+e três dimensões (3D). Física experimental: Medidas em Física, dimensões
+das grandezas físicas e sistemas de unidades, conceito de grandezas
+escalares e vetoriais. Algarismos significativos. Teoria dos erros, desvio
+padrão, propagação de erros. Experimentos de cinemática. Elaboração de
+relatórios. Medidas experimentais de grandezas físicas. Conceitos e
+metodologias físicas aplicadas à preservação do meio ambiente e à
+sustentabilidade.
+
+2FIS116  INICIAÇÃO À DOCÊNCIA I
+Aspectos gerais da formação do professor de Física: dimensão sócio-
+histórica do professor. Uso das tecnologias da informação e comunicação
+(TICs) na educação: concepções, teorias e metodologias. Ambiente virtual
+de aprendizagem. O uso das TICs e a aprendizagem. A Didática no centro das
+teorias pedagógicas. Saberes, competências e atitudes docentes.
+Transposição Didática. O ensino de Física e a Metodologia de projetos:
+concepções teóricas. Planejamento e desenvolvimento de atividades
+didático-científicas através da metodologia de projetos. Direitos Humanos,
+História e Cultura Afro-Brasileira e Africana. Trabalho de Campo.
+
+
+2FIS117  FÍSICA GERAL I
+Os princípios da dinâmica. As Leis de Newton. Referenciais inerciais e
+não-inerciais. Energia Cinética e Trabalho. Energia Potencial e
+Conservação da Energia. Centro de Massa, Momento Linear, Colisão e
+Impulso, Conservação do Momento Linear. Cinemática e dinâmica da rotação
+de corpos rígidos. Torque e Momento Angular. Estática. Gravitação.
+Simetrias e leis de conservação (Homogeneidade temporal e conservação da
+energia. Homogeneidade espacial e conservação do momento linear. Isotropia
+espacial e conservação do momento angular).
+
+2FIS118  LABORATÓRIO DE FÍSICA I
+Montagem, aquisição e análise de dados de experimentos de Mecânica: centro
+de massa, Lei de Hooke, conservação de energia, colisões. Conceitos e
+metodologias físicas aplicadas à preservação do meio ambiente e à
+sustentabilidade.
+
+2FIS119  INICIAÇÃO À DOCÊNCIA II
+Introdução ao estudo das Tendências Pedagógicas Liberais e Progressistas.
+Planejamento didático do ensino: perspectiva crítica, estratégias e etapas
+para elaboração. Planejamento de curso e de aulas: elementos norteadores.
+Uso de softwares e applets educativos de animação, simulação e modelagem.
+Técnicas de resolução de problemas em Física. Preparação das aulas e o uso
+de estratégias pertinentes ao ensino da Física. Simulação de aulas:
+resolução de problemas de Física. Conteúdo estruturante das simulações de
+aulas: cinemática, dinâmica newtoniana, ondas e oscilações. Planejamento e
+desenvolvimento de atividades didático-científicas através da metodologia
+de projetos. Direitos Humanos, História e Cultura Afro-Brasileira e
+Africana. Trabalho de Campo.
+
+----- pagina -----
+
+                                        1ª Série
+2LET143  PRODUÇÃO DE TEXTOS
+Leitura ativa, analítica e crítica de textos. Aspectos de textualização:
+coesão, coerência. Planejamento e produção de resumos, textos
+dissertativo-argumentativos, relatórios de projetos e seminários.
+Planejamento e produção de gêneros acadêmicos: resumos, fichamentos,
+resenhas, relatórios, entre outros. Conteúdos de Gramática com ênfase nos
+aspectos linguísticos que contribuem para a estrutura do texto.
+
+2MAT164  PRÉ CÁLCULO
+Introdução à teoria de conjuntos. Conjuntos numéricos. Equações e
+Inequações: conjuntos solução. Funções elementares: função potência,
+função afim, função quadrática, funções polinomiais, racionais,
+trigonométricas, exponencial e logarítmica. Gráfico de funções. Composição
+de funções. Propriedades de funções: injetividade, sobrejetividade e
+paridade.
+
+2MAT165  CÁLCULO I
+Limite e continuidade. Derivada. Regras de derivação. Estudo de variação
+de funções. Integral definida e área. Integral indefinida. Os teoremas
+fundamentais do cálculo. Técnicas de integração: por partes,
+substituições, frações parciais. Introdução às Equações diferenciais
+ordinárias.
+
+
+
+
+                                        2ª Série
+2EDU047  PSICOLOGIA DA EDUCAÇÃO
+Psicologia da Educação: histórico, perspectivas e contribuições. Análise
+crítica do fracasso escolar. Pressupostos básicos da Teoria Social
+Cognitiva, da Epistemologia Genética e da Psicologia Histórico-Cultural e
+implicações educacionais.
+
+2FIS120  FÍSICA GERAL II
+Fluidos: (estática) líquidos e gases, pressão, densidade, Lei de Stevin,
+vasos comunicantes, princípio de Pascal, empuxo. (dinâmica) Linhas de
+corrente, equação da continuidade, equação de Bernoulli, campos de
+escoamento . Calorimetria: Calor, capacidade térmica molar, calor
+específico, dilatação térmica. Mecanismos de Transferência de Calor:
+Radiação, convecção e condução. Lei zero da Termodinâmica: equilíbrio
+térmico e temperatura como função de estado, termômetros. Teoria cinética
+dos gases: equação de estado do gás ideal, Leis de Boyle e Charles,
+energia interna do gás ideal, capacidades térmicas molares do gás ideal
+(CV e CP), distribuição de velocidades moleculares de Maxwell-Boltzmann.
+Primeira Lei da Termodinâmica: energia interna como função de estado,
+calor e trabalho, processos termodinâmicos. Segunda Lei da termodinâmica:
+enunciados de Kelvin e Clausius, ciclo termodinâmico ideal (Carnot),
+máquinas térmicas, refrigeradores, entropia como função de estado,
+entropia em processos reversíveis e irreversíveis. Oscilações: equação de
+movimento, oscilações harmônicas, movimento harmônico simples, energia no
+movimento harmônico, oscilação de dois corpos acoplados, movimento
+harmônico amortecido, ressonância. Ondas: ondas mecânicas, ondas
+progressivas, princípio da superposição, velocidade da onda, interferência
+de ondas, ondas estacionárias, ondas sonoras.
+
+2FIS121  LABORATÓRIO DE FÍSICA II
+Montagem, aquisição e análise de dados de experimentos de Mecânica dos
+fluidos, Oscilações, Termologia e Termodinâmica. Conceitos e metodologias
+físicas aplicadas à preservação do meio ambiente e à sustentabilidade.
+
+2FIS122  INICIAÇÃO À DOCÊNCIA III
+Uso de softwares e applets educativos de animação, simulação e modelagem.
+Uso das redes sociais e da internet como ferramenta de ensino.
+Interdisciplinaridade. Métodos e técnicas de ensino de Física. Preparação
+
+----- pagina -----
+
+                                        2ª Série
+das aulas e o uso de estratégias pertinentes ao ensino da Física.
+Simulação de aulas de Física direcionadas para o Ensino Médio. Conteúdo
+estruturante das simulações de aulas: termodinâmica, eletricidade,
+magnetismo e óptica. Planejamento e desenvolvimento de atividades
+didático-científicas através da metodologia de projetos. Direitos Humanos,
+História e Cultura Afro-Brasileira e Africana. Trabalho de Campo.
+
+2FIS123  FÍSICA GERAL III
+Carga Elétrica. Força Elétrica (Lei de Coulomb) e campo elétrico. Lei de
+Gauss. Potencial elétrico, Energia Potencial Elétrica. Capacitores e
+dielétricos. Corrente, resistência e força eletromotriz. Circuitos e
+instrumentos de corrente contínua. Campo magnético de uma corrente (Lei de
+Biot-Savart). Forças magnéticas sobre portadores de correntes, Efeito
+Hall. Lei de Ampère. Indutores e Indutância, Lei de Faraday e Lei de Lenz.
+Circuitos de corrente alternada, Oscilações Eletromagnéticas e Circuito
+RLC. Correntes alternadas. Oscilações eletromagnéticas. Propriedades
+magnéticas da matéria. Forma integral das Equações de Maxwell, Corrente de
+deslocamento.
+
+2FIS124  LABORATÓRIO DE FÍSICA III
+Montagem, aquisição e análise de dados de experimentos de Eletricidade,
+magnetismo e eletromagnetismo: mapeamento de curvas equipotenciais;
+circuitos simples em corrente contínua e corrente alternada; medidas de
+campo magnético; transformadores; histerese; lei de indução de Faraday.
+Conceitos e metodologias físicas aplicadas à preservação do meio ambiente
+e à sustentabilidade.
+
+2FIS125  INICIAÇÃO À DOCÊNCIA IV
+Pressupostos epistemológicos da avaliação do processo de ensino
+aprendizagem. Avaliação diagnóstica e mediadora. A avaliação formativa e
+crítica. Metodologia, critérios e instrumentos utilizados na avaliação.
+Uso de softwares e applets educativos de animação, simulação e modelagem.
+Simulação de aulas de Física direcionadas para o Ensino Médio. Conteúdo
+estruturante das simulações de aulas: Física Moderna. Planejamento e
+desenvolvimento de atividades didático-científicas através da metodologia
+de projetos. Direitos Humanos, História e Cultura Afro-Brasileira e
+Africana. Direitos Humanos, História e Cultura Afro-Brasileira e Africana.
+Trabalho de Campo.
+
+2MAT166  CÁLCULO II
+Curvas parametrizadas no plano e no espaço. Funções de várias variáveis
+reais. Limites, continuidade e diferenciabilidade. Curvas de nível,
+superfícies de nível. Campos vetoriais. Derivadas parciais. Derivada
+direcional. Gradiente, rotacional e divergente.
+
+2MAT167  INTRODUÇÃO À ÁLGEBRA LINEAR
+Sistemas de equações lineares. Matrizes. Espaços vetoriais. Transformações
+Lineares. Autovalores e autovetores.
+
+2MAT168  CÁLCULO III
+Integrais Múltiplas. Coordenadas curvilíneas. Integrais de Linha e campos
+conservativos. Teorema de Green. Superfícies parametrizadas. Fluxo de um
+campo. Teoremas da divergência e de Stokes.
+
+                                        3ª Série
+2EST333  ESTÁGIO SUPERVISIONADO I: DIDÁTICA E O ENSINO DE FÍSICA NA
+EDUCAÇÃO BÁSICA
+A inserção na escola. Observação, reflexão e análise crítica de aulas: o
+professor e suas estratégias didáticas. As estratégias de avaliação
+utilizadas pelo professor do ensino médio. Relato de experiências
+docentes.
+
+----- pagina -----
+
+                                        3ª Série
+2EST334  ESTÁGIO SUPERVISIONADO II: METODOLOGIA E PRÁTICA DO ENSINO DE
+FÍSICA
+O ensino e a aprendizagem em Física: concepções metodológicas. Tendências
+e perspectivas sobre a pesquisa em Ensino de Física e Ensino de Ciências.
+A inserção na escola. Observação, reflexão e análise crítica de espaços
+escolares. A gestão escolar: observação e análise. Observação de aulas: os
+estudantes, o professor e as estratégias para resolução de conflitos em
+sala de aula. Relato de experiências docentes. Prática de ensino em
+espaços não-formais.
+
+2FIS126  FÍSICA GERAL IV
+Formas de Ondas Eletromagnéticas, Transporte de Energia e o Vetor de
+Poynting, Pressão de Radiação, Polarização, Polarização por Reflexão,
+Óptica Geométrica: Reflexão, Refração, Índice de refração, Formação de
+imagens em espelhos e lentes. Interferência, Experiência de Young,
+Interferência em películas delgadas. Mudanças de Fase na Reflexão.
+Interferômetro de Michelson. Difração da Luz, Fenda Única. Fenda Dupla.
+Fendas Múltiplas (Redes de Difração), Difração de Raios X, Lei de Bragg.
+Dualidade onda-partícula da luz (Efeito Fotoelétrico e Difração de
+elétrons).
+
+2FIS127  LABORATÓRIO DE FÍSICA IV
+Montagem, aquisição e análise de dados de experimentos de Ótica geométrica
+e Ótica física: reflexão e refração; elementos óticos - espelhos e lentes;
+índice de refração; dispersão em prismas; interferência e difração;
+polarização; intensidade luminosa; lei de Beer-Lambert; fotometria.
+Conceitos e metodologias físicas aplicadas a preservação do meio ambiente
+e a sustentabilidade.
+
+2FIS128  INTRODUÇÃO À ASTRONOMIA
+História da Astronomia: Astronomia Antiga (Gregos e Egípcios); Modelos
+antigos de universo; Modelos de sistemas solar; As contribuições de Tycho
+Brahe e Johannes Kepler (Astronomia nova de Praga); As contribuições de
+Galileu Galilei e Isaac Newton. Sistema Solar: Modelos para a sua
+formação; Constituintes; Dinâmica do sistema solar; Evolução Estelar:
+Modelos para a formação de uma estrela, manutenção e extinção de uma
+estrela. Galáxias: Unidades Astronômicas; Formação de galáxias;
+Componentes galácticas. Exoplanetas: Descoberta de novos planetas e a
+tecnologia para sua detecção. Astronomia de posição: Orientação pelo Sol;
+Orientação pelas estrelas; Coordenadas azimutais e equatoriais. Uso de
+equipamentos em observação celeste; Estudo das propriedades ópticas de
+telescópios refletores e telescópios refratores.
+
+2FIS129  INSTRUMENTAÇÃO PARA O ENSINO DE FÍSICA I
+O papel do laboratório no ensino de Física I. Experiências com materiais
+de baixo custo e alternativos I. A atividade experimental em ambientes não
+formais I. Conhecer o funcionamento e a explicação teórica por detrás de
+materiais didáticos experimentais construídos em classe, comerciais, de
+museus, filmes, objetos virtuais e da internet mais divulgados e
+utilizados I. Elaboração e construção de experimentos e kits para o ensino
+de Física I. Planejamento e avaliação da precisão experimental, a
+qualidade e as limitações técnicas de equipamentos comerciais e de baixo
+custo e aprender a manipulá-los para produzir o efeito experimental
+desejado I. Análise de materiais didáticos ou experimentos didáticos de
+baixo custo de Física utilizados no ensino médio I. A questão da medida
+nas atividades experimentais do ensino médio. Trabalho de Campo.
+
+
+
+2FIS130  MECÂNICA GERAL I
+Determinismo, Mecânica de uma partícula: movimento unidimensional. Momento
+linear. Linearidade na Mecânica, Forças conservativas e o princípio de
+conservação da energia. Oscilações: movimento em duas e três dimensões.
+Forças centrais e a conservação do movimento angular. Mecânica de um
+
+----- pagina -----
+
+                                         3ª Série
+sistema de partículas. O problema de dois corpos. Oscilações acopladas.
+Movimento de corpos rígidos. Princípio da equivalência.
+
+2FIS131  FÍSICA MATEMÁTICA
+Funções de uma variável complexa: séries infinitas, funções analíticas,
+condições de Cauchy-Riemann, integrais de contorno, teorema de Cauchy,
+teorema dos resíduos. Equações diferenciais parciais da Física: equação de
+Laplace, equação da difusão (do calor), equação de ondas (corda vibrante);
+métodos de solução: separação de variáveis, séries de Fourier, integrais
+de Fourier, integrais de Laplace e método de ponto de sela. Funções
+especiais: polinômios de Laguerre, harmônicos esféricos (aplicação na
+solução do átomo de hidrogênio).
+
+2FIS132  INSTRUMENTAÇÃO PARA O ENSINO DE FÍSICA II
+O papel do laboratório no ensino de Física II. Experiências com materiais
+de baixo custo e alternativos II. A atividade experimental em ambientes
+não formais II. Conhecer o funcionamento e a explicação teórica por detrás
+de materiais didáticos experimentais construídos em classe, comerciais, de
+museus e da internet mais divulgados e utilizados II. Elaboração e
+construção de experimentos e kits para o ensino de Física II. Planejamento
+e avaliação da precisão experimental, a qualidade e as limitações técnicas
+de equipamentos comerciais e de baixo custo e aprender a manipulá-los para
+produzir o efeito experimental desejado II. Análise de materiais didáticos
+ou experimentos didáticos de baixo custo de Física utilizados no ensino
+médio II. As propostas dos projetos em ensino de Física, seus objetivos e
+concepções e os livros didáticos de Física. Desenvolvimento de experimento
+original para o ensino médio, baseado na proposta da disciplina. Trabalho
+de Campo.
+
+
+
+
+                                         4ª Série
+2EDU048  POLÍTICAS EDUCACIONAIS
+O cenário mundial contemporâneo: organismos multilaterais de financiamento
+e as propostas para a América Latina e Caribe.  Política Educacional
+Brasileira e a legislação atual.
+
+2EST335  ESTÁGIO SUPERVISIONADO III: METODOLOGIA E PRÁTICA DO ENSINO DE
+FÍSICA
+A inserção na escola. Observação de aulas. Auxílio de aula. Planejamento e
+aplicação de sequência didática. Situações cotidianas de uma sequência
+didática de Física no ensino médio. Avaliação da aplicação de sequência
+didática. Planejamento de mini-cursos.
+
+2EST336  ESTÁGIO SUPERVISIONADO IV: METODOLOGIA E PRÁTICA DO ENSINO DE
+FÍSICA
+A inserção na escola. Plano de estágio. Prática docente, atividades
+docentes e prática de ensino. Desenvolvimento de projetos de ensino.
+Planejamento e execução da regência de sala de aula. Iniciação à pesquisa
+no ensino de Física. Execução de minicursos.
+
+2FIS133  LABORATÓRIO DE FÍSICA MODERNA I
+Montagem, aquisição e análise de dados de experimentos que deram origem à
+Física moderna: medida da velocidade da luz pelo método de Focault,
+Interferômetro de Michelson-Morley, Radiação térmica: Emissividade,
+Intensidade da radiação em função da distância, Lei Stefan-Boltzmann.
+Efeito fotoelétrico: Determinação da constante de Planck. Difração de
+elétrons: Medida das distâncias interplanares do grafite policristalino.
+Espectro de emissão da molécula de hidrogênio. Frank-Hertz - Quantização
+da energia eletrônica no átomo de mercúrio.
+
+----- pagina -----
+
+                                        4ª Série
+2FIS134  MECÂNICA GERAL II
+Formalismo lagrangeano: vínculos e sistemas de coordenadas generalizadas.
+O princípio da mínima ação e as equações de Lagrange. Leis de conservação
+no formalismo lagrangeano. Transformações de Legendre. As equações de
+movimento de Hamilton. Introdução a Sistemas Dinâmicos.
+
+2FIS135  FÍSICA MODERNA I
+A relatividade especial: postulados básicos, transformações de Lorentz,
+referenciais inerciais. Contração do espaço e dilatação do tempo, adição
+de velocidades. Dinâmica relativística e a equivalência entre massa e
+energia. Leis de transformação dos campos eletromagnéticos. Radiação
+térmica e origem da teoria quântica. Elétrons e quantum de energia. O
+átomo de Rutherford. Propriedades Corpusculares da radiação: efeito
+fotoelétrico, efeito Compton. Propriedades ondulatórias das partículas. A
+hipótese de De Broglie. Teoria de Bohr da estrutura atômica. As regras de
+quantização de Bohr-Sommerfeld. Trabalho de Campo.
+
+2FIS136  ELETROMAGNETISMO
+Divergente e rotacional dos campos elétrico e magnético. Equações de
+Maxwell no vácuo. Potenciais eletromagnéticos. Eletrostática no vácuo.
+Equações de Poisson e Laplace. Magnetostática no vácuo. Materiais
+dielétricos e magnéticos. Equações de Maxwell em meios materiais. Indução
+eletromagnética. Energia eletrostática e magnetostática. Ondas
+eletromagnéticas. Vetor de Poynting. Variância por transformação de
+Galileu de coordenadas da equação da onda eletromagnética no vácuo.
+Trabalho de Campo.
+
+2FIS137  FÍSICA MODERNA II
+A interpretação de Born para a função de onda. O princípio da incerteza.
+Uma equação de onda para o elétron. A equação de Schroedinger em uma
+dimensão. Estados livres, ligados e a quantização da energia. Soluções de
+problemas unidimensionais. Valores esperados de grandezas físicas em
+mecânica quântica. A mecânica quântica e o átomo de hidrogênio.
+Quantização do momento angular. O spin do elétron. Átomos
+multieletrônicos. O princípio de exclusão de Pauli. Excitações óticas e de
+raios X. As funções de distribuição quânticas. Trabalho de Campo.
+
+2FIS138  LABORATÓRIO DE FÍSICA MODERNA II
+Montagem, aquisição e análise de dados de experimentos que deram origem à
+física moderna: Espectrômetro de raios-X:  Assinatura do espectro do
+cobre, Radiação de freamento, Lei de Duane-Hunt, Monocromatização de
+raios-X por reflexão de Bragg, Monocromatização de raios-X por absorção,
+Absorção de raios-X na borda K, Constantes de Moseley e de Rydberg,
+Absorção de raios-X na borda L, Espalhamento Compton. Caracterizção
+elétrica do comportamento semicondutor do germânio.  Ressonância
+paramagnética eletrônica de spin. Comportamento aleatório de eventos
+radioativos.
+
+2FIS139  EVOLUÇÃO DOS CONCEITOS E TEORIAS DA FÍSICA
+Estudo de conceitos e teorias da Física no contexto da história e da
+filosofia da ciência. Argumentação histórico-filosófica para o
+entendimento do progresso científico. A Física pré-copernicana.
+Desenvolvimento conceitual e formal das teorias clássicas. Origens,
+evolução dos fundamentos e formalização das estruturas básicas da Física
+moderna. Discussão conceitual das principais áreas da Física
+contemporânea. Implicações da história e da filosofia da ciência para a
+docência em Física.
+
+2QUI199  QUÍMICA I
+Estequiometria. Estrutura e reatividade das moléculas. Sólidos e líquidos.
+
+
+                                        5ª Série
+
+----- pagina -----
+
+                                        5ª Série
+2EST337  ESTÁGIO SUPERVISIONADO V: ABORDAGENS HISTÓRICO-FILOSÓFICAS NO
+ENSINO MÉDIO
+A inserção na escola. Planejamento e aplicação de abordagens histórico-
+filosóficas para o ensino de Física em momentos curriculares de iniciação
+profissional. Execução de minicursos. Avaliação da aplicação de abordagens
+histórico-filosóficas.
+
+2FIS140  FÍSICA MODERNA III
+Estado Sólido (40% da carga horária): O calor específico dos sólidos.
+Ligações moleculares. Espectros Moleculares. Potenciais periódicos e a
+teoria de bandas dos sólidos. Propriedades elétricas dos sólidos. Sólidos
+semicondutores. Física Nuclear (40%): Propriedades gerais do núcleo
+atômico. Força entre núcleons e estrutura nuclear. Reações nucleares e
+decaimento. Fenomenologia de partículas elementares (20%): Histórico,
+classificação e detecção das partículas elementares. Antipartículas,
+neutrinos e partículas estranhas. As interações eletromagnéticas, forte e
+fraca. Leis de conservação e quebra de simetria. O modelo dos quarks. O
+modelo padrão. Trabalho de Campo.
+
+2FIS142  TERMODINÂMICA E INTRODUÇÃO À MECÂNICA ESTATÍSTICA
+Processos reversíveis. Formulações alternativas e transformadas de
+Legendre. Princípios de extremo para diferentes formulações da
+termodinâmica. Relações de Maxwell. Estabilidade dos sistemas
+termodinâmicos. Transições de fase. Distribuições de probabilidade e o
+equilíbrio estatístico. O conceito microscópico de entropia e o limite
+termodinâmico. A função de partição e os ensembles microcanônicos. O gás
+ideal.
+
+2FIS143  ABORDAGENS HISTÓRICO-FILOSÓFICAS NO ENSINO MÉDIO
+Desenvolvimento de integração teórico-metodológica dos conteúdos de
+Física, Didáticos e Histórico-filosóficos da Ciência para aplicação no
+Ensino de Física. Construção de abordagens histórico-filosóficas para o
+ensino de Física em momentos curriculares de iniciação profissional.
+Planejamento de minicursos, seminários, texto escrito, e mídias diversas
+(vídeos, simuladores, experiências conforme na história da Física).
+
+2QUI200  QUÍMICA II
+(Teórica) Diagramas de fase. Equilíbrio ácido-base, de solubilidade, de
+íons complexos e de oxidação-redução. Eletroquímica. Cinética química.
+Polímeros. (Prática) Normas de segurança de laboratório. Vidrarias,
+instrumentação e manuseio básico de laboratório. Experimentos que ilustrem
+conceitos fundamentais trabalhados na teoria.

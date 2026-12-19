@@ -55,6 +55,14 @@ export default function Disciplina() {
         ))}
       </p>
 
+      {disciplina.ementa && (
+        <section className="section">
+          <h2>Ementa oficial</h2>
+          <p>{disciplina.ementa}</p>
+          <p className="muted small">Fonte: Catálogo de Cursos da PROGRAD (UEL, 2025).</p>
+        </section>
+      )}
+
       <section className="section">
         <h2>Conteúdo</h2>
         <div className="em-construcao">

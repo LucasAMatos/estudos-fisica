@@ -7,6 +7,7 @@ export interface Disciplina {
   ch: number
   prereq: string | null
   prereqCodes: string[]
+  ementa: string | null
 }
 
 export interface Ano {

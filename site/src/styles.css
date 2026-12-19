@@ -180,6 +180,10 @@ h3 {
   color: var(--muted);
 }
 
+.small {
+  font-size: 0.8rem;
+}
+
 .stats {
   display: flex;
   gap: 2.5rem;

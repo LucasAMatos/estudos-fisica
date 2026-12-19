@@ -1,0 +1,283 @@
+                                        1ª Série
+2FIS090  ESTRUTURA DA MATÉRIA
+A física dos raios catódicos. Eletricidade, magnetismo e a criação da
+teoria de campos. Átomos: A estrutura granular da matéria, os átomos de
+Thomson, Rutherford e Bohr. A Física e a Matemática: Os físicos falam
+matematicamente. A probabilidade e o modo estatístico de ver a física.
+Probabilidade e a teoria quântica. Mecânica ondulatória: Partículas, ondas
+e a dualidade onda partícula. O espectro dos átomos e dos materiais.
+Relatividade: Os princípios de relatividade de Newton e de Einstein.
+Simultaneidade. A velocidade da luz e as transformações de Lorentz. A
+teoria geral da relatividade de Einstein. Partículas elementares:
+Investigando o núcleo atômico. A teoria das forças nucleares. Partículas,
+antipartículas e as simetrias da natureza. O Planeta como um laboratório:
+o campo magnético terrestre e as luzes polares. Raios cósmicos. A física
+do Sol e das estrelas. O universo em expansão. Trabalho de Campo.
+
+2FIS091  FÍSICA BÁSICA
+Estrutura de trabalhos e textos científicos. Aplicação de gráficos ao
+estudo da Física. Relações entre equações e dados empíricos. Área e
+inclinação de gráficos de grandezas físicas. Métodos de resolução de
+problemas físicos. Métodos de exame de erros. Direitos Humanos, História e
+Cultura Afro-Brasileira e Africana.
+
+2FIS092  LABORATÓRIO DE FÍSICA GERAL I
+Algarismos significativos. Teoria dos erros. Gráficos. Montagem e análise
+de experiências de mecânica. Mecânica dos fluidos. Oscilações. Termologia
+e termodinâmica. Elaboração de relatórios. Observação e reflexão sobre a
+utilização de laboratório no ensino de conteúdos de física no nível médio.
+Conceitos e metodologias físicas aplicadas à preservação do meio ambiente
+e a sustentabilidade.
+
+2FIS093  FÍSICA GERAL I
+Relações entre a Física e outras ciências. Medidas e grandezas em Física.
+Vetores e sistemas de coordenadas. Cinemática da partícula. Os princípios
+da dinâmica. Referenciais inerciais e não-inerciais. Conservação da
+energia e momento linear. Cinemática e dinâmica dos corpos rígidos.
+Gravitação. Simetrias e leis de conservação.
+
+2MAT161  CÁLCULO E GEOMETRIA ANALÍTICA I
+A derivada: números reais. Planos cartesianos e gráficos de funções.
+Limite e continuidade de funções reais. Diferenciação de funções reais e
+aplicações. Polinômio de Taylor e a regra de L'Hôpital. A integral:
+definição geométrica da integral. Definição analítica da integral.
+Aplicações imediatas. Estudo das funções transcendentes. Técnicas de
+integração. Algumas equações diferenciais separáveis. Integrais
+impróprias. Funções reais de várias variáveis: derivadas parciais. Máximos
+e mínimos. Integrais múltiplas.
+
+2QUI198  QUÍMICA
+Estequiometria. Estrutura atômica. Propriedades periódicas. Ligações
+químicas. Sólidos e líquidos. Volumetria. Cinética química e equilíbrio.
+Equilíbrio iônico. Classificação de reações químicas. Noções de
+eletroquímica. Hidrocarbonetos. Grupos funcionais. Alcenos, álcoois,
+reações, obtenção. Compostos carbonílicos. Compostos aromáticos. Isomeria.
+
+                                        2ª Série
+2COP032  INTRODUÇÃO À LINGUAGEM DE COMPUTAÇÃO
+Algoritmos e técnicas de programação. A linguagem C. Programação
+envolvendo soluções numéricas de problemas físicos na linguagem C.
+Recursos gráficos da linguagem.
+
+2FIS094  FÍSICA GERAL II
+Estática e dinâmica dos fluidos. Temperatura e calor. Primeira e segunda
+Leis da termodinâmica. Teoria cinética dos gases. Distribuição de Maxwell-
+
+----- pagina -----
+
+                                        2ª Série
+Boltzmann. Oscilações. Movimento ondulatório. Óptica Geométrica. Trabalho
+de Campo.
+
+2FIS095  LABORATÓRIO DE FÍSICA GERAL II
+Montagem, realização e análise de experiências de Eletricidade,
+Magnetismo, Eletromagnetismo, Ótica Geométrica e Ótica Física. Observação
+e reflexão sobre a utilização de laboratórios no ensino de conteúdos de
+física no nível médio. Observação e reflexão sobre a situação atual do
+ensino de conteúdos de mecânica no nível médio. Conceitos e metodologias
+físicas aplicadas à preservação do meio ambiente e a sustentabilidade.
+
+2FIS096  FÍSICA GERAL III
+Lei de Coulomb e campo elétrico. Lei de Gauss. Potencial elétrico.
+Capacitores e dielétricos. Corrente, resistência e força eletromotriz.
+Circuitos e instrumentos de corrente contínua. Campo magnético de uma
+corrente. Forças magnéticas sobre portadores de correntes. Força
+eletromotriz induzida. Circuitos de corrente alternada. Propriedades
+magnéticas da matéria. Correntes alternadas. Oscilações eletromagnéticas.
+Equações de Maxwell. Ondas eletromagnéticas. Polarização. Interferência e
+difração da luz. Trabalho de Campo.
+
+2FIS097  FÍSICA MATEMÁTICA I
+Funções de uma variável complexa: séries infinitas, funções analíticas,
+teorema de Cauchy, teorema dos resíduos e suas aplicações, função gama.
+Equações diferenciais parciais da física com condições de contorno: a
+corda distendida (equação de onda). Equação de Laplace em coordenadas
+cartesianas, vibração de uma membrana retangular, a equação de difusão (do
+calor); métodos de solução; separação de variáveis, séries de Fourier,
+integrais de Fourier, integrais de Laplace.
+
+2MAT162  CÁLCULO E GEOMETRIA ANALÍTICA II
+Análise vetorial: funções vetoriais de variável real. Gradiente,
+divergente e rotacional. Aplicações. A integral de linha. Campos
+conservativos. A integral de superfície. Os teoremas de Green, Gauss e
+Stokes. A equação da continuidade. A forma integral para o gradiente,
+divergente e rotacional. Interpretação física. Sequências e séries.
+Sequências reais. Séries reais. Séries de potências. Critérios de
+convergência. Equações diferenciais ordinárias. Equações diferenciais de
+primeira ordem. Aplicações. Equações diferenciais lineares de segunda
+ordem a coeficientes constantes. Aplicações em oscilações. Equações
+diferenciais lineares de segunda ordem a coeficientes constantes. Soluções
+em séries de potências. Aplicações gerais.
+
+2MAT163  ÁLGEBRA LINEAR B
+Espaços vetoriais: definições, sub-espaço, dependência linear, bases,
+dimensão. Cálculo matricial, determinantes, sistemas lineares,
+diagonalização de matrizes. Transformações lineares e matrizes. Espaços
+com produtos internos: produto interno, norma, ortogonalidade, processo de
+Gram-Schimidt, complemento ortogonal, projeção. Autovalores e autovetores.
+Transformações de similaridade.
+
+                                        3ª Série
+2FIS098  LABORATÓRIO DE FÍSICA MODERNA
+Experimentos e interpretação dos resultados que envolvem noções de
+partículas e ondas, física do estado sólido e física nuclear. Observação e
+reflexão sobre a situação da utilização do laboratório para o ensino de
+conteúdos de física contemporânea em escolas do nível médio. Conceitos e
+metodologias físicas aplicadas à preservação do meio ambiente e a
+sustentabilidade.
+
+2FIS099  FÍSICA MODERNA I A
+A relatividade especial: postulados básicos, transformações de Lorentz,
+referenciais inerciais. Contração do espaço e dilatação do tempo, adição
+
+----- pagina -----
+
+                                        3ª Série
+de velocidades. Dinâmica relativística e equivalência entre massa e
+energia. Leis de transformação dos campos eletromagnéticos. Radiação
+térmica e origem da teoria quântica. Elétrons e quantum de energia. O
+átomo de Rutherford. Propriedades Corpusculares da radiação: efeito
+fotoelétrico, efeito Compton. Propriedades ondulatórias das partículas. A
+hipótese de De Broglie. Teoria de Bohr da estrutura atômica. As regras de
+quantização de Bohr-Sommerfeld.
+
+2FIS100  FÍSICA MODERNA I B
+A interpretação de Born para a função de onda. O princípio da incerteza.
+Uma equação de onda para o elétron. A equação de Schrodinger em uma
+dimensão. Estados livres, ligados e a quantização da energia. Soluções de
+problemas unidimensionais. Valores esperados de grandezas físicas em
+mecânica quântica. A mecânica quântica e o átomo de hidrogênio.
+Quantização do momento angular. O spin do elétron. Átomos
+multieletrônicos, O princípio de exclusão de Pauli. Excitações óticas e de
+raios X. As funções de distribuição quânticas. O calor específico dos
+sólidos.
+
+2FIS101  FÍSICA MATEMÁTICA II
+Solução de problemas físicos com condições de contorno: solução de
+problemas eletromagnéticos, vibrações, condução de calor, equação de
+Schroedinger, oscilados harmônico, átomo de hidrogênio. Equações
+diferenciais de segunda ordem e variáveis complexas: solução pelo método
+de Frobenius, pontos singulares. Solução da equação de Laplace e Helmholtz
+em coordenadas esféricas e cilíndricas: funções de Legendre, harmônicos
+esféricos, funções de Bessel de primeira e segunda espécies. Funções de
+Green estacionárias e dependentes do tempo.
+
+2FIS102  MECÂNICA GERAL A
+Forças conservativas e o princípio de conversação de energia. Oscilações:
+movimento em duas e três dimensões. Forças centrais e a conservação do
+movimento angular. Mecânica de um sistema de partículas. O problema de
+dois corpos. oscilações acopladas. Movimento de corpos rígidos.
+
+2FIS103  ELETROMAGNETISMO I
+Equações de Maxwell. Potenciais escalar e vetor. Soluções das equações de
+Laplace e Poisson. Materiais dielétricos e magnéticos. Energia
+eletromagnética. Estudo de caso. Trabalho de Campo.
+
+2FIS104  ELETROMAGNETISMO II
+Equações de Maxwell. Equação de onda eletromagnética. Transformações de
+calibre. Propagação de ondas eletromagnéticas. Ondas em regiões de
+contorno. Guias de ondas e cavidades ressonantes. Dispersão óptica nos
+materiais. Potenciais retardados. Radiação de sistemas simples. Trabalho
+de Campo.
+
+2FIS105  MECÂNICA ANALÍTICA
+Cálculo variacional. Mecânica de um sistema de partículas. Princípio do
+trabalho virtual e princípio de D'Alembert. Equações de Lagrange.
+Princípios variacionais e as equações de Lagrange. As equações de
+movimento de Hamilton. Transformações canônicas. A teoria de Hamilton-
+Jacobi. Pequenas oscilações. Cinemática de um corpo rígido. Dinâmica de um
+corpo rígido. Introdução à formulação de Hamilton e Lagrange para sistemas
+contínuos.
+
+2FIS106  TERMODINÂMICA
+Conceitos básicos e postulados. Condições de equilíbrio. Algumas relações
+formais e exemplos de sistemas termodinâmicos. Processos reversíveis.
+Formulações alternativas e transformadas de Legendre. Princípios de
+extremo para diferentes formulações da termodinâmica. Relações de Maxwell.
+Estabilidade dos sistemas termodinâmicos. Transições de fase.
+
+                                        4ª Série
+
+----- pagina -----
+
+                                        4ª Série
+2FIS107  INTRODUÇÃO ÀS TÉCNICAS DE ENSINO E PESQUISA EM FÍSICA
+A Física nos meios de comunicação. Técnicas de ensino e de aprendizagem em
+física. Delimitação do ferramental teórico/matemático adequado para o
+ensino a um dado público alvo. Simetrias da natureza e técnicas de
+resolução de problemas. Teorias físicas, previsões e limitações.
+Elaboração de textos de natureza científica. Pesquisa bibliográfica.
+Direitos Humanos, História e Cultura Afro-Brasileira e Africana.
+
+2FIS108  RELATIVIDADE RESTRITA
+A relatividade newtoniana: referenciais inerciais, transformações de
+Galileu. A relatividade einsteiniana: postulados básicos, transformações
+de Lorentz, referenciais inerciais. As consequências imediatas:
+relatividade da simultaneidade, contração do espaço e dilatação do tempo,
+efeito Doppler. A geometria do espaço-tempo: espaço de Minkowski, quadri-
+vetores e tensores. Dinâmica relativística: equações de movimento, quadri-
+vetores de energia e momento, equivalência entre massa e energia. Vetores
+e tensores: grandezas covariantes e contravariantes, o tensor métrico, o
+tensor de Levi-Civita, gradiente, divergente e rotacional, contrações de
+índices, produto escalar, equações covariantes. Correntes e densidades:
+leis de conservação. Eletrodinâmica: equações de Maxwell, tensor de
+energia e momento, leis de conservação, força de Lorentz, campos de cargas
+aceleradas, radiação, reação radiativa. Equações dos campos
+relativísticos. Referenciais não-inerciais: princípio da equivalência e
+algumas consequências imediatas.
+
+2FIS109  MECÂNICA QUÂNTICA I
+Princípios básicos: complementaridade, incerteza e correspondência.
+Equação de Schroedinger. Sistemas unidimensionais: partículas confinadas,
+barreiras de potencial, oscilados harmônico simples. A estrutura geral da
+mecânica quântica: auto-estados, espaços vetoriais, operadores,
+representações, notação de Dirac, descrições. Sistemas de N partículas.
+Sistemas bi e tridimensionais: separação de variáveis, equações radial e
+angular, potenciais centrais, átomo de hidrogênio.
+
+2FIS110  INTRODUÇÃO À FÍSICA NUCLEAR
+Partículas elementares, forças fundamentais e leis de conservação,
+interação da radiação com a matéria. Radioatividade natural e artificial.
+Energia de ligação e estabilidade nuclear. Carga, massa, raio e momentos
+nucleares. Limites de Schmidt. Modelo da gota líquida - parábolas de
+massa. Forças nucleares. Estudo do caso do deuteron. Modelo de partícula
+única com acoplamento spin-órbita. Modelo coletivo rotacional. Modelo
+coletivo vibracional. Decaimento alfa. Estudo de caso. Trabalho de Campo.
+
+2FIS111  MECÂNICA ESTATÍSTICA
+Formalismo micro-canônico e canônico. Gases ideais clássicos. Mecânica
+estatística clássica. Modelo de Debye para o calor específico dos sólidos.
+Radiação de corpo negro. Gases ideais quânticos.
+
+2FIS112  MECÂNICA QUÂNTICA II
+Partículas idênticas. Teoria das colisões. Simetrias e leis de
+conservação. Momento angular e spin. Métodos de aproximações para estados
+ligados. Métodos de aproximação na teoria das colisões. Radiação dos
+átomos, tratamento semi-clássico: emissão e absorção, transições
+radiativas. Estruturas atômicas, moleculares e nucleares. Equações
+relativísticas. Segunda quantização. Outros métodos de quantização
+(integrais de caminho).
+
+2FIS113  EVOLUÇÃO DOS CONCEITOS E TEORIAS DA FÍSICA
+A Física pré-copernicana. Desenvolvimento conceituai e formal das teorias
+clássicas. Origens, evolução dos fundamentos e formalização das estruturas
+básicas da Física moderna. Desenvolvimento das principais áreas da física
+contemporânea. Evolução dos conceitos e teorias da Física no contexto da
+história e da filosofia da ciência. As implicações da história e da
+filosofia da ciência para a formação do profissional em Física. Direitos
+
+----- pagina -----
+
+                                           4ª Série
+Humanos, História e Cultura Afro-Brasileira e Africana.
+
+
+
+2FIS114  INTRODUÇÃO À FÍSICA DO ESTADO SÓLIDO
+Redes cristalinas. Estrutura dos sólidos. Espalhamento elástico de ondas.
+Ligações químicas. Vibrações atômicas. Estruturas de banda.
+
+
+
+2TCC314  TRABALHO DE CONCLUSÃO DE CURSO
+Trabalho de Conclusão de Curso. Prática em atividades de pesquisa.

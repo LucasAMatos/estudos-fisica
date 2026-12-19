@@ -7,6 +7,7 @@ const outUrl = new URL('../src/data/grade.json', import.meta.url)
 
 const md = readFileSync(sourceUrl, 'utf8')
 const lines = md.split(/\r?\n/)
+const ementas = loadEmentas()
 
 const normalize = (s) => s.normalize('NFC')
 
@@ -69,7 +70,10 @@ for (const line of lines) {
 // Resolve os pré-requisitos (que vêm como nomes) para códigos de disciplina.
 for (const cursoId of Object.keys(cursos)) {
   const todas = cursos[cursoId].flatMap((a) => a.disciplinas)
-  for (const d of todas) d.prereqCodes = resolvePrereqCodes(d.prereq, todas)
+  for (const d of todas) {
+    d.prereqCodes = resolvePrereqCodes(d.prereq, todas)
+    d.ementa = ementas.get(d.codigo) ?? null
+  }
 }
 
 const data = { meta, cursos }
@@ -125,4 +129,41 @@ function resolvePrereqCodes(raw, disciplinas) {
     if (match) codes.push(match.codigo)
   }
   return [...new Set(codes)]
+}
+
+// Lê os textos de ementa extraídos dos PDFs oficiais (PROGRAD 2025) e
+// devolve um mapa código -> ementa.
+function loadEmentas() {
+  const files = [
+    new URL('./data/ementas-licenciatura.txt', import.meta.url),
+    new URL('./data/ementas-bacharelado.txt', import.meta.url),
+  ]
+  const map = new Map()
+  for (const file of files) {
+    const lines = readFileSync(file, 'utf8').split(/\r?\n/)
+    let atual = null
+    let nomeEmContinuacao = false
+    for (const line of lines) {
+      const t = line.trim()
+      if (!t) continue
+      if (/^-+ pagina -+$/.test(t)) continue
+      if (/^\dª Série$/.test(t)) continue
+
+      const header = t.match(/^(2[A-Z]{2,4}\d{2,3})\s{2,}(.+)$/)
+      if (header) {
+        atual = { codigo: header[1], nome: header[2], partes: [] }
+        map.set(header[1], atual)
+        nomeEmContinuacao = true
+        continue
+      }
+      if (!atual) continue
+      if (nomeEmContinuacao && /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9 :\-–()\/,]+$/.test(t)) {
+        atual.nome += ' ' + t
+        continue
+      }
+      nomeEmContinuacao = false
+      atual.partes.push(t)
+    }
+  }
+  return new Map([...map].map(([codigo, v]) => [codigo, v.partes.join(' ').replace(/\s+/g, ' ').trim()]))
 }

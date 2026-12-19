@@ -2,7 +2,7 @@
 
 Material de apoio para estudantes de Física.
 
-**Site:** https://en.peeoh.workers.dev
+**Site:** https://phisics.peeoh.workers.dev
 
 ## O que é
 

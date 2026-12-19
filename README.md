@@ -45,3 +45,7 @@ Site estático gerado a partir de Markdown. O gerador (MkDocs, Docusaurus ou Vit
 - [ ] Mapear a grade curricular do curso
 - [ ] Escolher o gerador de site estático
 - [ ] Preencher a primeira disciplina
+
+## Licença
+
+[MIT](LICENSE) © 2026 Lucas Matos. O conteúdo textual e o código do site seguem a mesma licença.

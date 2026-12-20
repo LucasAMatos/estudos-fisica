@@ -11,6 +11,9 @@ export default function Home() {
           Grade completa, matérias organizadas e o que cai em cada disciplina. Direto de estudante para
           estudante, sem enrolação.
         </p>
+        <p className="hero-actions">
+          <Link to="/sugestoes" className="btn">Manda uma sugestão</Link>
+        </p>
         <div className="stats">
           <div className="stat">
             <strong>{totalDisciplinas()}</strong>

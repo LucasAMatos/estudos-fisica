@@ -1,8 +1,22 @@
 {
   "name": "phisics",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-19",
+  "observability": {
+    "enabled": true
+  },
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "estudos-fisica-db",
+      "database_id": "392ebedb-5f4d-4850-b302-ebaeaf122689",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
 }

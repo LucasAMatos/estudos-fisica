@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Grade from './pages/Grade'
 import Fluxograma from './pages/Fluxograma'
 import Referencias from './pages/Referencias'
+import Sugestoes from './pages/Sugestoes'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/fluxograma/:curso" element={<Fluxograma />} />
           <Route path="/referencias" element={<Referencias />} />
           <Route path="/referencias/:curso" element={<Referencias />} />
+          <Route path="/sugestoes" element={<Sugestoes />} />
           <Route path="/disciplina/:codigo" element={<Disciplina />} />
           <Route path="/tom" element={<Tom />} />
           <Route path="*" element={<NotFound />} />
@@ -55,7 +57,9 @@ export default function App() {
         <div className="container footer-inner">
           <span>UEL · Curso de Física</span>
           <span>
-            Conteúdo aberto sob licença MIT · <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a>
+            Conteúdo aberto sob licença MIT ·{' '}
+            <Link to="/sugestoes">Sugestões</Link> ·{' '}
+            <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a>
           </span>
         </div>
       </footer>

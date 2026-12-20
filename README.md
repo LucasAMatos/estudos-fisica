@@ -34,11 +34,14 @@ estudos-fisica/
 │   ├── grade-curricular.md
 │   └── disciplinas/
 │       └── _template.md
-└── site/                  # SPA (Vite + React + TypeScript)
+└── site/                  # SPA + API (Vite + React + TypeScript)
     ├── scripts/
     │   └── build-grade.mjs   # markdown da grade -> grade.json
     ├── src/
-    └── wrangler.jsonc       # deploy no Cloudflare Workers
+    ├── worker/              # API do Worker (sugestões) + migrações D1
+    │   ├── index.js
+    │   └── migrations/
+    └── wrangler.jsonc       # deploy no Cloudflare Workers (assets + D1)
 ```
 
 ## Stack
@@ -54,6 +57,18 @@ npm run dev      # desenvolvimento local
 npm run deploy   # build + deploy no Cloudflare
 ```
 
+### Banco (D1)
+
+As sugestões do site ficam no D1 `estudos-fisica-db`:
+
+```bash
+cd site
+npx wrangler d1 migrations apply estudos-fisica-db --local   # banco local (dev)
+npx wrangler d1 migrations apply estudos-fisica-db --remote  # produção
+```
+
+A API fica em `site/worker/index.js` e responde em `/api/sugestoes`. Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
+
 Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com o SHA publicado, então nada é re-publicado sem mudança.
 
 Para ativar, configure os secrets do repositório (Settings → Secrets and variables → Actions):
@@ -67,6 +82,7 @@ Para ativar, configure os secrets do repositório (Settings → Secrets and vari
 - [x] Definir a organização do conteúdo
 - [x] Mapear a grade curricular do curso
 - [x] Publicar o MVP do site (grade navegável por disciplina)
+- [x] Campo de sugestões (API + D1)
 - [ ] Preencher as páginas de disciplina
 - [ ] Domínio próprio (opcional)
 - [ ] App (futuro)

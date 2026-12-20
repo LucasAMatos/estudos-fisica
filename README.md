@@ -86,6 +86,14 @@ Para ativar, configure os secrets do repositório (Settings → Secrets and vari
 - `CLOUDFLARE_API_TOKEN` — API token da Cloudflare com permissão de Workers
 - `CLOUDFLARE_ACCOUNT_ID`
 
+### PWA
+
+O site é instalável e funciona offline (os assets do build ficam em cache; `/api/*` nunca é cacheado).
+
+- **Chrome/Android**: aparece o convite de instalação quando o navegador permite.
+- **iOS/Safari**: a instalação é manual (Compartilhar → Adicionar à Tela de Início), o cache é mais agressivo e o aviso de "nova versão" pode demorar mais para aparecer. Quando aparecer, use o botão Recarregar.
+- Atualização: uma nova versão mostra um aviso "Nova versão disponível" com o botão Recarregar.
+
 ## Próximos passos
 
 - [x] Definir o tom e a identidade do projeto

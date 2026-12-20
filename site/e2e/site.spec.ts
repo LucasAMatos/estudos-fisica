@@ -64,3 +64,31 @@ test('404 amigável', async ({ page }) => {
   await page.goto('/nao-existe')
   await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()
 })
+
+test('pwa registra service worker e manifest', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /manifest/)
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(async () => {
+          const reg = await navigator.serviceWorker.ready
+          return reg.active?.state ?? null
+        }),
+      { timeout: 10_000 },
+    )
+    .toBe('activated')
+})
+
+test('navega offline depois de visitar', async ({ page, context }) => {
+  await page.goto('/tabuas/derivadas')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Tábuas de cálculo' })).toBeVisible()
+  await context.setOffline(true)
+  await page.goto('/tabuas/derivadas')
+  await expect(page.getByRole('heading', { name: 'Tábuas de cálculo' })).toBeVisible()
+  await context.setOffline(false)
+})

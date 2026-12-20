@@ -15,6 +15,7 @@ import NotFound from './pages/NotFound'
 import BuscaGlobal from './components/BuscaGlobal'
 import Menu from './components/Menu'
 import Tema from './components/Tema'
+import Pwa from './components/Pwa'
 import { Carregando } from './components/Estado'
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas.
@@ -84,6 +85,8 @@ export default function App() {
           </span>
         </div>
       </footer>
+
+      <Pwa />
     </div>
   )
 }

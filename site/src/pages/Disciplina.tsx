@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { disciplinaPorCodigo } from '../data/grade'
+import { referenciasDaDisciplina } from '../data/referencias'
 
 export default function Disciplina() {
   const { codigo } = useParams()
@@ -17,6 +18,7 @@ export default function Disciplina() {
   }
 
   const { disciplina } = ocorrencias[0]
+  const refs = referenciasDaDisciplina(disciplina.codigo)
 
   return (
     <>
@@ -60,6 +62,23 @@ export default function Disciplina() {
           <h2>Ementa oficial</h2>
           <p>{disciplina.ementa}</p>
           <p className="muted small">Fonte: Catálogo de Cursos da PROGRAD (UEL, 2025).</p>
+        </section>
+      )}
+
+      {refs.length > 0 && (
+        <section className="section">
+          <h2>Referências sugeridas</h2>
+          <p className="muted small">
+            Curadoria nossa para estudar o conteúdo. Não é a bibliografia oficial da disciplina.
+          </p>
+          <ul className="refs">
+            {refs.map((r) => (
+              <li key={`${r.autores}-${r.titulo}`}>
+                <strong>{r.autores}</strong>. {r.titulo}.
+                {r.nota && <span className="muted"> {r.nota}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

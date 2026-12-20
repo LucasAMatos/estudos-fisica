@@ -48,6 +48,11 @@ export default function Home() {
             <p>Como escrevemos: mentor informal, direto ao ponto e honesto sobre dificuldade.</p>
             <span className="card-cta">Ler o guia →</span>
           </Link>
+          <Link to="/referencias" className="card">
+            <h3>Referências</h3>
+            <p>Os clássicos de cada disciplina: Halliday, Nussenzveig, Griffiths e companhia.</p>
+            <span className="card-cta">Ver livros →</span>
+          </Link>
         </div>
       </section>
     </>

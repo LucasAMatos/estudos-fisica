@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Grade from './pages/Grade'
 import Fluxograma from './pages/Fluxograma'
+import Referencias from './pages/Referencias'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
@@ -29,6 +30,7 @@ export default function App() {
             <NavLink to="/" end>Início</NavLink>
             <NavLink to="/grade">Grade</NavLink>
             <NavLink to="/fluxograma">Fluxograma</NavLink>
+            <NavLink to="/referencias">Referências</NavLink>
             <NavLink to="/tom">Tom</NavLink>
           </nav>
         </div>
@@ -41,6 +43,8 @@ export default function App() {
           <Route path="/grade/:curso" element={<Grade />} />
           <Route path="/fluxograma" element={<Fluxograma />} />
           <Route path="/fluxograma/:curso" element={<Fluxograma />} />
+          <Route path="/referencias" element={<Referencias />} />
+          <Route path="/referencias/:curso" element={<Referencias />} />
           <Route path="/disciplina/:codigo" element={<Disciplina />} />
           <Route path="/tom" element={<Tom />} />
           <Route path="*" element={<NotFound />} />

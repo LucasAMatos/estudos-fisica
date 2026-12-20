@@ -1,6 +1,6 @@
-// API do site. Hoje só o campo de sugestões.
+// API do site: sugestões (público: POST) e moderação (senha: GET/PATCH/DELETE).
 // Regras de segurança: validação no servidor, prepared statements no D1,
-// nunca ecoar o texto do usuário como HTML e honeypot contra bots.
+// comparação de senha em tempo constante, nunca ecoar texto do usuário como HTML.
 
 const LIMITE_MENSAGEM = 2000
 const MINIMO_MENSAGEM = 10
@@ -8,16 +8,26 @@ const MAX_CONTATO = 200
 const MAX_REQUISICOES = 3
 const JANELA_MINUTOS = 10
 const MAX_CORPO = 10_000
+const STATUS_VALIDOS = ['nova', 'lida', 'resolvida', 'arquivada']
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+
     if (url.pathname === '/api/sugestoes') {
-      if (request.method !== 'POST') {
-        return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'POST' })
-      }
-      return criarSugestao(request, env)
+      if (request.method === 'POST') return criarSugestao(request, env)
+      if (request.method === 'GET') return listarSugestoes(request, env)
+      return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'GET, POST' })
     }
+
+    const item = url.pathname.match(/^\/api\/sugestoes\/(\d+)$/)
+    if (item) {
+      const id = Number(item[1])
+      if (request.method === 'PATCH') return atualizarSugestao(request, env, id)
+      if (request.method === 'DELETE') return removerSugestao(request, env, id)
+      return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'PATCH, DELETE' })
+    }
+
     return json({ ok: false, erro: 'Rota não encontrada.' }, 404)
   },
 }
@@ -101,9 +111,90 @@ async function criarSugestao(request, env) {
   }
 }
 
+async function listarSugestoes(request, env) {
+  if (!(await autorizado(request, env))) return naoAutorizado()
+
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT id, mensagem, disciplina, contato, status, created_at
+       FROM sugestoes ORDER BY id DESC LIMIT 200`,
+    ).all()
+    return json({ ok: true, sugestoes: results })
+  } catch (erro) {
+    console.error('falha ao listar sugestões', erro)
+    return json({ ok: false, erro: 'Erro interno.' }, 500)
+  }
+}
+
+async function atualizarSugestao(request, env, id) {
+  if (!(await autorizado(request, env))) return naoAutorizado()
+
+  const dados = await lerJson(request)
+  if (!dados || !STATUS_VALIDOS.includes(dados.status)) {
+    return json({ ok: false, erro: `Status deve ser um de: ${STATUS_VALIDOS.join(', ')}.` }, 400)
+  }
+
+  try {
+    const r = await env.DB.prepare('UPDATE sugestoes SET status = ?1 WHERE id = ?2')
+      .bind(dados.status, id)
+      .run()
+    if (r.meta.changes === 0) return json({ ok: false, erro: 'Sugestão não encontrada.' }, 404)
+    return json({ ok: true })
+  } catch (erro) {
+    console.error('falha ao atualizar sugestão', erro)
+    return json({ ok: false, erro: 'Erro interno.' }, 500)
+  }
+}
+
+async function removerSugestao(request, env, id) {
+  if (!(await autorizado(request, env))) return naoAutorizado()
+
+  try {
+    const r = await env.DB.prepare('DELETE FROM sugestoes WHERE id = ?1').bind(id).run()
+    if (r.meta.changes === 0) return json({ ok: false, erro: 'Sugestão não encontrada.' }, 404)
+    return json({ ok: true })
+  } catch (erro) {
+    console.error('falha ao remover sugestão', erro)
+    return json({ ok: false, erro: 'Erro interno.' }, 500)
+  }
+}
+
+async function autorizado(request, env) {
+  const esperado = env.ADMIN_PASSWORD
+  if (!esperado) return false
+  const header = request.headers.get('authorization') ?? ''
+  const m = header.match(/^Bearer (.+)$/)
+  if (!m) return false
+  return iguais(m[1], esperado)
+}
+
+// Compara em tempo constante: sempre percorre o hash inteiro.
+async function iguais(a, b) {
+  const [ha, hb] = await Promise.all([sha256(a), sha256(b)])
+  let diff = 0
+  for (let i = 0; i < ha.length; i++) diff |= ha.charCodeAt(i) ^ hb.charCodeAt(i)
+  return diff === 0
+}
+
 async function sha256(texto) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto))
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+async function lerJson(request) {
+  if (!(request.headers.get('content-type') ?? '').includes('application/json')) return null
+  const corpo = await request.text()
+  if (corpo.length > MAX_CORPO) return null
+  try {
+    const dados = JSON.parse(corpo)
+    return typeof dados === 'object' && dados !== null ? dados : null
+  } catch {
+    return null
+  }
+}
+
+function naoAutorizado() {
+  return json({ ok: false, erro: 'Não autorizado.' }, 401, { 'WWW-Authenticate': 'Bearer' })
 }
 
 function json(corpo, status = 200, headers = {}) {

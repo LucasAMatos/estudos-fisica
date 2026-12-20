@@ -69,6 +69,16 @@ npx wrangler d1 migrations apply estudos-fisica-db --remote  # produção
 
 A API fica em `site/worker/index.js` e responde em `/api/sugestoes`. Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
 
+### Moderação
+
+As sugestões recebidas são moderadas em `/admin`, protegida pela senha do secret `ADMIN_PASSWORD` do Worker:
+
+```bash
+npx wrangler secret put ADMIN_PASSWORD   # define ou troca a senha
+```
+
+Endpoints autenticados (Bearer): `GET /api/sugestoes`, `PATCH /api/sugestoes/:id` (status: nova, lida, resolvida, arquivada) e `DELETE /api/sugestoes/:id`.
+
 Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com o SHA publicado, então nada é re-publicado sem mudança.
 
 Para ativar, configure os secrets do repositório (Settings → Secrets and variables → Actions):

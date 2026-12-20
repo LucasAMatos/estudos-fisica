@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Grade from './pages/Grade'
@@ -9,6 +9,9 @@ import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
+
+// KaTeX é pesado: só carrega quando o usuário abre as tábuas.
+const Tabuas = lazy(() => import('./pages/Tabuas'))
 
 export default function App() {
   const location = useLocation()
@@ -33,26 +36,31 @@ export default function App() {
             <NavLink to="/grade">Grade</NavLink>
             <NavLink to="/fluxograma">Fluxograma</NavLink>
             <NavLink to="/referencias">Referências</NavLink>
+            <NavLink to="/tabuas">Tábuas</NavLink>
             <NavLink to="/tom">Tom</NavLink>
           </nav>
         </div>
       </header>
 
       <main className="container main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/grade" element={<Grade />} />
-          <Route path="/grade/:curso" element={<Grade />} />
-          <Route path="/fluxograma" element={<Fluxograma />} />
-          <Route path="/fluxograma/:curso" element={<Fluxograma />} />
-          <Route path="/referencias" element={<Referencias />} />
-          <Route path="/referencias/:curso" element={<Referencias />} />
-          <Route path="/sugestoes" element={<Sugestoes />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/disciplina/:codigo" element={<Disciplina />} />
-          <Route path="/tom" element={<Tom />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<p className="muted">Carregando…</p>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/grade" element={<Grade />} />
+            <Route path="/grade/:curso" element={<Grade />} />
+            <Route path="/fluxograma" element={<Fluxograma />} />
+            <Route path="/fluxograma/:curso" element={<Fluxograma />} />
+            <Route path="/referencias" element={<Referencias />} />
+            <Route path="/referencias/:curso" element={<Referencias />} />
+            <Route path="/sugestoes" element={<Sugestoes />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/tabuas" element={<Tabuas />} />
+            <Route path="/tabuas/:tabua" element={<Tabuas />} />
+            <Route path="/disciplina/:codigo" element={<Disciplina />} />
+            <Route path="/tom" element={<Tom />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <footer className="footer">

@@ -931,3 +931,214 @@ h3 {
 .status-arquivada {
   color: var(--muted);
 }
+
+/* tábuas de cálculo */
+.tabuas-acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.tabuas-acoes input[type='search'] {
+  flex: 1;
+  min-width: 220px;
+  max-width: 340px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.tabuas-acoes input[type='search']:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tabuas-botoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tabua {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.5rem 1.75rem;
+}
+
+.tabua-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.tabua-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.tabua-secao h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.tabua-secao ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.formula {
+  display: grid;
+  grid-template-columns: 11rem 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.formula:last-child {
+  border-bottom: none;
+}
+
+.formula-nome {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.formula-math {
+  overflow-x: auto;
+}
+
+.formula-math .katex-display {
+  margin: 0;
+}
+
+.formula-cond {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.copiar {
+  font: inherit;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+}
+
+.copiar:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .formula {
+    grid-template-columns: 1fr auto;
+  }
+  .formula-math {
+    grid-column: 1 / -1;
+  }
+  .formula-cond {
+    grid-column: 1;
+  }
+  .copiar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* cabeçalho em telas pequenas: permite quebrar em duas linhas */
+@media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    padding-block: 0.5rem;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .nav {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #333;
+    --line: #999;
+    --accent: #000;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .header,
+  .footer,
+  .tabs,
+  .tabuas-acoes,
+  .page-head,
+  .copiar,
+  .tabuas-info {
+    display: none !important;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+    margin: 0;
+  }
+
+  .tabua {
+    border: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .tabua-header {
+    border-bottom: 1px solid #000;
+  }
+
+  .formula {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    grid-template-columns: 9rem 1fr auto;
+  }
+
+  .tabua-secao h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

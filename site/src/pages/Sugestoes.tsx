@@ -1,5 +1,6 @@
 import { FormEvent, useMemo, useState } from 'react'
 import { grade } from '../data/grade'
+import { Sucesso } from '../components/Estado'
 
 const MAX = 2000
 const MIN = 10
@@ -64,11 +65,16 @@ export default function Sugestoes() {
   if (estado === 'ok') {
     return (
       <section className="section form-ok">
-        <h1>Recebido!</h1>
-        <p>Valeu pela sugestão. Ela vai ser lida com carinho (e sem pressa).</p>
-        <button className="btn" onClick={() => setEstado('idle')}>
-          Enviar outra
-        </button>
+        <Sucesso
+          titulo="Recebido!"
+          acao={
+            <button className="btn" onClick={() => setEstado('idle')}>
+              Enviar outra
+            </button>
+          }
+        >
+          Valeu pela sugestão. Ela vai ser lida com carinho (e sem pressa).
+        </Sucesso>
       </section>
     )
   }

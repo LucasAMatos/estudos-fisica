@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { disciplinaPorCodigo } from '../data/grade'
 import { referenciasDaDisciplina } from '../data/referencias'
+import { Vazio } from '../components/Estado'
 
 export default function Disciplina() {
   const { codigo } = useParams()
@@ -9,10 +10,17 @@ export default function Disciplina() {
   if (ocorrencias.length === 0) {
     return (
       <>
-        <h1>Disciplina não encontrada</h1>
-        <p>
-          Não achamos <code>{codigo}</code> na grade. <Link to="/grade">Veja a grade completa</Link>.
-        </p>
+        <div className="page-head">
+          <h1>Disciplina não encontrada</h1>
+        </div>
+        <Vazio
+          titulo={codigo ? `Nada com o código ${codigo}.` : 'Código ausente na URL.'}
+          acao={
+            <Link to="/grade" className="btn btn-secundario">
+              Ver a grade completa
+            </Link>
+          }
+        />
       </>
     )
   }

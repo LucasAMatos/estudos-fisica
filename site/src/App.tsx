@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Grade from './pages/Grade'
 import Fluxograma from './pages/Fluxograma'
@@ -10,6 +10,9 @@ import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
 import BuscaGlobal from './components/BuscaGlobal'
+import Menu from './components/Menu'
+import Tema from './components/Tema'
+import { Carregando } from './components/Estado'
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas.
 const Tabuas = lazy(() => import('./pages/Tabuas'))
@@ -27,27 +30,24 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <header className="header">
         <div className="container header-inner">
           <Link to="/" className="brand">
-            <span className="brand-mark">⚛</span> estudos-física
+            <span className="brand-mark" aria-hidden="true">⚛</span> estudos-física
           </Link>
           <div className="header-acoes">
             <BuscaGlobal />
-            <nav className="nav">
-              <NavLink to="/" end>Início</NavLink>
-              <NavLink to="/grade">Grade</NavLink>
-              <NavLink to="/fluxograma">Fluxograma</NavLink>
-              <NavLink to="/referencias">Referências</NavLink>
-              <NavLink to="/tabuas">Tábuas</NavLink>
-              <NavLink to="/tom">Tom</NavLink>
-            </nav>
+            <Menu />
+            <Tema />
           </div>
         </div>
       </header>
 
-      <main className="container main">
-        <Suspense fallback={<p className="muted">Carregando…</p>}>
+      <main className="container main" id="conteudo">
+        <Suspense fallback={<Carregando />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/grade" element={<Grade />} />

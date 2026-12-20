@@ -14,7 +14,7 @@ export default function Grade() {
 
       <div className="tabs">
         {cursos.map((c) => (
-          <Link key={c.id} to={`/grade/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`}>
+          <Link key={c.id} to={`/grade/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`} aria-current={selecionado?.id === c.id ? 'page' : undefined}>
             {c.nome}
           </Link>
         ))}

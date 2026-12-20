@@ -19,7 +19,7 @@ export default function Referencias() {
 
       <div className="tabs">
         {cursos.map((c) => (
-          <Link key={c.id} to={`/referencias/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`}>
+          <Link key={c.id} to={`/referencias/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`} aria-current={selecionado?.id === c.id ? 'page' : undefined}>
             {c.nome}
           </Link>
         ))}

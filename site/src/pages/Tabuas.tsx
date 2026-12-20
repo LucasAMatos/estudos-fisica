@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import { tabuas, tabuaPorId, Tabua } from '../data/tabuas'
+import { Vazio } from '../components/Estado'
 
 function render(latex: string) {
   // Conteúdo próprio e confiável (não vem do usuário).
@@ -95,7 +96,12 @@ export default function Tabuas() {
 
       <div className="tabs">
         {tabuas.map((t) => (
-          <Link key={t.id} to={`/tabuas/${t.id}`} className={`tab ${ativa.id === t.id ? 'active' : ''}`}>
+          <Link
+            key={t.id}
+            to={`/tabuas/${t.id}`}
+            className={`tab ${ativa.id === t.id ? 'active' : ''}`}
+            aria-current={ativa.id === t.id ? 'page' : undefined}
+          >
             {t.id === 'derivadas' ? 'Derivadas' : 'Integrais'}
           </Link>
         ))}
@@ -156,7 +162,16 @@ export default function Tabuas() {
           </section>
         ))}
 
-        {total === 0 && <p className="muted">Nada encontrado para "{busca}".</p>}
+        {total === 0 && (
+          <Vazio
+            titulo={`Nada encontrado para "${busca}".`}
+            acao={
+              <button className="btn btn-secundario" onClick={() => setBusca('')}>
+                Limpar filtro
+              </button>
+            }
+          />
+        )}
       </div>
     </>
   )

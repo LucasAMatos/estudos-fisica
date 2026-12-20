@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { Erro, Vazio } from '../components/Estado'
 
 interface Sugestao {
   id: number
@@ -141,10 +142,10 @@ export default function Admin() {
         ))}
       </div>
 
-      {erro && <p className="form-erro" role="alert">{erro}</p>}
+      {erro && <Erro mensagem={erro} onRetry={() => carregar()} />}
 
       {visiveis.length === 0 ? (
-        <p className="muted">Nada aqui.</p>
+        <Vazio titulo="Nada aqui.">Nenhuma sugestão com esse filtro.</Vazio>
       ) : (
         <ul className="admin-lista">
           {visiveis.map((s) => (

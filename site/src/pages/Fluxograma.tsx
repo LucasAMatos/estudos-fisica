@@ -150,7 +150,7 @@ export default function Fluxograma() {
 
       <div className="tabs">
         {cursos.map((c) => (
-          <Link key={c.id} to={`/fluxograma/${c.id}`} className={`tab ${selecionado.id === c.id ? 'active' : ''}`}>
+          <Link key={c.id} to={`/fluxograma/${c.id}`} className={`tab ${selecionado.id === c.id ? 'active' : ''}`} aria-current={selecionado.id === c.id ? 'page' : undefined}>
             {c.nome}
           </Link>
         ))}
@@ -163,7 +163,9 @@ export default function Fluxograma() {
       </div>
 
       <div className="fluxo-layout">
-        <div className="fluxo-scroll">
+        <div>
+          <p className="muted small dica-scroll">Arraste para o lado para ver todos os anos →</p>
+          <div className="fluxo-scroll">
           <div className="fluxo-canvas" ref={canvasRef}>
             <svg className="fluxo-svg" width={size.w} height={size.h} aria-hidden="true">
               {edges.map((e) => (
@@ -183,6 +185,7 @@ export default function Fluxograma() {
                         else nodeRefs.current.delete(d.codigo)
                       }}
                       className={nodeClass(d.codigo)}
+                      aria-pressed={selected === d.codigo}
                       onClick={() => setSelected((s) => (s === d.codigo ? null : d.codigo))}
                       title={d.nome}
                     >
@@ -194,6 +197,7 @@ export default function Fluxograma() {
               ))}
             </div>
           </div>
+        </div>
         </div>
 
         <aside className="fluxo-panel">

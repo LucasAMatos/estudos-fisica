@@ -46,11 +46,6 @@ export default function Home() {
               </Link>
             )
           })}
-          <Link to="/tom" className="card">
-            <h3>Guia de tom</h3>
-            <p>Como escrevemos: mentor informal, direto ao ponto e honesto sobre dificuldade.</p>
-            <span className="card-cta">Ler o guia →</span>
-          </Link>
           <Link to="/referencias" className="card">
             <h3>Referências</h3>
             <p>Os clássicos de cada disciplina: Halliday, Nussenzveig, Griffiths e companhia.</p>

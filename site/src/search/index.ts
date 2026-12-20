@@ -39,7 +39,6 @@ export function indice(): Entrada[] {
     ['Fluxograma', '/fluxograma', 'Pré-requisitos: o que trava o quê'],
     ['Referências', '/referencias', 'Livros sugeridos por disciplina'],
     ['Tábuas de cálculo', '/tabuas', 'Derivadas e integrais'],
-    ['Guia de tom', '/tom', 'Como escrevemos o conteúdo'],
     ['Sugestões', '/sugestoes', 'Fale com a gente'],
     ['Projeto', '/projeto', 'O que é o estudos-física, para quem e como funciona'],
     ['O que já temos', '/conteudo', 'Mapa do site: páginas e recursos disponíveis'],

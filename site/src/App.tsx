@@ -10,7 +10,6 @@ import Conteudo from './pages/Conteudo'
 import Exercicios from './pages/Exercicios'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
-import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
 import BuscaGlobal from './components/BuscaGlobal'
 import Menu from './components/Menu'
@@ -25,7 +24,7 @@ export default function App() {
   const location = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
-    const titles: Record<string, string> = { '/': '', '/tom': 'Guia de tom' }
+    const titles: Record<string, string> = { '/': '' }
     const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
     if (t) document.title = `${t} · estudos-física`
     else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
@@ -69,7 +68,6 @@ export default function App() {
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />
             <Route path="/disciplina/:codigo" element={<Disciplina />} />
-            <Route path="/tom" element={<Tom />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

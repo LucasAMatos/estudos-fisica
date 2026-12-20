@@ -1,0 +1,138 @@
+// Índice de busca global, montado a partir dos dados do site.
+// Nada de backend: o índice vive no bundle e é atualizado junto com o conteúdo.
+import { cursos, grade } from '../data/grade'
+import { referencias } from '../data/referencias'
+import { tabuas } from '../data/tabuas'
+
+export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Página'
+
+export interface Entrada {
+  id: string
+  tipo: Tipo
+  titulo: string
+  sub: string
+  to: string
+  busca: string
+}
+
+export interface Resultado extends Entrada {
+  score: number
+}
+
+export function normalizar(s: string) {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+let cache: Entrada[] | null = null
+
+export function indice(): Entrada[] {
+  if (cache) return cache
+  const entradas: Entrada[] = []
+
+  // Páginas fixas
+  const paginas: [string, string, string][] = [
+    ['Início', '/', 'Página inicial'],
+    ['Grade curricular', '/grade', 'Disciplinas da Licenciatura e do Bacharelado'],
+    ['Fluxograma', '/fluxograma', 'Pré-requisitos: o que trava o quê'],
+    ['Referências', '/referencias', 'Livros sugeridos por disciplina'],
+    ['Tábuas de cálculo', '/tabuas', 'Derivadas e integrais'],
+    ['Guia de tom', '/tom', 'Como escrevemos o conteúdo'],
+    ['Sugestões', '/sugestoes', 'Fale com a gente'],
+  ]
+  for (const [titulo, to, sub] of paginas) {
+    entradas.push({ id: `pagina:${to}`, tipo: 'Página', titulo, sub, to, busca: `${titulo} ${sub}` })
+  }
+
+  // Cursos
+  for (const c of cursos) {
+    entradas.push({
+      id: `curso:${c.id}`,
+      tipo: 'Curso',
+      titulo: c.nome,
+      sub: `Grade · ${grade.meta[c.id].turno ?? ''}`,
+      to: `/grade/${c.id}`,
+      busca: `${c.nome} grade curricular`,
+    })
+  }
+
+  // Disciplinas (deduplicadas por código)
+  const porCodigo = new Map<string, { nome: string; ocorrencias: string[] }>()
+  for (const c of cursos) {
+    for (const ano of grade.cursos[c.id]) {
+      for (const d of ano.disciplinas) {
+        const atual = porCodigo.get(d.codigo) ?? { nome: d.nome, ocorrencias: [] }
+        atual.ocorrencias.push(`${c.nome} · ${ano.ano}`)
+        porCodigo.set(d.codigo, atual)
+      }
+    }
+  }
+  for (const [codigo, { nome, ocorrencias }] of porCodigo) {
+    entradas.push({
+      id: `disciplina:${codigo}`,
+      tipo: 'Disciplina',
+      titulo: `${codigo} · ${nome}`,
+      sub: ocorrencias.join(' / '),
+      to: `/disciplina/${codigo}`,
+      busca: `${codigo} ${nome} ${ocorrencias.join(' ')}`,
+    })
+  }
+
+  // Fórmulas das tábuas
+  for (const t of tabuas) {
+    for (const secao of t.secoes) {
+      for (const f of secao.formulas) {
+        entradas.push({
+          id: `tabua:${t.id}:${secao.titulo}:${f.nome}`,
+          tipo: 'Tábua',
+          titulo: f.nome,
+          sub: `${t.titulo} · ${secao.titulo}`,
+          to: `/tabuas/${t.id}`,
+          busca: `${f.nome} ${f.latex} ${t.titulo} ${secao.titulo}`,
+        })
+      }
+    }
+  }
+
+  // Livros sugeridos
+  const nomeDaDisciplina = new Map<string, string>()
+  for (const [codigo, { nome }] of porCodigo) nomeDaDisciplina.set(codigo, nome)
+  for (const [codigo, lista] of Object.entries(referencias)) {
+    for (const r of lista) {
+      entradas.push({
+        id: `ref:${codigo}:${r.autores}:${r.titulo}`,
+        tipo: 'Referência',
+        titulo: r.titulo,
+        sub: `${r.autores} · ${nomeDaDisciplina.get(codigo) ?? codigo}`,
+        to: `/disciplina/${codigo}`,
+        busca: `${r.autores} ${r.titulo} ${r.nota ?? ''} ${nomeDaDisciplina.get(codigo) ?? ''}`,
+      })
+    }
+  }
+
+  cache = entradas
+  return entradas
+}
+
+export function buscar(q: string, limite = 20): Resultado[] {
+  const nq = normalizar(q.trim())
+  if (nq.length < 2) return []
+  const tokens = nq.split(/\s+/)
+
+  const out: Resultado[] = []
+  for (const e of indice()) {
+    const t = normalizar(e.titulo)
+    const b = normalizar(e.busca)
+    let score = 0
+    if (t === nq) score = 100
+    else if (t.startsWith(nq)) score = 80
+    else if (t.includes(nq)) score = 60
+    else if (b.includes(nq)) score = 40
+    else if (tokens.every((tok) => b.includes(tok))) score = 20
+    if (score > 0) out.push({ ...e, score })
+  }
+
+  return out.sort((a, b) => b.score - a.score || a.titulo.localeCompare(b.titulo, 'pt-BR')).slice(0, limite)
+}

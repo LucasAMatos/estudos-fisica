@@ -9,6 +9,7 @@ import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
 import NotFound from './pages/NotFound'
+import BuscaGlobal from './components/BuscaGlobal'
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas.
 const Tabuas = lazy(() => import('./pages/Tabuas'))
@@ -31,14 +32,17 @@ export default function App() {
           <Link to="/" className="brand">
             <span className="brand-mark">⚛</span> estudos-física
           </Link>
-          <nav className="nav">
-            <NavLink to="/" end>Início</NavLink>
-            <NavLink to="/grade">Grade</NavLink>
-            <NavLink to="/fluxograma">Fluxograma</NavLink>
-            <NavLink to="/referencias">Referências</NavLink>
-            <NavLink to="/tabuas">Tábuas</NavLink>
-            <NavLink to="/tom">Tom</NavLink>
-          </nav>
+          <div className="header-acoes">
+            <BuscaGlobal />
+            <nav className="nav">
+              <NavLink to="/" end>Início</NavLink>
+              <NavLink to="/grade">Grade</NavLink>
+              <NavLink to="/fluxograma">Fluxograma</NavLink>
+              <NavLink to="/referencias">Referências</NavLink>
+              <NavLink to="/tabuas">Tábuas</NavLink>
+              <NavLink to="/tom">Tom</NavLink>
+            </nav>
+          </div>
         </div>
       </header>
 

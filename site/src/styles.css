@@ -1142,3 +1142,149 @@ h3 {
     text-decoration: none;
   }
 }
+
+/* busca global */
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.busca-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+.busca-botao:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.busca-botao kbd,
+.busca-rodape kbd {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  background: var(--bg);
+}
+
+.busca-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 1rem 1rem;
+}
+
+.busca-modal {
+  width: min(100%, 620px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+}
+
+.busca-input {
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 1rem 1.2rem;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.busca-input:focus {
+  outline: none;
+}
+
+.busca-lista {
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.busca-grupo-titulo {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 0.6rem 0.6rem 0.3rem;
+}
+
+.busca-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.busca-item.ativo {
+  background: var(--accent-soft);
+}
+
+.busca-titulo {
+  font-size: 0.9rem;
+}
+
+.busca-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.busca-vazio {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.8rem 0.6rem;
+  margin: 0;
+}
+
+.busca-rodape {
+  display: flex;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 1rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.busca-rodape span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .header-acoes {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .busca-botao-texto,
+  .busca-botao kbd {
+    display: none;
+  }
+  .busca-overlay {
+    padding-top: 4vh;
+  }
+}

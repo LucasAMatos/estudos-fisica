@@ -31,6 +31,8 @@ const GRUPOS: Grupo[] = [
     id: 'sobre',
     titulo: 'Sobre',
     itens: [
+      { to: '/projeto', label: 'Projeto' },
+      { to: '/conteudo', label: 'O que já temos' },
       { to: '/tom', label: 'Guia de tom' },
       { to: '/sugestoes', label: 'Sugestões' },
     ],

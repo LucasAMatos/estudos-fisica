@@ -5,6 +5,8 @@ import Grade from './pages/Grade'
 import Fluxograma from './pages/Fluxograma'
 import Referencias from './pages/Referencias'
 import Sugestoes from './pages/Sugestoes'
+import Projeto from './pages/Projeto'
+import Conteudo from './pages/Conteudo'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
@@ -57,6 +59,8 @@ export default function App() {
             <Route path="/referencias" element={<Referencias />} />
             <Route path="/referencias/:curso" element={<Referencias />} />
             <Route path="/sugestoes" element={<Sugestoes />} />
+            <Route path="/projeto" element={<Projeto />} />
+            <Route path="/conteudo" element={<Conteudo />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />

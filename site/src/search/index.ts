@@ -41,6 +41,8 @@ export function indice(): Entrada[] {
     ['Tábuas de cálculo', '/tabuas', 'Derivadas e integrais'],
     ['Guia de tom', '/tom', 'Como escrevemos o conteúdo'],
     ['Sugestões', '/sugestoes', 'Fale com a gente'],
+    ['Projeto', '/projeto', 'O que é o estudos-física, para quem e como funciona'],
+    ['O que já temos', '/conteudo', 'Mapa do site: páginas e recursos disponíveis'],
   ]
   for (const [titulo, to, sub] of paginas) {
     entradas.push({ id: `pagina:${to}`, tipo: 'Página', titulo, sub, to, busca: `${titulo} ${sub}` })

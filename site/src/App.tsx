@@ -7,6 +7,7 @@ import Referencias from './pages/Referencias'
 import Sugestoes from './pages/Sugestoes'
 import Projeto from './pages/Projeto'
 import Conteudo from './pages/Conteudo'
+import Exercicios from './pages/Exercicios'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import Tom from './pages/Tom'
@@ -61,6 +62,8 @@ export default function App() {
             <Route path="/sugestoes" element={<Sugestoes />} />
             <Route path="/projeto" element={<Projeto />} />
             <Route path="/conteudo" element={<Conteudo />} />
+            <Route path="/exercicios" element={<Exercicios />} />
+            <Route path="/exercicios/:livro" element={<Exercicios />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />

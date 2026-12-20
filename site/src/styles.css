@@ -1446,6 +1446,66 @@ h3 {
   border-bottom: none;
 }
 
+/* exercícios dos livros */
+.busca-capitulo {
+  max-width: 22rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.capitulos {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.capitulo {
+  padding: 0.6rem 1rem;
+}
+
+.capitulo + .capitulo {
+  border-top: 1px solid var(--line);
+}
+
+.capitulo.feito {
+  background: var(--accent-soft);
+}
+
+.capitulo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.capitulo-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+.capitulo.feito .capitulo-titulo {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.capitulo-topicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0 2.05rem;
+}
+
+.chip-link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 /* --- botão de tema --- */
 .tema-botao {
   display: inline-flex;

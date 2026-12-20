@@ -8,7 +8,11 @@
     "dev": "npm run grade && vite",
     "build": "npm run grade && vite build && node scripts/write-version.mjs",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "test": "npm run grade && vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "e2e:server": "wrangler d1 migrations apply estudos-fisica-db --local && wrangler dev --port 8787 --var ADMIN_PASSWORD:teste"
   },
   "dependencies": {
     "katex": "^0.19.1",
@@ -18,12 +22,14 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/katex": "^0.16.8",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.0.0"
   }
 }

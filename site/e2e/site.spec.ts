@@ -1,0 +1,66 @@
+import { expect, test } from '@playwright/test'
+
+test('home e menu agrupado', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.getByRole('button', { name: 'Curso' }).click()
+  await page.getByRole('link', { name: 'Grade curricular' }).click()
+  await expect(page).toHaveURL(/\/grade$/)
+})
+
+test('grade lista disciplinas e botões de exportação', async ({ page }) => {
+  await page.goto('/grade/licenciatura')
+  await expect(page.getByRole('heading', { name: '1º ano', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: /2FIS117/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'CSV' })).toBeVisible()
+})
+
+test('tábuas renderizam KaTeX e filtram', async ({ page }) => {
+  await page.goto('/tabuas/integrais')
+  await expect(page.locator('.katex').first()).toBeVisible()
+  const antes = await page.locator('.formula').count()
+  expect(antes).toBeGreaterThan(1)
+  await page.getByLabel('Filtrar fórmulas').fill('gaussiana')
+  await expect(page.locator('.formula')).toHaveCount(1)
+  await expect(page.getByText('Gaussiana', { exact: true })).toBeVisible()
+})
+
+test('busca global (Ctrl+K) navega para o resultado', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: /Abrir busca/ })).toBeVisible()
+  await page.keyboard.press('Control+k')
+  const input = page.getByRole('combobox')
+  await expect(input).toBeVisible()
+  await input.fill('gaussiana')
+  await expect(page.getByRole('option', { name: /Gaussiana/ })).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/tabuas\/integrais/)
+})
+
+test('envia sugestão pelo formulário', async ({ page }) => {
+  await page.goto('/sugestoes')
+  await page.getByLabel('Sua sugestão *').fill('E2E: sugestão criada por teste automatizado')
+  await page.getByRole('button', { name: 'Enviar sugestão' }).click()
+  await expect(page.getByText('Recebido!')).toBeVisible()
+})
+
+test('alterna o tema claro/escuro', async ({ page }) => {
+  await page.goto('/')
+  const botao = page.getByRole('button', { name: /Tema:/ })
+  await botao.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await botao.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
+test('progresso de exercícios persiste após reload', async ({ page }) => {
+  await page.goto('/exercicios/halliday')
+  await page.getByRole('checkbox').first().check()
+  await page.reload()
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
+})
+
+test('404 amigável', async ({ page }) => {
+  await page.goto('/nao-existe')
+  await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()
+})

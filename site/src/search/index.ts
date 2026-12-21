@@ -1,11 +1,12 @@
 // Índice de busca global, montado a partir dos dados do site.
 // Nada de backend: o índice vive no bundle e é atualizado junto com o conteúdo.
 import { cursos, grade } from '../data/grade'
+import { glossario } from '../data/glossario'
 import { referencias } from '../data/referencias'
 import { tabuas } from '../data/tabuas'
 import { listas } from '../data/listas'
 
-export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Lista' | 'Página'
+export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Lista' | 'Termo' | 'Página'
 
 export interface Entrada {
   id: string
@@ -110,6 +111,18 @@ export function indice(): Entrada[] {
       busca: `${l.titulo} ${l.subtitulo} halliday capítulo ${l.capitulo} lista exercícios resoluções ${l.exercicios
         .map((e) => e.titulo)
         .join(' ')}`,
+    })
+  }
+
+  // Termos do glossário
+  for (const t of glossario) {
+    entradas.push({
+      id: `termo:${t.id}`,
+      tipo: 'Termo',
+      titulo: t.ingles ? `${t.termo} / ${t.ingles}` : t.termo,
+      sub: `Glossário · ${t.area}`,
+      to: `/glossario#${t.id}`,
+      busca: `${t.termo} ${t.ingles ?? ''} ${t.definicao} ${t.area} ${(t.sinonimos ?? []).join(' ')}`,
     })
   }
 

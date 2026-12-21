@@ -16,6 +16,7 @@ import BuscaGlobal from './components/BuscaGlobal'
 import Menu from './components/Menu'
 import Tema from './components/Tema'
 import Pwa from './components/Pwa'
+import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas.
@@ -78,7 +79,9 @@ export default function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>UEL · Curso de Física</span>
+          <span>
+            UEL · Curso de Física · <Versao />
+          </span>
           <span>
             Conteúdo aberto sob licença MIT ·{' '}
             <Link to="/sugestoes">Sugestões</Link> ·{' '}

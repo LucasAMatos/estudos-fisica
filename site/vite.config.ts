@@ -1,8 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import pkg from './package.json'
 
 export default defineConfig({
+  define: {
+    // Versão exibida no rodapé; o deploy roda em GitHub Actions, onde GITHUB_SHA existe.
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __COMMIT_SHA__: JSON.stringify(process.env.GITHUB_SHA || 'dev'),
+  },
   plugins: [
     react(),
     VitePWA({

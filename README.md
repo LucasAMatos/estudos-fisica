@@ -79,12 +79,25 @@ npx wrangler secret put ADMIN_PASSWORD   # define ou troca a senha
 
 Endpoints autenticados (Bearer): `GET /api/sugestoes`, `PATCH /api/sugestoes/:id` (status: nova, lida, resolvida, arquivada) e `DELETE /api/sugestoes/:id`.
 
-Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com o SHA publicado, então nada é re-publicado sem mudança.
+Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com a versão, o SHA publicado e a data do build, então nada é re-publicado sem mudança.
 
 Para ativar, configure os secrets do repositório (Settings → Secrets and variables → Actions):
 
 - `CLOUDFLARE_API_TOKEN` — API token da Cloudflare com permissão de Workers
 - `CLOUDFLARE_ACCOUNT_ID`
+
+### Versionamento e release
+
+O site segue [SemVer](https://semver.org/lang/pt-BR/). A versão fica em `site/package.json` e aparece no rodapé do site (`v0.1.0 · 0a69400`, com link para o commit); builds locais mostram `v0.1.0-dev`. O aviso de atualização do PWA também identifica a versão nova.
+
+Para publicar uma release:
+
+1. Suba a versão em `site/package.json` (ex.: `npm version minor --no-git-tag-version` dentro de `site/`).
+2. Faça o merge na `main`: o deploy publica automaticamente.
+3. Com o deploy no ar, crie a tag e a release no commit da `main`:
+   ```bash
+   gh release create v0.2.0 --target main --generate-notes
+   ```
 
 ### PWA
 

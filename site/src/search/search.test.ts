@@ -8,7 +8,7 @@ describe('busca global', () => {
 
   it('monta o índice com todos os tipos de conteúdo', () => {
     const tipos = new Set(indice().map((e) => e.tipo))
-    expect(tipos).toEqual(new Set(['Disciplina', 'Curso', 'Tábua', 'Referência', 'Página']))
+    expect(tipos).toEqual(new Set(['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Página']))
   })
 
   it('acha disciplina pelo código', () => {
@@ -26,6 +26,11 @@ describe('busca global', () => {
     const livros = r.filter((x) => x.tipo === 'Referência')
     expect(livros.length).toBeGreaterThan(0)
     expect(livros.every((x) => x.sub.includes('Halliday'))).toBe(true)
+  })
+
+  it('acha lista de exercícios pelo título', () => {
+    const r = buscar('movimento em uma dimensão')
+    expect(r[0]).toMatchObject({ tipo: 'Lista', to: '/exercicios/lista/halliday-cap2' })
   })
 
   it('ignora busca com menos de 2 letras', () => {

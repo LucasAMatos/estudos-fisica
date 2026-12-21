@@ -101,6 +101,7 @@ O site é instalável e funciona offline (os assets do build ficam em cache; `/a
 - [x] Mapear a grade curricular do curso
 - [x] Publicar o MVP do site (grade navegável por disciplina)
 - [x] Campo de sugestões (API + D1)
+- [x] Primeira lista de exercícios resolvida (Halliday, cap. 2)
 - [ ] Preencher as páginas de disciplina
 - [ ] Domínio próprio (opcional)
 - [ ] App (futuro)

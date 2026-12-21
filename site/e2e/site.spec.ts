@@ -8,6 +8,11 @@ test('home e menu agrupado', async ({ page }) => {
   await expect(page).toHaveURL(/\/grade$/)
 })
 
+test('rodapé mostra a versão do site', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.footer .versao')).toHaveText(/^v\d+\.\d+\.\d+/)
+})
+
 test('grade lista disciplinas e botões de exportação', async ({ page }) => {
   await page.goto('/grade/licenciatura')
   await expect(page.getByRole('heading', { name: '1º ano', exact: true })).toBeVisible()

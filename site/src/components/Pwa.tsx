@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { buscarVersaoPublicada, rotuloVersao, type VersaoSite } from '../version'
 
 interface PromptInstalacao extends Event {
   prompt: () => Promise<void>
@@ -12,11 +13,26 @@ export default function Pwa() {
   const [dispensado, setDispensado] = useState(
     () => sessionStorage.getItem(CHAVE_DISPENSA) === 'dispensado',
   )
+  const [novaVersao, setNovaVersao] = useState<VersaoSite | null>(null)
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW()
+
+  useEffect(() => {
+    if (!needRefresh) {
+      setNovaVersao(null)
+      return
+    }
+    let ativo = true
+    buscarVersaoPublicada().then((v) => {
+      if (ativo) setNovaVersao(v)
+    })
+    return () => {
+      ativo = false
+    }
+  }, [needRefresh])
 
   useEffect(() => {
     function aoPrompt(e: Event) {
@@ -49,7 +65,9 @@ export default function Pwa() {
     <>
       {needRefresh && (
         <div className="pwa-toast" role="status">
-          <span>Nova versão disponível.</span>
+          <span>
+            Nova versão disponível{novaVersao ? `: ${rotuloVersao(novaVersao)}` : ''}.
+          </span>
           <button className="btn" onClick={() => updateServiceWorker(true)}>
             Recarregar
           </button>

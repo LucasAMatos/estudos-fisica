@@ -463,6 +463,14 @@ h3 {
   flex-wrap: wrap;
 }
 
+.versao {
+  white-space: nowrap;
+}
+
+.versao a {
+  color: inherit;
+}
+
 /* fluxograma */
 .fluxo-legend {
   display: flex;

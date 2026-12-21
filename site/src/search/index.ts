@@ -3,8 +3,9 @@
 import { cursos, grade } from '../data/grade'
 import { referencias } from '../data/referencias'
 import { tabuas } from '../data/tabuas'
+import { listas } from '../data/listas'
 
-export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Página'
+export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Lista' | 'Página'
 
 export interface Entrada {
   id: string
@@ -96,6 +97,20 @@ export function indice(): Entrada[] {
         })
       }
     }
+  }
+
+  // Listas de exercícios resolvidas
+  for (const l of listas) {
+    entradas.push({
+      id: `lista:${l.id}`,
+      tipo: 'Lista',
+      titulo: l.titulo,
+      sub: `Lista · cap. ${l.capitulo} · ${l.exercicios.length} exercícios com resoluções`,
+      to: `/exercicios/lista/${l.id}`,
+      busca: `${l.titulo} ${l.subtitulo} halliday capítulo ${l.capitulo} lista exercícios resoluções ${l.exercicios
+        .map((e) => e.titulo)
+        .join(' ')}`,
+    })
   }
 
   // Livros sugeridos

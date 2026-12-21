@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CHAVE_PROGRESSO, livroPorId, livros } from '../data/exercicios'
+import { listaDoCapitulo, listasDoLivro } from '../data/listas'
 import { disciplinaPorCodigo } from '../data/grade'
 
 function normalizar(s: string) {
@@ -13,6 +14,7 @@ function normalizar(s: string) {
 export default function Exercicios() {
   const { livro } = useParams()
   const ativo = livroPorId(livro)
+  const listas = listasDoLivro(ativo.id)
 
   const [busca, setBusca] = useState('')
   const [estudados, setEstudados] = useState<Set<string>>(() => {
@@ -89,9 +91,27 @@ export default function Exercicios() {
         </span>
       </div>
 
+      {listas.length > 0 && (
+        <section className="listas-livro" aria-labelledby="listas-livro-titulo">
+          <h2 id="listas-livro-titulo">Listas resolvidas</h2>
+          <div className="cards">
+            {listas.map((l) => (
+              <Link key={l.id} to={`/exercicios/lista/${l.id}`} className="card">
+                <h3>{l.titulo}</h3>
+                <p className="muted small">
+                  Capítulo {l.capitulo} · {l.exercicios.length} exercícios com resoluções
+                </p>
+                <span className="card-cta">Abrir lista →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <p className="muted small">
         Aqui não tem enunciado: os exercícios são do livro (e têm direitos autorais). Esta página é o mapa
-        — capítulo certo, tópico e disciplina. O progresso fica salvo só no seu navegador.
+        — capítulo certo, tópico e disciplina. O progresso fica salvo só no seu navegador. As listas
+        resolvidas, quando existem, são versões reformuladas com crédito à obra e resoluções próprias.
       </p>
 
       <label className="field busca-capitulo">
@@ -127,6 +147,7 @@ export default function Exercicios() {
                 {caps.map((c) => {
                   const id = `${ativo.id}-${volume.id}-${c.numero}`
                   const feito = estudados.has(id)
+                  const lista = listaDoCapitulo(ativo.id, volume.id, c.numero)
                   return (
                     <li key={id} className={`capitulo ${feito ? 'feito' : ''}`}>
                       <label className="capitulo-check">
@@ -140,6 +161,11 @@ export default function Exercicios() {
                             {t}
                           </span>
                         ))}
+                        {lista && (
+                          <Link className="chip chip-link" to={`/exercicios/lista/${lista.id}`}>
+                            Lista resolvida →
+                          </Link>
+                        )}
                       </div>
                     </li>
                   )

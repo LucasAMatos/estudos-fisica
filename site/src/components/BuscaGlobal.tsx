@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { buscar, Resultado, Tipo } from '../search'
 
-const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Página']
+const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Página']
 
 export default function BuscaGlobal() {
   const [aberto, setAberto] = useState(false)
@@ -99,7 +99,7 @@ export default function BuscaGlobal() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={aoTeclarNoInput}
-          placeholder="Buscar disciplina, tábua, referência…"
+          placeholder="Buscar disciplina, tábua, lista, referência…"
           role="combobox"
           aria-expanded={flat.length > 0}
           aria-controls="busca-lista"

@@ -60,6 +60,17 @@ test('progresso de exercícios persiste após reload', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })
 
+test('lista de exercícios abre com resolução recolhível', async ({ page }) => {
+  await page.goto('/exercicios/halliday')
+  await page.getByRole('link', { name: /Movimento em uma dimensão/ }).first().click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimento em uma dimensão' })).toBeVisible()
+  const sol = page.locator('details.sol').first()
+  await expect(sol).toHaveJSProperty('open', false)
+  await sol.locator('summary').click()
+  await expect(sol).toHaveJSProperty('open', true)
+  await expect(sol.getByText('Estratégia.')).toBeVisible()
+})
+
 test('404 amigável', async ({ page }) => {
   await page.goto('/nao-existe')
   await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()

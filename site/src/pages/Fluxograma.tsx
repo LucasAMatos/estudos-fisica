@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { cursos, grade } from '../data/grade'
+import { cursos, grade, ofertaLabel, semestresDoCurso } from '../data/grade'
 
 type Pos = { x: number; y: number; w: number; h: number }
 type Edge = { from: string; to: string }
@@ -9,6 +9,7 @@ export default function Fluxograma() {
   const { curso } = useParams()
   const selecionado = cursos.find((c) => c.id === curso) ?? cursos[0]
   const [selected, setSelected] = useState<string | null>(null)
+  const [visao, setVisao] = useState<'semestre' | 'ano'>('semestre')
   const [positions, setPositions] = useState<Record<string, Pos>>({})
   const canvasRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef(new Map<string, HTMLButtonElement>())
@@ -22,6 +23,18 @@ export default function Fluxograma() {
   )
   const byCode = useMemo(() => new Map(flat.map((d) => [d.codigo, d])), [flat])
   const order = useMemo(() => new Map(flat.map((d, i) => [d.codigo, i])), [flat])
+
+  const colunas = useMemo(() => {
+    if (visao === 'ano') {
+      return grade.cursos[selecionado.id].map((a) => ({
+        chave: a.ano,
+        titulo: a.ano,
+        oferta: '',
+        disciplinas: a.disciplinas,
+      }))
+    }
+    return semestresDoCurso(selecionado.id)
+  }, [selecionado.id, visao])
 
   const { requires, unlocks } = useMemo(() => {
     const requires = new Map<string, string[]>()
@@ -89,7 +102,7 @@ export default function Fluxograma() {
 
   useLayoutEffect(() => {
     measure()
-  }, [selecionado.id, selected])
+  }, [selecionado.id, selected, visao])
 
   useEffect(() => {
     const onResize = () => measure()
@@ -156,6 +169,31 @@ export default function Fluxograma() {
         ))}
       </div>
 
+      <div className="fluxo-vista" role="group" aria-label="Modo de visualização do fluxograma">
+        <button
+          type="button"
+          className={visao === 'semestre' ? 'active' : ''}
+          aria-pressed={visao === 'semestre'}
+          onClick={() => setVisao('semestre')}
+        >
+          Por semestre
+        </button>
+        <button
+          type="button"
+          className={visao === 'ano' ? 'active' : ''}
+          aria-pressed={visao === 'ano'}
+          onClick={() => setVisao('ano')}
+        >
+          Por ano
+        </button>
+      </div>
+
+      {visao === 'semestre' && (
+        <p className="muted small">
+          Disciplinas de oferta anual ficam na coluna “anual” e valem para o 1º e o 2º semestre.
+        </p>
+      )}
+
       <div className="fluxo-legend">
         <span><i className="dot req" /> exige antes</span>
         <span><i className="dot selected" /> selecionada</span>
@@ -164,7 +202,9 @@ export default function Fluxograma() {
 
       <div className="fluxo-layout">
         <div>
-          <p className="muted small dica-scroll">Arraste para o lado para ver todos os anos →</p>
+          <p className="muted small dica-scroll">
+            Arraste para o lado para ver {visao === 'semestre' ? 'todos os semestres' : 'todos os anos'} →
+          </p>
           <div className="fluxo-scroll">
           <div className="fluxo-canvas" ref={canvasRef}>
             <svg className="fluxo-svg" width={size.w} height={size.h} aria-hidden="true">
@@ -172,13 +212,16 @@ export default function Fluxograma() {
                 <path key={`${e.from}-${e.to}`} d={path(e)} className={edgeClass(e)} />
               ))}
             </svg>
-            <div className="fluxo-cols">
-              {anos.map((ano) => (
-                <div className="fluxo-col" key={ano.ano}>
-                  <h3>{ano.ano}</h3>
-                  {ano.disciplinas.map((d) => (
+            <div
+              className="fluxo-cols"
+              style={{ gridTemplateColumns: `repeat(${colunas.length}, minmax(160px, 1fr))` }}
+            >
+              {colunas.map((col) => (
+                <div className="fluxo-col" key={col.chave}>
+                  <h3>{col.titulo}</h3>
+                  {col.disciplinas.map((d) => (
                     <button
-                      key={`${ano.ano}-${d.codigo}`}
+                      key={`${col.chave}-${d.codigo}`}
                       type="button"
                       ref={(el) => {
                         if (el) nodeRefs.current.set(d.codigo, el)
@@ -205,7 +248,7 @@ export default function Fluxograma() {
             <>
               <p className="eyebrow">Selecionada</p>
               <h3>{selecionada.nome}</h3>
-              <p className="muted">{selecionada.ano} · {selecionada.codigo}</p>
+              <p className="muted">{selecionada.ano} · {selecionada.codigo} · {ofertaLabel(selecionada.oferta)}</p>
               <Link to={`/disciplina/${selecionada.codigo}`}>Abrir disciplina →</Link>
 
               <h3>Exige antes ({chain.req.size})</h3>

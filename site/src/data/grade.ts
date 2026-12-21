@@ -24,6 +24,51 @@ export interface CursoMeta {
 
 export type CursoId = 'licenciatura' | 'bacharelado'
 
+export interface ColunaGrade {
+  chave: string
+  titulo: string
+  ano: string
+  oferta: string
+  disciplinas: Disciplina[]
+}
+
+const ORDEM_OFERTA = ['1S', '2S', 'A']
+
+const ROTULOS_OFERTA: Record<string, string> = {
+  '1S': '1º semestre',
+  '2S': '2º semestre',
+  A: 'anual',
+}
+
+export function ofertaLabel(oferta: string) {
+  return ROTULOS_OFERTA[oferta] ?? oferta
+}
+
+// Quebra a grade do curso em colunas: uma por semestre de oferta (1S/2S) e,
+// quando existe, uma para as disciplinas anuais (A), que valem para o ano todo.
+export function semestresDoCurso(curso: CursoId): ColunaGrade[] {
+  const colunas: ColunaGrade[] = []
+  for (const ano of grade.cursos[curso]) {
+    const ofertas = [...new Set(ano.disciplinas.map((d) => d.oferta))]
+    ofertas.sort((a, b) => ordemDaOferta(a) - ordemDaOferta(b))
+    for (const oferta of ofertas) {
+      colunas.push({
+        chave: `${ano.ano}-${oferta}`,
+        titulo: `${ano.ano} · ${ofertaLabel(oferta)}`,
+        ano: ano.ano,
+        oferta,
+        disciplinas: ano.disciplinas.filter((d) => d.oferta === oferta),
+      })
+    }
+  }
+  return colunas
+}
+
+function ordemDaOferta(oferta: string) {
+  const i = ORDEM_OFERTA.indexOf(oferta)
+  return i === -1 ? ORDEM_OFERTA.length : i
+}
+
 export interface GradeData {
   meta: Record<CursoId, CursoMeta>
   cursos: Record<CursoId, Ano[]>

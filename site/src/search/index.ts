@@ -1,11 +1,12 @@
 // Índice de busca global, montado a partir dos dados do site.
 // Nada de backend: o índice vive no bundle e é atualizado junto com o conteúdo.
 import { cursos, grade } from '../data/grade'
+import { glossario } from '../data/glossario'
 import { referencias } from '../data/referencias'
 import { tabuas } from '../data/tabuas'
 import { listas } from '../data/listas'
 
-export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Lista' | 'Página'
+export type Tipo = 'Disciplina' | 'Curso' | 'Tábua' | 'Referência' | 'Lista' | 'Termo' | 'Página'
 
 export interface Entrada {
   id: string
@@ -44,6 +45,8 @@ export function indice(): Entrada[] {
     ['Projeto', '/projeto', 'O que é o estudos-física, para quem e como funciona'],
     ['O que já temos', '/conteudo', 'Mapa do site: páginas e recursos disponíveis'],
     ['Exercícios dos livros', '/exercicios', 'Capítulos do Halliday e do Stewart por volume e tópico'],
+    ['Listas de exercícios', '/exercicios/listas', 'Exercícios resolvidos por disciplina e tópico'],
+    ['Guia de ABNT', '/abnt', 'Citações, referências, formatação e checklist do trabalho'],
   ]
   for (const [titulo, to, sub] of paginas) {
     entradas.push({ id: `pagina:${to}`, tipo: 'Página', titulo, sub, to, busca: `${titulo} ${sub}` })
@@ -105,11 +108,23 @@ export function indice(): Entrada[] {
       id: `lista:${l.id}`,
       tipo: 'Lista',
       titulo: l.titulo,
-      sub: `Lista · cap. ${l.capitulo} · ${l.exercicios.length} exercícios com resoluções`,
+      sub: `Lista · ${l.topicos.join(', ')} · ${l.exercicios.length} exercícios`,
       to: `/exercicios/lista/${l.id}`,
-      busca: `${l.titulo} ${l.subtitulo} halliday capítulo ${l.capitulo} lista exercícios resoluções ${l.exercicios
-        .map((e) => e.titulo)
-        .join(' ')}`,
+      busca: `${l.titulo} ${l.subtitulo} ${l.topicos.join(' ')} ${l.nivel} ${
+        porCodigo.get(l.disciplina)?.nome ?? ''
+      } lista exercícios resoluções ${l.exercicios.map((e) => e.titulo).join(' ')}`,
+    })
+  }
+
+  // Termos do glossário
+  for (const t of glossario) {
+    entradas.push({
+      id: `termo:${t.id}`,
+      tipo: 'Termo',
+      titulo: t.ingles ? `${t.termo} / ${t.ingles}` : t.termo,
+      sub: `Glossário · ${t.area}`,
+      to: `/glossario#${t.id}`,
+      busca: `${t.termo} ${t.ingles ?? ''} ${t.definicao} ${t.area} ${(t.sinonimos ?? []).join(' ')}`,
     })
   }
 

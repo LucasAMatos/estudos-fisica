@@ -21,6 +21,14 @@ export interface ResolucaoLista {
   atencao?: string
 }
 
+export type Nivel = 'basico' | 'medio' | 'avancado'
+
+export const NIVEIS: Record<Nivel, string> = {
+  basico: 'Básico',
+  medio: 'Médio',
+  avancado: 'Avançado',
+}
+
 export interface ExercicioLista {
   numero: number
   titulo: string
@@ -40,6 +48,9 @@ export interface Lista {
   subtitulo: string
   /** Código da disciplina na grade atual da UEL. */
   disciplina: string
+  /** Tópicos cobertos, usados no filtro da página de listas. */
+  topicos: string[]
+  nivel: Nivel
   fonte: string
   orientacoes: string[]
   exercicios: ExercicioLista[]
@@ -54,6 +65,8 @@ export const listas: Lista[] = [
     titulo: 'Movimento em uma dimensão',
     subtitulo: 'Capítulo 2 · 13 exercícios com resoluções',
     disciplina: '2FIS117',
+    topicos: ['Cinemática 1D', 'Gráficos x×t', 'Queda livre'],
+    nivel: 'medio',
     fonte:
       'Baseado em <em>Fundamentos de Física</em>, vol. 1 — Mecânica, 6ª edição, de David Halliday, Robert Resnick e Jearl Walker. Os enunciados foram reformulados para deixar explícitos os dados, as hipóteses e o que se pede em cada item; as resoluções são nossas.',
     orientacoes: [
@@ -422,6 +435,122 @@ export const listas: Lista[] = [
       },
     ],
   },
+  {
+    id: 'stewart-cap2',
+    livroId: 'stewart',
+    volumeId: 'v1',
+    capitulo: 2,
+    titulo: 'Limites e derivadas',
+    subtitulo: 'Cálculo I · 6 exercícios com resoluções',
+    disciplina: '2MAT165',
+    topicos: ['Limites', 'Continuidade', 'Derivadas', 'Regras de derivação'],
+    nivel: 'basico',
+    fonte:
+      'Exercícios próprios, alinhados aos tópicos do cap. 2 do Stewart (<em>Limites e Derivadas</em>). Enunciados e resoluções escritos para o estudos-física — nada copiado de listas de professores.',
+    orientacoes: [
+      'Em limites, substitua primeiro; se der indeterminação (0/0), manipule a expressão antes de concluir.',
+      'Para provar que um limite existe, os <strong>laterais</strong> precisam coincidir.',
+      'Nas derivadas, indique a regra usada antes de calcular.',
+    ],
+    exercicios: [
+      {
+        numero: 1,
+        titulo: 'Limite por fatoração',
+        marcadores: ['limites', 'indeterminação 0/0'],
+        enunciado: String.raw`<p>Calcule $\lim_{x\to 2} \dfrac{x^2-4}{x-2}$.</p>`,
+        resolucao: {
+          estrategia: 'Substituir $x=2$ dá $0/0$: fatorar e cancelar antes de tomar o limite.',
+          passos: [
+            String.raw`$x^2-4 = (x-2)(x+2)$.`,
+            String.raw`Para $x \neq 2$, $\dfrac{x^2-4}{x-2} = x+2$.`,
+            String.raw`$\lim_{x\to 2}(x+2) = 4$.`,
+          ],
+          resposta: '$4$',
+          atencao: String.raw`O limite não depende do valor da função em $x=2$: o cancelamento vale justamente porque $x \to 2$ não inclui $x=2$.`,
+        },
+      },
+      {
+        numero: 2,
+        titulo: 'Limite com módulo',
+        marcadores: ['limites laterais', 'existência do limite'],
+        enunciado: String.raw`<p>Existe $\lim_{x\to 1} \dfrac{x-1}{|x-1|}$? Justifique.</p>`,
+        resolucao: {
+          estrategia:
+            'Com $|x-1|$, calcule os limites laterais: o módulo muda de sinal em $x=1$.',
+          passos: [
+            String.raw`Para $x>1$: $|x-1| = x-1$ e o quociente vale $1$. Logo $\lim_{x\to 1^+} = 1$.`,
+            String.raw`Para $x<1$: $|x-1| = -(x-1)$ e o quociente vale $-1$. Logo $\lim_{x\to 1^-} = -1$.`,
+            'Como os laterais são diferentes, o limite não existe.',
+          ],
+          resposta: 'Não existe: os limites laterais valem $1$ e $-1$.',
+          atencao: 'Ver só um lado não prova nada sobre a existência do limite.',
+        },
+      },
+      {
+        numero: 3,
+        titulo: 'Derivada pela definição',
+        marcadores: ['derivadas', 'definição'],
+        enunciado: String.raw`<p>Use a definição $f'(x) = \lim_{h\to 0} \dfrac{f(x+h)-f(x)}{h}$ para derivar $f(x) = x^2 + 3x$.</p>`,
+        resolucao: {
+          estrategia:
+            'Monte o quociente de Newton, simplifique até sumir o $h$ do denominador e só então tome $h \to 0$.',
+          passos: [
+            String.raw`$f(x+h)-f(x) = (x+h)^2+3(x+h)-(x^2+3x) = 2xh+h^2+3h$.`,
+            String.raw`Dividindo por $h \neq 0$: $\dfrac{2xh+h^2+3h}{h} = 2x+h+3$.`,
+            String.raw`$\lim_{h\to 0}(2x+h+3) = 2x+3$.`,
+          ],
+          resposta: "$f'(x) = 2x+3$",
+          atencao: 'Não dá para tomar $h=0$ antes de cancelar o $h$ do denominador.',
+        },
+      },
+      {
+        numero: 4,
+        titulo: 'Regra do produto',
+        marcadores: ['derivadas', 'regra do produto'],
+        enunciado: String.raw`<p>Derive $f(x) = x \operatorname{sen} x$.</p>`,
+        resolucao: {
+          estrategia: 'É um produto de duas funções: $(uv)\' = u\'v + uv\'$.',
+          passos: [
+            String.raw`$f'(x) = (x)' \operatorname{sen} x + x (\operatorname{sen} x)'$.`,
+            String.raw`$= 1 \cdot \operatorname{sen} x + x \cos x$.`,
+          ],
+          resposta: String.raw`$f'(x) = \operatorname{sen} x + x\cos x$`,
+          atencao: 'Derivar cada fator e multiplicar os resultados dá outra coisa: a regra do produto tem a soma.',
+        },
+      },
+      {
+        numero: 5,
+        titulo: 'Regra da cadeia',
+        marcadores: ['derivadas', 'regra da cadeia'],
+        enunciado: String.raw`<p>Derive $f(x) = (2x+1)^5$.</p>`,
+        resolucao: {
+          estrategia: 'É uma composição $g(h(x))$: derive de fora para dentro, multiplicando pelas derivadas.',
+          passos: [
+            String.raw`$g(u) = u^5$ e $h(x) = 2x+1$.`,
+            String.raw`$g'(u) = 5u^4$ e $h'(x) = 2$.`,
+            String.raw`$f'(x) = 5(2x+1)^4 \cdot 2 = 10(2x+1)^4$.`,
+          ],
+          resposta: String.raw`$f'(x) = 10(2x+1)^4$`,
+        },
+      },
+      {
+        numero: 6,
+        titulo: 'Reta tangente',
+        marcadores: ['derivadas', 'reta tangente'],
+        enunciado: String.raw`<p>Encontre a reta tangente a $y = x^3$ no ponto $x = 1$.</p>`,
+        resolucao: {
+          estrategia: 'Precisa do ponto de tangência e da inclinação: o ponto vem da função, a inclinação da derivada.',
+          passos: [
+            String.raw`$y(1) = 1$: o ponto é $(1, 1)$.`,
+            String.raw`$y' = 3x^2$, então a inclinação em $x=1$ é $3$.`,
+            String.raw`$y - 1 = 3(x-1)$, ou seja, $y = 3x - 2$.`,
+          ],
+          resposta: '$y = 3x - 2$',
+          atencao: 'Usar o ponto $(1, 0)$ em vez de $(1, 1)$ é o erro clássico: o ponto de tangência pertence à curva.',
+        },
+      },
+    ],
+  },
 ]
 
 export function listaPorId(id?: string): Lista | undefined {
@@ -434,4 +563,161 @@ export function listasDoLivro(livroId: string): Lista[] {
 
 export function listaDoCapitulo(livroId: string, volumeId: string, capitulo: number): Lista | undefined {
   return listas.find((l) => l.livroId === livroId && l.volumeId === volumeId && l.capitulo === capitulo)
+}
+
+function normalizar(s: string) {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+export type OrdemListas = 'titulo' | 'disciplina' | 'nivel' | 'exercicios'
+
+export const ORDENS: Record<OrdemListas, string> = {
+  titulo: 'Título (A–Z)',
+  disciplina: 'Disciplina',
+  nivel: 'Nível',
+  exercicios: 'Mais exercícios',
+}
+
+const PESO_NIVEL: Record<Nivel, number> = { basico: 0, medio: 1, avancado: 2 }
+
+export interface FiltroListas {
+  disciplina?: string
+  topico?: string
+  nivel?: string
+  busca?: string
+  ordem?: OrdemListas
+}
+
+/** Filtra as listas por disciplina, tópico, nível e texto livre; ordena conforme pedido. */
+export function filtrarListas({
+  disciplina = '',
+  topico = '',
+  nivel = '',
+  busca = '',
+  ordem = 'titulo',
+}: FiltroListas = {}): Lista[] {
+  const q = normalizar(busca.trim())
+  const filtradas = listas.filter(
+    (l) =>
+      (!disciplina || l.disciplina === disciplina) &&
+      (!topico || l.topicos.includes(topico)) &&
+      (!nivel || l.nivel === nivel) &&
+      (!q ||
+        normalizar(
+          `${l.titulo} ${l.subtitulo} ${l.topicos.join(' ')} ${l.exercicios
+            .map((e) => e.titulo)
+            .join(' ')}`,
+        ).includes(q)),
+  )
+  return filtradas.sort((a, b) => {
+    const porTitulo = a.titulo.localeCompare(b.titulo, 'pt-BR')
+    if (ordem === 'disciplina') return a.disciplina.localeCompare(b.disciplina) || porTitulo
+    if (ordem === 'nivel') return PESO_NIVEL[a.nivel] - PESO_NIVEL[b.nivel] || porTitulo
+    if (ordem === 'exercicios') return b.exercicios.length - a.exercicios.length || porTitulo
+    return porTitulo
+  })
+}
+
+export function disciplinasDasListas(): string[] {
+  return [...new Set(listas.map((l) => l.disciplina))].sort()
+}
+
+export function topicosDasListas(): string[] {
+  return [...new Set(listas.flatMap((l) => l.topicos))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+}
+
+// Fonte para download (.md/.tex): o HTML vira texto, mantendo a matemática em
+// $...$ — que tanto o Markdown quanto o LaTeX entendem.
+
+function htmlParaTexto(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n- ')
+    .replace(/<\/(p|li|ol|ul|div|h[1-6])>/gi, '\n\n')
+    .replace(/<(strong|b)>/gi, '**')
+    .replace(/<\/(strong|b)>/gi, '**')
+    .replace(/<(em|i)>/gi, '_')
+    .replace(/<\/(em|i)>/gi, '_')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function escaparTex(texto: string): string {
+  // Fora de $...$: escapa os caracteres especiais do LaTeX.
+  return texto
+    .split(/(\$\$?[^$]+\$\$?)/g)
+    .map((parte) =>
+      parte.startsWith('$')
+        ? parte
+        : parte
+            .replace(/([%&#_{}])/g, '\\$1')
+            .replace(/</g, '$<$')
+            .replace(/>/g, '$>$')
+            .replace(/~/g, '\\textasciitilde{}')
+            .replace(/\^/g, '\\textasciicircum{}'),
+    )
+    .join('')
+}
+
+export function listaParaMarkdown(l: Lista): string {
+  const linhas: string[] = [
+    `# ${l.titulo}`,
+    '',
+    l.subtitulo,
+    '',
+    `**Disciplina:** ${l.disciplina} · **Nível:** ${NIVEIS[l.nivel]}`,
+    `**Tópicos:** ${l.topicos.join(', ')}`,
+    '',
+    '## Orientações',
+    '',
+    ...l.orientacoes.map((o) => `- ${htmlParaTexto(o)}`),
+    '',
+  ]
+  for (const ex of l.exercicios) {
+    linhas.push(
+      `## Exercício ${ex.numero} · ${ex.titulo}`,
+      '',
+      htmlParaTexto(ex.enunciado),
+      '',
+      `**Resposta.** ${htmlParaTexto(ex.resolucao.resposta)}`,
+      '',
+    )
+  }
+  return linhas.join('\n')
+}
+
+export function exercicioParaTex(ex: ExercicioLista): string {
+  return [
+    `\\section*{Exercício ${ex.numero} --- ${escaparTex(ex.titulo)}}`,
+    escaparTex(htmlParaTexto(ex.enunciado)),
+    '',
+    `\\textbf{Resposta.} ${escaparTex(htmlParaTexto(ex.resolucao.resposta))}`,
+  ].join('\n')
+}
+
+export function listaParaTex(l: Lista): string {
+  const corpo = l.exercicios.map(exercicioParaTex)
+  return `\\documentclass[11pt]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[T1]{fontenc}
+\\usepackage{amsmath,amssymb}
+\\usepackage[a4paper,margin=2cm]{geometry}
+\\title{${escaparTex(l.titulo)}}
+\\author{estudos-física -- UEL}
+\\begin{document}
+\\maketitle
+${corpo.join('\n\n')}
+\\end{document}
+`
 }

@@ -8,7 +8,9 @@ describe('busca global', () => {
 
   it('monta o índice com todos os tipos de conteúdo', () => {
     const tipos = new Set(indice().map((e) => e.tipo))
-    expect(tipos).toEqual(new Set(['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Página']))
+    expect(tipos).toEqual(
+      new Set(['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Termo', 'Página']),
+    )
   })
 
   it('acha disciplina pelo código', () => {

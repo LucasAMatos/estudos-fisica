@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { buscar, Resultado, Tipo } from '../search'
 
-const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Página']
+const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Termo', 'Página']
 
 export default function BuscaGlobal() {
   const [aberto, setAberto] = useState(false)
@@ -12,6 +12,7 @@ export default function BuscaGlobal() {
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const focoAnterior = useRef<HTMLElement | null>(null)
+  const navegou = useRef(false)
 
   const resultados = useMemo(() => buscar(q), [q])
 
@@ -49,15 +50,19 @@ export default function BuscaGlobal() {
       setQ('')
       setAtivo(0)
       window.setTimeout(() => inputRef.current?.focus(), 0)
-    } else {
+    } else if (!navegou.current) {
+      // Ao abrir um resultado, o foco vai para a página de destino; restaurar
+      // o foco aqui rolaria a página de volta ao topo e perderia a âncora.
       focoAnterior.current?.focus()
     }
+    navegou.current = false
   }, [aberto])
 
   useEffect(() => setAtivo(0), [q])
 
   function abrirResultado(r?: Resultado) {
     if (!r) return
+    navegou.current = true
     navigate(r.to)
     setAberto(false)
   }
@@ -99,7 +104,7 @@ export default function BuscaGlobal() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={aoTeclarNoInput}
-          placeholder="Buscar disciplina, tábua, lista, referência…"
+          placeholder="Buscar disciplina, termo, tábua, lista, referência…"
           role="combobox"
           aria-expanded={flat.length > 0}
           aria-controls="busca-lista"

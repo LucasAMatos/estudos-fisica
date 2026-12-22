@@ -28,7 +28,7 @@ const ferramentas = [
     cta: 'consultar fórmulas',
   },
   {
-    to: '/glossario',
+    to: '/?glossario=1',
     simbolo: 'Aa',
     titulo: 'Glossário',
     desc: `${glossario.length} termos de Física ligados às disciplinas e entre si, com busca e fórmulas.`,
@@ -87,7 +87,7 @@ export default function Home() {
               <Link to="/grade" className="btn">
                 Explorar a grade →
               </Link>
-              <Link to="/glossario" className="btn btn-secundario">
+              <Link to="/?glossario=1" className="btn btn-secundario">
                 Abrir o glossário
               </Link>
             </div>

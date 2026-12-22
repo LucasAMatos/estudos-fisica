@@ -133,29 +133,54 @@ test('404 amigável', async ({ page }) => {
   await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()
 })
 
-test('glossário agrupa por letra, filtra e liga à disciplina', async ({ page }) => {
-  await page.goto('/glossario')
-  await expect(page.getByRole('heading', { name: 'Glossário de Física' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Momento angular/ })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /^Vetor/ })).toBeVisible()
+test('glossário no drawer agrupa, filtra, expande e liga à disciplina (#83)', async ({ page }) => {
+  await page.goto('/?glossario=1')
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  await expect(drawer).toBeVisible()
+  await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toBeVisible()
+  await expect(drawer.getByRole('button', { name: /^Vetor/ })).toBeVisible()
 
-  const busca = page.getByLabel('Buscar termo, definição ou sinônimo')
+  const busca = drawer.getByLabel('Buscar termo, definição ou sinônimo')
   await busca.fill('momento angular')
-  await expect(page.getByRole('heading', { name: /Momento angular/ })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /^Vetor/ })).toHaveCount(0)
+  await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toBeVisible()
+  await expect(drawer.getByRole('button', { name: /^Vetor/ })).toHaveCount(0)
 
   await busca.fill('')
-  await page.locator('#vetor').getByRole('link', { name: 'Física Geral I' }).click()
+  await drawer.getByRole('button', { name: /^Vetor/ }).click()
+  await expect(drawer.getByRole('button', { name: /^Vetor/ })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
+  await drawer.getByRole('link', { name: 'Física Geral I' }).click()
   await expect(page).toHaveURL(/\/disciplina\/2FIS117/)
 
-  // A busca global leva ao termo certo dentro do glossário.
+  // A busca global leva ao termo certo no drawer.
   await page.goto('/')
   await expect(page.getByRole('button', { name: /Abrir busca/ })).toBeVisible()
   await page.keyboard.press('Control+k')
   await page.getByRole('combobox').fill('momento angular')
   await page.getByRole('option', { name: /Momento angular/ }).click()
-  await expect(page).toHaveURL(/\/glossario#momento-angular/)
-  await expect(page.locator('#momento-angular')).toBeInViewport()
+  await expect(page).toHaveURL(/\?glossario=momento-angular$/)
+  await expect(
+    page
+      .getByRole('dialog', { name: 'Glossário' })
+      .getByRole('button', { name: /^Momento angular/ }),
+  ).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('/glossario redireciona para o drawer no termo (#83)', async ({ page }) => {
+  await page.goto('/glossario#vetor')
+  await expect(page).toHaveURL(/\/\?glossario=vetor$/)
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  await expect(drawer).toBeVisible()
+  await expect(drawer.getByRole('button', { name: /^Vetor/ })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
+
+  await page.goto('/glossario')
+  await expect(page).toHaveURL(/\/\?glossario=1$/)
+  await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
 })
 
 test('guia de ABNT copia exemplo e mantém o checklist', async ({ page, context }) => {
@@ -249,7 +274,6 @@ test.describe('mobile', () => {
       '.header button',
       '.footer a',
       '.abnt-indice a',
-      '.glossario-letras a',
       '.glossario-letras button',
       '.sumario a',
       'a.chip-link',
@@ -260,7 +284,7 @@ test.describe('mobile', () => {
       '/abnt',
       '/referencias/licenciatura',
       '/exercicios/lista/stewart-cap2',
-      '/glossario',
+      '/?glossario=1',
     ]) {
       await page.goto(rota)
       const pequenos = await page.evaluate((sel) => {
@@ -454,24 +478,28 @@ test('glossário abre em drawer em qualquer página (#61)', async ({ page }) => 
   await page.getByRole('button', { name: 'Abrir glossário' }).click()
   const drawer = page.getByRole('dialog', { name: 'Glossário' })
   await expect(drawer).toBeVisible()
+  await expect(page).toHaveURL(/\/grade\?glossario=1$/)
 
   await drawer.getByLabel('Buscar termo, definição ou sinônimo').fill('momento')
-  await expect(drawer.getByRole('link', { name: /Momento angular/ })).toBeVisible()
+  await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toBeVisible()
 
   // Filtro por letra.
   await drawer.getByRole('button', { name: 'V', exact: true }).click()
-  await expect(drawer.getByRole('link', { name: /Momento angular/ })).toHaveCount(0)
+  await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toHaveCount(0)
   await drawer.getByRole('button', { name: 'V', exact: true }).click()
 
-  await drawer.getByRole('link', { name: /Momento angular/ }).click()
-  await expect(page).toHaveURL(/\/glossario#momento-angular/)
-  await expect(page.getByRole('dialog', { name: 'Glossário' })).toHaveCount(0)
+  // O termo expande no próprio drawer (#83).
+  await drawer.getByRole('button', { name: /^Momento angular/ }).click()
+  await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
+  await expect(drawer.locator('#detalhe-momento-angular')).toBeVisible()
 
-  // Esc fecha.
-  await page.getByRole('button', { name: 'Abrir glossário' }).click()
-  await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
+  // Esc fecha e limpa a URL.
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'Glossário' })).toHaveCount(0)
+  await expect(page).toHaveURL(/\/grade$/)
 })
 
 test('sumário "Nesta página" acompanha a rolagem (#47)', async ({ page }) => {

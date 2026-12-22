@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import BuscaGlobal from './components/BuscaGlobal'
 import ErroRota from './components/ErroRota'
@@ -10,6 +10,7 @@ import Tema from './components/Tema'
 import Pwa from './components/Pwa'
 import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
+import { termoPorId } from './data/glossario'
 
 // Cada rota vira um chunk próprio: só baixa o código (e os dados) da página aberta.
 const Grade = lazy(() => import('./pages/Grade'))
@@ -29,8 +30,21 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas, o glossário ou uma lista.
 const Tabuas = lazy(() => import('./pages/Tabuas'))
-const Glossario = lazy(() => import('./pages/Glossario'))
 const Lista = lazy(() => import('./pages/Lista'))
+
+// #83: a página do glossário virou o drawer global. Deep links antigos
+// (/glossario#termo) continuam abrindo o termo certo.
+function GlossarioRedirect() {
+  const { hash } = useLocation()
+  let id = hash.slice(1)
+  try {
+    id = decodeURIComponent(id)
+  } catch {
+    id = ''
+  }
+  const termo = id ? termoPorId(id) : undefined
+  return <Navigate to={termo ? `/?glossario=${termo.id}` : '/?glossario=1'} replace />
+}
 
 export default function App() {
   const location = useLocation()
@@ -49,7 +63,6 @@ export default function App() {
     if (!location.hash) window.scrollTo(0, 0)
     const titles: Record<string, string> = {
       '/': '',
-      '/glossario': 'Glossário',
       '/abnt': 'Guia de ABNT',
       '/contato': 'Fale conosco',
       '/relatorios': 'Modelos de relatório',
@@ -104,7 +117,7 @@ export default function App() {
               <Route path="/tabuas" element={<Tabuas />} />
               <Route path="/tabuas/:tabua" element={<Tabuas />} />
               <Route path="/relatorios" element={<Relatorios />} />
-              <Route path="/glossario" element={<Glossario />} />
+              <Route path="/glossario" element={<GlossarioRedirect />} />
               <Route path="/abnt" element={<Abnt />} />
               <Route path="/disciplina/:codigo" element={<Disciplina />} />
               <Route path="*" element={<NotFound />} />

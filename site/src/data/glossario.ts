@@ -1,6 +1,7 @@
 // Glossário de termos de Física.
 // Definições curtas, no tom do projeto, ligadas às disciplinas da grade e a outros termos.
 // `verTambem` referencia ids de termos (ver idDoTermo), não nomes soltos.
+import { normalizar } from '../glossario'
 
 export interface TermoBase {
   termo: string
@@ -16,13 +17,6 @@ export interface TermoBase {
 
 export interface Termo extends TermoBase {
   id: string
-}
-
-export function normalizar(s: string) {
-  return s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
 }
 
 export function idDoTermo(termo: string) {
@@ -627,44 +621,4 @@ const porId = new Map(glossario.map((t) => [t.id, t]))
 
 export function termoPorId(id: string): Termo | undefined {
   return porId.get(id)
-}
-
-export function letraDoTermo(t: Termo): string {
-  const c = normalizar(t.termo).charAt(0).toUpperCase()
-  return /[A-Z]/.test(c) ? c : '#'
-}
-
-export interface Grupo {
-  letra: string
-  termos: Termo[]
-}
-
-/** Agrupa por letra inicial e ordena em pt-BR; termos sem letra vão para o fim. */
-export function agruparPorLetra(lista: Termo[] = glossario): Grupo[] {
-  const mapa = new Map<string, Termo[]>()
-  for (const t of lista) {
-    const letra = letraDoTermo(t)
-    const atual = mapa.get(letra) ?? []
-    atual.push(t)
-    mapa.set(letra, atual)
-  }
-  return [...mapa.entries()]
-    .map(([letra, termosDaLetra]) => ({
-      letra,
-      termos: termosDaLetra.sort((a, b) => a.termo.localeCompare(b.termo, 'pt-BR')),
-    }))
-    .sort((a, b) =>
-      a.letra === '#' ? 1 : b.letra === '#' ? -1 : a.letra.localeCompare(b.letra, 'pt-BR'),
-    )
-}
-
-/** Filtro local: procura no termo, definição, área, sinônimos e equivalente em inglês. */
-export function filtrarTermos(q: string, lista: Termo[] = glossario): Termo[] {
-  const nq = normalizar(q.trim())
-  if (!nq) return lista
-  return lista.filter((t) =>
-    normalizar(
-      [t.termo, t.ingles ?? '', t.definicao, t.area, ...(t.sinonimos ?? [])].join(' '),
-    ).includes(nq),
-  )
 }

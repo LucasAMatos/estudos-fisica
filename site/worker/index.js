@@ -1,6 +1,7 @@
 // API do site: sugestões (público: POST) e moderação (senha: GET/PATCH/DELETE).
 // Regras de segurança: validação no servidor, prepared statements no D1,
 // comparação de senha em tempo constante, nunca ecoar texto do usuário como HTML.
+import { glossario } from '../src/data/glossario'
 
 const LIMITE_MENSAGEM = 2000
 const MINIMO_MENSAGEM = 10
@@ -38,6 +39,8 @@ export default {
       if (request.method === 'POST') return criarContato(request, env)
       return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'POST' })
     }
+
+    if (url.pathname === '/api/glossario') return responderGlossario(request)
 
     return json({ ok: false, erro: 'Rota não encontrada.' }, 404)
   },
@@ -333,4 +336,40 @@ function json(corpo, status = 200, headers = {}) {
       ...headers,
     },
   })
+}
+
+// Conteúdo estático (#85): sem banco, com cache HTTP validado por ETag.
+const GLOSSARIO_JSON = JSON.stringify({ ok: true, termos: glossario })
+const GLOSSARIO_ETAG = `"${hashFnv1a(GLOSSARIO_JSON)}"`
+const GLOSSARIO_CACHE = 'public, max-age=3600'
+
+function responderGlossario(request) {
+  if (request.method !== 'GET') {
+    return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'GET' })
+  }
+
+  const headers = {
+    ETag: GLOSSARIO_ETAG,
+    'Cache-Control': GLOSSARIO_CACHE,
+    'X-Content-Type-Options': 'nosniff',
+  }
+
+  const ifNoneMatch = request.headers.get('if-none-match')
+  if (ifNoneMatch?.split(',').some((valor) => valor.trim() === GLOSSARIO_ETAG)) {
+    return new Response(null, { status: 304, headers })
+  }
+
+  return new Response(GLOSSARIO_JSON, {
+    headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' },
+  })
+}
+
+// FNV-1a: ETag só precisa mudar quando o conteúdo muda; não é criptográfico.
+function hashFnv1a(texto) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < texto.length; i++) {
+    h ^= texto.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return (h >>> 0).toString(16)
 }

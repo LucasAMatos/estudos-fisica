@@ -2,12 +2,15 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import pkg from './package.json'
+import { glossario } from './src/data/glossario'
 
 export default defineConfig({
   define: {
     // Versão exibida no rodapé; o deploy roda em GitHub Actions, onde GITHUB_SHA existe.
     __APP_VERSION__: JSON.stringify(pkg.version),
     __COMMIT_SHA__: JSON.stringify(process.env.GITHUB_SHA || 'dev'),
+    // Contagem exibida na home sem levar o glossário para o bundle (#85).
+    __GLOSSARIO_TOTAL__: JSON.stringify(glossario.length),
   },
   plugins: [
     react(),
@@ -36,7 +39,16 @@ export default defineConfig({
         clientsClaim: true,
         runtimeCaching: [
           {
-            // API nunca é cacheada: sempre rede.
+            // Glossário é conteúdo estático: abre offline com a última resposta (#85).
+            urlPattern: /\/api\/glossario(\?.*)?$/,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'api-glossario',
+              expiration: { maxEntries: 1, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            // Demais chamadas de API nunca são cacheadas: sempre rede.
             urlPattern: /\/api\//,
             handler: 'NetworkOnly',
           },

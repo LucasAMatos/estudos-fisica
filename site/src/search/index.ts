@@ -1,7 +1,7 @@
 // Índice de busca global, montado a partir dos dados do site.
-// Nada de backend: o índice vive no bundle e é atualizado junto com o conteúdo.
+// O glossário vem da API de conteúdo (#85); o resto ainda vive no bundle.
 import { cursos, grade } from '../data/grade'
-import { glossario } from '../data/glossario'
+import { carregarGlossario } from '../api/glossario'
 import { referencias } from '../data/referencias'
 import { tabuas } from '../data/tabuas'
 import { listas } from '../data/listas'
@@ -28,10 +28,17 @@ export function normalizar(s: string) {
     .toLowerCase()
 }
 
-let cache: Entrada[] | null = null
+let cache: Promise<Entrada[]> | null = null
 
-export function indice(): Entrada[] {
-  if (cache) return cache
+export function indice(): Promise<Entrada[]> {
+  cache ??= montarIndice().catch((erro: unknown) => {
+    cache = null // erro não fica em cache: a próxima busca tenta de novo
+    throw erro
+  })
+  return cache
+}
+
+async function montarIndice(): Promise<Entrada[]> {
   const entradas: Entrada[] = []
 
   // Páginas fixas
@@ -118,8 +125,8 @@ export function indice(): Entrada[] {
     })
   }
 
-  // Termos do glossário
-  for (const t of glossario) {
+  // Termos do glossário (vindos da API de conteúdo)
+  for (const t of await carregarGlossario()) {
     entradas.push({
       id: `termo:${t.id}`,
       tipo: 'Termo',
@@ -146,17 +153,16 @@ export function indice(): Entrada[] {
     }
   }
 
-  cache = entradas
   return entradas
 }
 
-export function buscar(q: string, limite = 20): Resultado[] {
+export async function buscar(q: string, limite = 20): Promise<Resultado[]> {
   const nq = normalizar(q.trim())
   if (nq.length < 2) return []
   const tokens = nq.split(/\s+/)
 
   const out: Resultado[] = []
-  for (const e of indice()) {
+  for (const e of await indice()) {
     const t = normalizar(e.titulo)
     const b = normalizar(e.busca)
     let score = 0

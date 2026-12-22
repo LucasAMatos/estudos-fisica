@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cursos, grade, totalDisciplinas, type CursoId } from '../data/grade'
-import { glossario } from '../data/glossario'
 import { listas } from '../data/listas'
 import { limparCurso, lerCurso, salvarCurso } from '../curso'
 
@@ -31,7 +30,7 @@ const ferramentas = [
     to: '/?glossario=1',
     simbolo: 'Aa',
     titulo: 'Glossário',
-    desc: `${glossario.length} termos de Física ligados às disciplinas e entre si, com busca e fórmulas.`,
+    desc: `${__GLOSSARIO_TOTAL__} termos de Física ligados às disciplinas e entre si, com busca e fórmulas.`,
     cta: 'explorar termos',
   },
   {
@@ -96,7 +95,7 @@ export default function Home() {
                 <b>{totalDisciplinas()}</b> disciplinas
               </span>
               <span>
-                <b>{glossario.length}</b> termos
+                <b>{__GLOSSARIO_TOTAL__}</b> termos
               </span>
               <span>
                 <b>{listas.length}</b> listas resolvidas

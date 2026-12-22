@@ -105,7 +105,7 @@ test('listas de exercícios: filtro e gabarito', async ({ page }) => {
   await primeiro.getByRole('button', { name: 'Mostrar resposta' }).click()
   await expect(primeiro.getByRole('button', { name: 'Esconder resposta' })).toBeVisible()
   await expect(page.locator('#gabarito-1')).toBeVisible()
-  // “Copiar LaTeX” está implementado, mas oculto por enquanto (#63).
+  // “Copiar LaTeX” está implementado, mas oculto pela flag (#84).
   await expect(primeiro.getByRole('button', { name: 'Copiar LaTeX' })).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Mostrar todos os gabaritos' }).click()
@@ -115,6 +115,12 @@ test('listas de exercícios: filtro e gabarito', async ({ page }) => {
   // #62: a lista só oferece impressão/PDF.
   await expect(page.getByRole('button', { name: 'Imprimir / PDF' })).toBeVisible()
   await expect(page.getByRole('button', { name: /^Baixar / })).toHaveCount(0)
+})
+
+test('override de flag não funciona no build de produção (#84)', async ({ page }) => {
+  await page.goto('/exercicios/lista/stewart-cap2?flag=copiarLatex')
+  await expect(page.locator('.ex').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Copiar LaTeX' })).toHaveCount(0)
 })
 
 test('lista de exercícios abre com resolução recolhível', async ({ page }) => {

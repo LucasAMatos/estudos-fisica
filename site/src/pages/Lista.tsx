@@ -8,13 +8,11 @@ import {
   ExercicioLista,
 } from '../data/listas'
 import { disciplinaPorCodigo } from '../data/grade'
+import { flags } from '../flags'
 import { renderizarMath } from '../math'
 import { Vazio } from '../components/Estado'
 
 const nomeDoLivro: Record<string, string> = { halliday: 'Halliday', stewart: 'Stewart' }
-
-// Recurso implementado, mas oculto na interface por enquanto (#63).
-const MOSTRAR_COPIAR_LATEX = false
 
 export default function Lista() {
   const { lista: listaId } = useParams()
@@ -184,7 +182,7 @@ export default function Lista() {
                 >
                   {aberta ? 'Esconder resposta' : 'Mostrar resposta'}
                 </button>
-                {MOSTRAR_COPIAR_LATEX && (
+                {flags.copiarLatex && (
                   <button
                     type="button"
                     className="btn btn-secundario"

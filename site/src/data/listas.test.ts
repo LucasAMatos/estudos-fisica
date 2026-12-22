@@ -4,8 +4,6 @@ import {
   exercicioParaTex,
   filtrarListas,
   listaDoCapitulo,
-  listaParaMarkdown,
-  listaParaTex,
   listaPorId,
   listas,
   topicosDasListas,
@@ -83,20 +81,6 @@ describe('listas de exercícios', () => {
     const tex = exercicioParaTex(ex)
     expect(tex).toContain(`\\section*{Exercício ${ex.numero}`)
     expect(tex).toContain('\\textbf{Resposta.}')
-  })
-
-  it('gera fonte .md e .tex com título, exercícios e respostas', () => {
-    for (const l of listas) {
-      const primeiro = l.exercicios[0].numero
-      const md = listaParaMarkdown(l)
-      expect(md, l.id).toContain(`# ${l.titulo}`)
-      expect(md, l.id).toContain(`## Exercício ${primeiro}`)
-      expect(md, l.id).toContain('**Resposta.**')
-      const tex = listaParaTex(l)
-      expect(tex, l.id).toContain('\\documentclass')
-      expect(tex, l.id).toContain(`\\section*{Exercício ${primeiro}`)
-      expect(tex, l.id).toContain('\\begin{document}')
-    }
   })
 
   it('renderiza a matemática de todo conteúdo sem erro de KaTeX', () => {

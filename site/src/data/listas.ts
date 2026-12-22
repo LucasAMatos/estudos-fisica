@@ -670,33 +670,6 @@ function escaparTex(texto: string): string {
     .join('')
 }
 
-export function listaParaMarkdown(l: Lista): string {
-  const linhas: string[] = [
-    `# ${l.titulo}`,
-    '',
-    l.subtitulo,
-    '',
-    `**Disciplina:** ${l.disciplina} · **Nível:** ${NIVEIS[l.nivel]}`,
-    `**Tópicos:** ${l.topicos.join(', ')}`,
-    '',
-    '## Orientações',
-    '',
-    ...l.orientacoes.map((o) => `- ${htmlParaTexto(o)}`),
-    '',
-  ]
-  for (const ex of l.exercicios) {
-    linhas.push(
-      `## Exercício ${ex.numero} · ${ex.titulo}`,
-      '',
-      htmlParaTexto(ex.enunciado),
-      '',
-      `**Resposta.** ${htmlParaTexto(ex.resolucao.resposta)}`,
-      '',
-    )
-  }
-  return linhas.join('\n')
-}
-
 export function exercicioParaTex(ex: ExercicioLista): string {
   return [
     `\\section*{Exercício ${ex.numero} --- ${escaparTex(ex.titulo)}}`,
@@ -704,20 +677,4 @@ export function exercicioParaTex(ex: ExercicioLista): string {
     '',
     `\\textbf{Resposta.} ${escaparTex(htmlParaTexto(ex.resolucao.resposta))}`,
   ].join('\n')
-}
-
-export function listaParaTex(l: Lista): string {
-  const corpo = l.exercicios.map(exercicioParaTex)
-  return `\\documentclass[11pt]{article}
-\\usepackage[utf8]{inputenc}
-\\usepackage[T1]{fontenc}
-\\usepackage{amsmath,amssymb}
-\\usepackage[a4paper,margin=2cm]{geometry}
-\\title{${escaparTex(l.titulo)}}
-\\author{estudos-física -- UEL}
-\\begin{document}
-\\maketitle
-${corpo.join('\n\n')}
-\\end{document}
-`
 }

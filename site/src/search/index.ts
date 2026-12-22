@@ -125,7 +125,7 @@ export function indice(): Entrada[] {
       tipo: 'Termo',
       titulo: t.ingles ? `${t.termo} / ${t.ingles}` : t.termo,
       sub: `Glossário · ${t.area}`,
-      to: `/glossario#${t.id}`,
+      to: `/?glossario=${t.id}`,
       busca: `${t.termo} ${t.ingles ?? ''} ${t.definicao} ${t.area} ${(t.sinonimos ?? []).join(' ')}`,
     })
   }

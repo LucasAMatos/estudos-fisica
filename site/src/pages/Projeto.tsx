@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import LinkExterno from '../components/LinkExterno'
+import Sumario from '../components/Sumario'
 
 export default function Projeto() {
   return (
@@ -12,6 +13,8 @@ export default function Projeto() {
           o que ler e as ferramentas do dia a dia de prova.
         </p>
       </div>
+
+      <Sumario />
 
       <section className="section">
         <h2>Para quem é</h2>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Sumario from '../components/Sumario'
 import {
   CHAVE_CHECKLIST_RELATORIO,
   checklistRelatorio,
@@ -73,6 +74,8 @@ export default function Relatorios() {
           formatação e referências estão no <Link to="/abnt">guia de ABNT</Link>.
         </p>
       </div>
+
+      <Sumario />
 
       <section className="section">
         <h2>Estrutura do relatório</h2>

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { cursos, grade } from '../data/grade'
+import { cursos, grade, ofertaLabel, semestresDoCurso } from '../data/grade'
+import { lerCurso, salvarCurso } from '../curso'
 
 export default function Grade() {
   const { curso } = useParams()
-  const selecionado = cursos.find((c) => c.id === curso)
+  // #54/#55: sem curso na URL, usa o que o estudante respondeu na home.
+  const selecionado = cursos.find((c) => c.id === (curso ?? lerCurso()))
   const [anoExport, setAnoExport] = useState('todos')
   const [printAno, setPrintAno] = useState<string | null>(null)
   const [exportado, setExportado] = useState<string | null>(null)
@@ -31,7 +33,7 @@ export default function Grade() {
 
         <div className="tabs">
           {cursos.map((c) => (
-            <Link key={c.id} to={`/grade/${c.id}`} className="tab">
+            <Link key={c.id} to={`/grade/${c.id}`} className="tab" onClick={() => salvarCurso(c.id)}>
               {c.nome}
             </Link>
           ))}
@@ -54,6 +56,7 @@ export default function Grade() {
 
   const meta = grade.meta[selecionado.id]
   const anos = grade.cursos[selecionado.id]
+  const colunasDoCurso = semestresDoCurso(selecionado.id)
   const hoje = new Date().toLocaleDateString('pt-BR')
 
   function exportarPdf() {
@@ -83,6 +86,7 @@ export default function Grade() {
             to={`/grade/${c.id}`}
             className={`tab ${selecionado?.id === c.id ? 'active' : ''}`}
             aria-current={selecionado?.id === c.id ? 'page' : undefined}
+            onClick={() => salvarCurso(c.id)}
           >
             {c.nome}
           </Link>
@@ -128,23 +132,65 @@ export default function Grade() {
         <p>estudos-física · phisics.peeoh.workers.dev · gerado em {hoje}</p>
       </div>
 
-      {anos.map((ano) => (
-        <section key={ano.ano} className={`ano ${printAno && printAno !== ano.ano ? 'print-hide' : ''}`}>
-          <h2>{ano.ano}</h2>
-          <ul className="disciplinas">
-            {ano.disciplinas.map((d) => (
-              <li key={`${ano.ano}-${d.codigo}`}>
-                <Link to={`/disciplina/${d.codigo}`} className="disciplina-row">
-                  <span className="code">{d.codigo}</span>
-                  <span className="nome">{d.nome}</span>
-                  <span className="oferta">{d.oferta}</span>
-                  <span className="ch">{d.ch} h</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {anos.map((ano) => {
+        const colunas = colunasDoCurso.filter((c) => c.ano === ano.ano)
+        const anuais = colunas.find((c) => c.oferta === 'A')?.disciplinas ?? []
+        return (
+          <section key={ano.ano} className={`ano ${printAno && printAno !== ano.ano ? 'print-hide' : ''}`}>
+            <h2>{ano.ano}</h2>
+            <div className="grade-semestres">
+              {['1S', '2S'].map((oferta) => {
+                const disciplinas = colunas.find((c) => c.oferta === oferta)?.disciplinas ?? []
+                return (
+                  <div className="grade-semestre" key={oferta}>
+                    <h3>{ofertaLabel(oferta)}</h3>
+                    {disciplinas.length ? (
+                      <ul className="disciplinas">
+                        {disciplinas.map((d) => (
+                          <li key={d.codigo}>
+                            <Link to={`/disciplina/${d.codigo}`} className="disciplina-row compacta">
+                              <span className="code">{d.codigo}</span>
+                              <span className="nome">{d.nome}</span>
+                              <span className="ch">{d.ch} h</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="muted small grade-vazio">Nada neste semestre.</p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            {anuais.length > 0 && (
+              <div className="grade-anuais">
+                <h3>Disciplinas anuais</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Disciplina</th>
+                      <th>CH</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {anuais.map((d) => (
+                      <tr key={d.codigo}>
+                        <td className="code">
+                          <Link to={`/disciplina/${d.codigo}`}>{d.codigo}</Link>
+                        </td>
+                        <td>{d.nome}</td>
+                        <td>{d.ch} h</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )
+      })}
 
       <div className="grade-print-footer">
         Fonte: PROGRAD/UEL · Catálogo de Cursos 2025 · estudos-física (MIT) · {hoje}

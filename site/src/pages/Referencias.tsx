@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router-dom'
 import { cursos, grade } from '../data/grade'
 import { referenciasDaDisciplina, totalReferenciasUnicas } from '../data/referencias'
+import { lerCurso, salvarCurso } from '../curso'
 
 export default function Referencias() {
   const { curso } = useParams()
-  const selecionado = cursos.find((c) => c.id === curso)
+  // #55: lembra o curso escolhido na home/grade.
+  const selecionado = cursos.find((c) => c.id === (curso ?? lerCurso()))
 
   return (
     <>
@@ -19,7 +21,7 @@ export default function Referencias() {
 
       <div className="tabs">
         {cursos.map((c) => (
-          <Link key={c.id} to={`/referencias/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`} aria-current={selecionado?.id === c.id ? 'page' : undefined}>
+          <Link key={c.id} to={`/referencias/${c.id}`} className={`tab ${selecionado?.id === c.id ? 'active' : ''}`} aria-current={selecionado?.id === c.id ? 'page' : undefined} onClick={() => salvarCurso(c.id)}>
             {c.nome}
           </Link>
         ))}

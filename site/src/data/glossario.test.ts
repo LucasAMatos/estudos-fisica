@@ -45,6 +45,9 @@ describe('glossário', () => {
     expect(grupos.flatMap((g) => g.termos)).toHaveLength(glossario.length)
     const letras = grupos.map((g) => g.letra)
     expect(letras).toEqual([...letras].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+    // A letra vem do termo de verdade, não tudo em "#".
+    expect(letras).toContain('M')
+    expect(letras).not.toEqual(['#'])
   })
 
   it('filtra por termo, definição, sinônimo e inglês', () => {

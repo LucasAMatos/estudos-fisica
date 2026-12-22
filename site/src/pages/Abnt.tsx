@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import LinkExterno from '../components/LinkExterno'
+import Sumario from '../components/Sumario'
 import {
   CHAVE_CHECKLIST_ABNT,
   checklistAbnt,
@@ -57,6 +58,8 @@ export default function Abnt() {
           tem suas manias: confirme os detalhes no manual oficial.
         </p>
       </div>
+
+      <Sumario />
 
       <nav className="abnt-indice" aria-label="Seções do guia">
         {secoesAbnt.map((s) => (

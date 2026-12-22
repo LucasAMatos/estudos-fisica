@@ -5,3 +5,4 @@ dist/
 src/data/grade.json
 test-results/
 playwright-report/
+prints/

@@ -49,6 +49,16 @@ test('envia sugestão pelo formulário', async ({ page }) => {
   await expect(page.getByText('Recebido!')).toBeVisible()
 })
 
+test('envia mensagem pelo formulário de contato', async ({ page }) => {
+  await page.goto('/contato')
+  await page.getByLabel('Nome *').fill('Teste E2E')
+  await page.getByLabel('Seu e-mail *').fill('teste@exemplo.com')
+  await page.getByLabel('Assunto *').selectOption('outro')
+  await page.getByLabel('Mensagem *').fill('Mensagem criada por teste automatizado do contato')
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click()
+  await expect(page.getByText('Mensagem recebida!')).toBeVisible()
+})
+
 test('alterna o tema claro/escuro', async ({ page }) => {
   await page.goto('/')
   const botao = page.getByRole('button', { name: /Tema:/ })

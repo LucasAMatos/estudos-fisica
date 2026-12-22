@@ -38,7 +38,7 @@ estudos-fisica/
     ├── scripts/
     │   └── build-grade.mjs   # markdown da grade -> grade.json
     ├── src/
-    ├── worker/              # API do Worker (sugestões) + migrações D1
+    ├── worker/              # API do Worker (sugestões e contato) + migrações D1
     │   ├── index.js
     │   └── migrations/
     └── wrangler.jsonc       # deploy no Cloudflare Workers (assets + D1)
@@ -59,7 +59,7 @@ npm run deploy   # build + deploy no Cloudflare
 
 ### Banco (D1)
 
-As sugestões do site ficam no D1 `estudos-fisica-db`:
+As sugestões e as mensagens de contato do site ficam no D1 `estudos-fisica-db`:
 
 ```bash
 cd site
@@ -67,7 +67,7 @@ npx wrangler d1 migrations apply estudos-fisica-db --local   # banco local (dev)
 npx wrangler d1 migrations apply estudos-fisica-db --remote  # produção
 ```
 
-A API fica em `site/worker/index.js` e responde em `/api/sugestoes`. Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
+A API fica em `site/worker/index.js` e responde em `/api/sugestoes` e `/api/contato`. Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
 
 ### Moderação
 
@@ -78,6 +78,18 @@ npx wrangler secret put ADMIN_PASSWORD   # define ou troca a senha
 ```
 
 Endpoints autenticados (Bearer): `GET /api/sugestoes`, `PATCH /api/sugestoes/:id` (status: nova, lida, resolvida, arquivada) e `DELETE /api/sugestoes/:id`.
+
+### Contato por e-mail
+
+`POST /api/contato` valida os campos, aplica honeypot e rate limit, grava a mensagem em `contatos` e tenta encaminhar por e-mail. O envio usa o [Resend](https://resend.com) quando configurado:
+
+```bash
+npx wrangler secret put RESEND_API_KEY     # chave da API do Resend
+npx wrangler secret put CONTATO_EMAIL      # endereço que recebe as mensagens
+npx wrangler secret put CONTATO_REMETENTE  # opcional: remetente verificado (padrão: onboarding@resend.dev)
+```
+
+Sem essa configuração a mensagem continua guardada no D1 (tabela `contatos`, `enviado = 0`), mas não é encaminhada.
 
 Deploy automático: o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda a cada 15 minutos (e em push na `main`) e só publica se o site no ar estiver em outro commit. O build grava `version.json` com a versão, o SHA publicado e a data do build, então nada é re-publicado sem mudança.
 
@@ -114,6 +126,7 @@ O site é instalável e funciona offline (os assets do build ficam em cache; `/a
 - [x] Mapear a grade curricular do curso
 - [x] Publicar o MVP do site (grade navegável por disciplina)
 - [x] Campo de sugestões (API + D1)
+- [x] Formulário de contato (API + D1 + envio por e-mail)
 - [x] Primeira lista de exercícios resolvida (Halliday, cap. 2)
 - [ ] Preencher as páginas de disciplina
 - [ ] Domínio próprio (opcional)

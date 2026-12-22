@@ -5,10 +5,16 @@
 const LIMITE_MENSAGEM = 2000
 const MINIMO_MENSAGEM = 10
 const MAX_CONTATO = 200
+const MAX_NOME = 80
 const MAX_REQUISICOES = 3
 const JANELA_MINUTOS = 10
 const MAX_CORPO = 10_000
 const STATUS_VALIDOS = ['nova', 'lida', 'resolvida', 'arquivada']
+const ASSUNTOS_CONTATO = {
+  sugestao: 'Sugestão',
+  correcao: 'Correção de conteúdo',
+  outro: 'Outro',
+}
 
 export default {
   async fetch(request, env) {
@@ -26,6 +32,11 @@ export default {
       if (request.method === 'PATCH') return atualizarSugestao(request, env, id)
       if (request.method === 'DELETE') return removerSugestao(request, env, id)
       return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'PATCH, DELETE' })
+    }
+
+    if (url.pathname === '/api/contato') {
+      if (request.method === 'POST') return criarContato(request, env)
+      return json({ ok: false, erro: 'Método não permitido.' }, 405, { Allow: 'POST' })
     }
 
     return json({ ok: false, erro: 'Rota não encontrada.' }, 404)
@@ -109,6 +120,121 @@ async function criarSugestao(request, env) {
     console.error('falha ao gravar sugestão', erro)
     return json({ ok: false, erro: 'Erro interno. Tente de novo.' }, 500)
   }
+}
+
+async function criarContato(request, env) {
+  const contentType = request.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    return json({ ok: false, erro: 'Envie JSON.' }, 415)
+  }
+
+  const corpo = await request.text()
+  if (corpo.length > MAX_CORPO) {
+    return json({ ok: false, erro: 'Payload grande demais.' }, 413)
+  }
+
+  let dados
+  try {
+    dados = JSON.parse(corpo)
+  } catch {
+    return json({ ok: false, erro: 'JSON inválido.' }, 400)
+  }
+  if (typeof dados !== 'object' || dados === null) {
+    return json({ ok: false, erro: 'JSON inválido.' }, 400)
+  }
+
+  // Honeypot: bots preenchem, humanos não veem. Responde ok sem gravar.
+  if (typeof dados.site === 'string' && dados.site.trim() !== '') {
+    return json({ ok: true }, 201)
+  }
+
+  const nome =
+    typeof dados.nome === 'string' ? dados.nome.replace(/[\u0000\r\n]+/g, ' ').trim() : ''
+  if (nome.length < 2 || nome.length > MAX_NOME) {
+    return json({ ok: false, erro: `O nome deve ter entre 2 e ${MAX_NOME} caracteres.` }, 400)
+  }
+
+  const email = typeof dados.email === 'string' ? dados.email.trim() : ''
+  if (email.length > MAX_CONTATO || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ ok: false, erro: 'E-mail inválido.' }, 400)
+  }
+
+  const assunto = typeof dados.assunto === 'string' ? dados.assunto : ''
+  if (!Object.hasOwn(ASSUNTOS_CONTATO, assunto)) {
+    return json(
+      { ok: false, erro: `Assunto deve ser um de: ${Object.keys(ASSUNTOS_CONTATO).join(', ')}.` },
+      400,
+    )
+  }
+
+  const mensagem =
+    typeof dados.mensagem === 'string' ? dados.mensagem.replace(/\u0000/g, '').trim() : ''
+  if (mensagem.length < MINIMO_MENSAGEM || mensagem.length > LIMITE_MENSAGEM) {
+    return json(
+      { ok: false, erro: `A mensagem deve ter entre ${MINIMO_MENSAGEM} e ${LIMITE_MENSAGEM} caracteres.` },
+      400,
+    )
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'desconhecido'
+  const ipHash = await sha256(ip)
+
+  try {
+    const { total } = await env.DB.prepare(
+      `SELECT COUNT(*) AS total FROM contatos
+       WHERE ip_hash = ?1 AND created_at >= datetime('now', ?2)`,
+    )
+      .bind(ipHash, `-${JANELA_MINUTOS} minutes`)
+      .first()
+
+    if (total >= MAX_REQUISICOES) {
+      return json({ ok: false, erro: 'Muitas mensagens em pouco tempo. Tente de novo mais tarde.' }, 429)
+    }
+
+    let enviado = 0
+    let aviso
+    if (env.RESEND_API_KEY && env.CONTATO_EMAIL) {
+      try {
+        await enviarEmailContato(env, { nome, email, assunto, mensagem })
+        enviado = 1
+      } catch (erro) {
+        // A mensagem fica guardada no D1 mesmo se o e-mail falhar.
+        console.error('falha ao enviar e-mail de contato', erro)
+        aviso = 'Mensagem recebida, mas o e-mail pode atrasar.'
+      }
+    }
+
+    await env.DB.prepare(
+      'INSERT INTO contatos (nome, email, assunto, mensagem, enviado, ip_hash) VALUES (?1, ?2, ?3, ?4, ?5, ?6)',
+    )
+      .bind(nome, email, assunto, mensagem, enviado, ipHash)
+      .run()
+
+    return json(aviso ? { ok: true, aviso } : { ok: true }, 201)
+  } catch (erro) {
+    console.error('falha ao registrar contato', erro)
+    return json({ ok: false, erro: 'Erro interno. Tente de novo.' }, 500)
+  }
+}
+
+// Envia pelo Resend (https://resend.com). As chaves ficam em secrets do Worker,
+// nunca no repositório: npx wrangler secret put RESEND_API_KEY
+async function enviarEmailContato(env, { nome, email, assunto, mensagem }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: env.CONTATO_REMETENTE || 'estudos-física <onboarding@resend.dev>',
+      to: [env.CONTATO_EMAIL],
+      reply_to: email,
+      subject: `[Contato] ${ASSUNTOS_CONTATO[assunto]} — ${nome}`,
+      text: `Nome: ${nome}\nE-mail: ${email}\nAssunto: ${ASSUNTOS_CONTATO[assunto]}\n\n${mensagem}`,
+    }),
+  })
+  if (!res.ok) throw new Error(`Resend respondeu ${res.status}`)
 }
 
 async function listarSugestoes(request, env) {

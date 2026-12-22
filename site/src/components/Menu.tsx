@@ -39,6 +39,7 @@ const GRUPOS: Grupo[] = [
       { to: '/projeto', label: 'Projeto' },
       { to: '/conteudo', label: 'O que já temos' },
       { to: '/sugestoes', label: 'Sugestões' },
+      { to: '/contato', label: 'Contato' },
     ],
   },
 ]

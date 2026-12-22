@@ -10,7 +10,6 @@ import Tema from './components/Tema'
 import Pwa from './components/Pwa'
 import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
-import { termoPorId } from './data/glossario'
 
 // Cada rota vira um chunk próprio: só baixa o código (e os dados) da página aberta.
 const Grade = lazy(() => import('./pages/Grade'))
@@ -33,7 +32,7 @@ const Tabuas = lazy(() => import('./pages/Tabuas'))
 const Lista = lazy(() => import('./pages/Lista'))
 
 // #83: a página do glossário virou o drawer global. Deep links antigos
-// (/glossario#termo) continuam abrindo o termo certo.
+// (/glossario#termo) continuam abrindo o termo certo; id desconhecido abre o geral.
 function GlossarioRedirect() {
   const { hash } = useLocation()
   let id = hash.slice(1)
@@ -42,8 +41,7 @@ function GlossarioRedirect() {
   } catch {
     id = ''
   }
-  const termo = id ? termoPorId(id) : undefined
-  return <Navigate to={termo ? `/?glossario=${termo.id}` : '/?glossario=1'} replace />
+  return <Navigate to={id ? `/?glossario=${encodeURIComponent(id)}` : '/?glossario=1'} replace />
 }
 
 export default function App() {

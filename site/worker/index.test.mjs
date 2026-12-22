@@ -222,3 +222,47 @@ describe('API de contato', () => {
     expect((await call(req('/api/contato', { method: 'GET' }))).status).toBe(405)
   })
 })
+
+describe('API de conteúdo', () => {
+  it('serve o glossário com ETag e cache público', async () => {
+    const res = await worker.fetch(req('/api/glossario'), makeEnv())
+    expect(res.status).toBe(200)
+    expect(res.headers.get('content-type')).toContain('application/json')
+    expect(res.headers.get('cache-control')).toContain('public')
+    expect(res.headers.get('etag')).toMatch(/^".+"$/)
+    const corpo = await res.json()
+    expect(corpo.ok).toBe(true)
+    expect(corpo.termos.length).toBeGreaterThan(0)
+    expect(corpo.termos[0]).toMatchObject({
+      id: expect.any(String),
+      termo: expect.any(String),
+      definicao: expect.any(String),
+    })
+  })
+
+  it('responde 304 quando o If-None-Match bate', async () => {
+    const primeira = await worker.fetch(req('/api/glossario'), makeEnv())
+    const etag = primeira.headers.get('etag')
+    const segunda = await worker.fetch(
+      req('/api/glossario', { headers: { 'If-None-Match': etag } }),
+      makeEnv(),
+    )
+    expect(segunda.status).toBe(304)
+    expect(segunda.headers.get('etag')).toBe(etag)
+    expect(await segunda.text()).toBe('')
+  })
+
+  it('responde 200 com ETag diferente', async () => {
+    const res = await worker.fetch(
+      req('/api/glossario', { headers: { 'If-None-Match': '"outro"' } }),
+      makeEnv(),
+    )
+    expect(res.status).toBe(200)
+  })
+
+  it('não permite método não suportado', async () => {
+    const res = await worker.fetch(req('/api/glossario', { method: 'POST' }), makeEnv())
+    expect(res.status).toBe(405)
+    expect(res.headers.get('allow')).toBe('GET')
+  })
+})

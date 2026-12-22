@@ -28,7 +28,23 @@ export default function BuscaGlobal() {
     }
   }, [aberto, buscar])
 
-  const resultados = useMemo(() => (buscar ? buscar(q) : []), [buscar, q])
+  const [resultados, setResultados] = useState<Resultado[]>([])
+
+  // A busca é assíncrona: o glossário vem da API de conteúdo (#85).
+  useEffect(() => {
+    if (!buscar) return
+    let vivo = true
+    buscar(q)
+      .then((r) => {
+        if (vivo) setResultados(r)
+      })
+      .catch(() => {
+        if (vivo) setResultados([])
+      })
+    return () => {
+      vivo = false
+    }
+  }, [buscar, q])
 
   const grupos = useMemo(() => {
     const mapa = new Map<Tipo, Resultado[]>()

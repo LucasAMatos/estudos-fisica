@@ -151,6 +151,9 @@ test('glossário no drawer agrupa, filtra, expande e liga à disciplina (#83)', 
   await expect(drawer.getByRole('button', { name: /^Momento angular/ })).toBeVisible()
   await expect(drawer.getByRole('button', { name: /^Vetor/ })).toHaveCount(0)
 
+  await busca.fill('zzzznada')
+  await expect(drawer.getByText('Nada encontrado. Tente um termo mais curto.')).toBeVisible()
+
   await busca.fill('')
   await drawer.getByRole('button', { name: /^Vetor/ }).click()
   await expect(drawer.getByRole('button', { name: /^Vetor/ })).toHaveAttribute(
@@ -187,6 +190,35 @@ test('/glossario redireciona para o drawer no termo (#83)', async ({ page }) => 
   await page.goto('/glossario')
   await expect(page).toHaveURL(/\/\?glossario=1$/)
   await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
+})
+
+test('API de conteúdo serve o glossário com ETag e 304 (#85)', async ({ request }) => {
+  const resposta = await request.get('/api/glossario')
+  expect(resposta.status()).toBe(200)
+  expect(resposta.headers()['cache-control']).toContain('public')
+  const etag = resposta.headers()['etag']
+  expect(etag).toBeTruthy()
+  const corpo = await resposta.json()
+  expect(corpo.ok).toBe(true)
+  expect(corpo.termos.length).toBeGreaterThan(0)
+  expect(corpo.termos[0]).toMatchObject({ id: expect.any(String), termo: expect.any(String) })
+
+  const segunda = await request.get('/api/glossario', { headers: { 'If-None-Match': etag } })
+  expect(segunda.status()).toBe(304)
+})
+
+test('drawer mostra erro da API e permite tentar de novo (#85)', async ({ page }) => {
+  let falhas = 1
+  await page.route('**/api/glossario', (route) => {
+    if (falhas-- > 0) return route.fulfill({ status: 500, body: 'erro' })
+    return route.continue()
+  })
+
+  await page.goto('/?glossario=1')
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  await expect(drawer.getByText('Não foi possível carregar o glossário.')).toBeVisible()
+  await drawer.getByRole('button', { name: 'Tentar de novo' }).click()
+  await expect(drawer.getByRole('button', { name: /^Vetor/ })).toBeVisible()
 })
 
 test('guia de ABNT copia exemplo e mantém o checklist', async ({ page, context }) => {
@@ -251,6 +283,24 @@ test('navega offline depois de visitar', async ({ page, context }) => {
   await context.setOffline(true)
   await page.goto('/tabuas/derivadas')
   await expect(page.getByRole('heading', { name: 'Tábuas de cálculo' })).toBeVisible()
+  await context.setOffline(false)
+})
+
+test('glossário abre offline depois de visitado (#85)', async ({ page, context }) => {
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  const vetor = drawer.getByRole('button', { name: /^Vetor/ })
+
+  await page.goto('/?glossario=1')
+  await expect(vetor).toBeVisible()
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await expect(vetor).toBeVisible()
+
+  await context.setOffline(true)
+  await page.goto('/?glossario=1')
+  await expect(vetor).toBeVisible()
   await context.setOffline(false)
 })
 

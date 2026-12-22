@@ -14,6 +14,7 @@ Este site reúne, por disciplina, o que um estudante realmente precisa: ementa, 
 - [Guia de tom](guia-de-tom.md) — como escrevemos o conteúdo (útil se você quiser contribuir).
 - [Referências de UX](ux-referencias.md) — modelos de site avaliados e padrões aprovados (#13).
 - [Grade curricular](grade-curricular.md) — todas as disciplinas dos cursos de Física da UEL.
+- [API de conteúdo](api.md) — contrato e decisões do primeiro endpoint (#85).
 - [`disciplinas/`](disciplinas/) — as páginas de cada matéria.
 
 ---

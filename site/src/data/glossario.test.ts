@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import katex from 'katex'
-import { agruparPorLetra, filtrarTermos, glossario, idDoTermo, termoPorId } from './glossario'
+import { agruparPorLetra, filtrarTermos } from '../glossario'
+import { glossario, idDoTermo, termoPorId } from './glossario'
 import { disciplinaPorCodigo } from './grade'
 
 describe('glossário', () => {
@@ -41,7 +42,7 @@ describe('glossário', () => {
   })
 
   it('agrupa por letra cobrindo todos os termos', () => {
-    const grupos = agruparPorLetra()
+    const grupos = agruparPorLetra(glossario)
     expect(grupos.flatMap((g) => g.termos)).toHaveLength(glossario.length)
     const letras = grupos.map((g) => g.letra)
     expect(letras).toEqual([...letras].sort((a, b) => a.localeCompare(b, 'pt-BR')))
@@ -51,10 +52,10 @@ describe('glossário', () => {
   })
 
   it('filtra por termo, definição, sinônimo e inglês', () => {
-    expect(filtrarTermos('momento angular').map((t) => t.termo)).toContain('Momento angular')
-    expect(filtrarTermos('quantidade de movimento').map((t) => t.termo)).toContain('Momento linear')
-    expect(filtrarTermos('momentum').map((t) => t.termo)).toContain('Momento linear')
-    expect(filtrarTermos('zzzznada')).toEqual([])
-    expect(filtrarTermos('  ')).toHaveLength(glossario.length)
+    expect(filtrarTermos('momento angular', glossario).map((t) => t.termo)).toContain('Momento angular')
+    expect(filtrarTermos('quantidade de movimento', glossario).map((t) => t.termo)).toContain('Momento linear')
+    expect(filtrarTermos('momentum', glossario).map((t) => t.termo)).toContain('Momento linear')
+    expect(filtrarTermos('zzzznada', glossario)).toEqual([])
+    expect(filtrarTermos('  ', glossario)).toHaveLength(glossario.length)
   })
 })

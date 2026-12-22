@@ -15,6 +15,9 @@ import { Vazio } from '../components/Estado'
 
 const nomeDoLivro: Record<string, string> = { halliday: 'Halliday', stewart: 'Stewart' }
 
+// Recurso implementado, mas oculto na interface por enquanto (#63).
+const MOSTRAR_COPIAR_LATEX = false
+
 function baixar(nome: string, conteudo: string, tipo: string) {
   const blob = new Blob([conteudo], { type: tipo })
   const url = URL.createObjectURL(blob)
@@ -207,14 +210,16 @@ export default function Lista() {
                 >
                   {aberta ? 'Esconder resposta' : 'Mostrar resposta'}
                 </button>
-                <button
-                  type="button"
-                  className="btn btn-secundario"
-                  onClick={() => copiarTex(ex)}
-                  title="Copia o exercício em LaTeX para colar no seu documento"
-                >
-                  {copiado === ex.numero ? 'copiado!' : 'Copiar LaTeX'}
-                </button>
+                {MOSTRAR_COPIAR_LATEX && (
+                  <button
+                    type="button"
+                    className="btn btn-secundario"
+                    onClick={() => copiarTex(ex)}
+                    title="Copia o exercício em LaTeX para colar no seu documento"
+                  >
+                    {copiado === ex.numero ? 'copiado!' : 'Copiar LaTeX'}
+                  </button>
+                )}
               </div>
               {aberta && (
                 <p

@@ -2,20 +2,6 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { cursos, grade } from '../data/grade'
 
-function baixar(nome: string, conteudo: string, tipo: string) {
-  const blob = new Blob([conteudo], { type: tipo })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nome
-  a.click()
-  URL.revokeObjectURL(url)
-}
-
-function slugAno(ano: string) {
-  return ano.replace('º ano', 'ano').replace(/\s+/g, '')
-}
-
 export default function Grade() {
   const { curso } = useParams()
   const selecionado = cursos.find((c) => c.id === curso)
@@ -61,51 +47,7 @@ export default function Grade() {
 
   const meta = grade.meta[selecionado.id]
   const anos = grade.cursos[selecionado.id]
-  const sel = selecionado
-  const anosExport = anoExport === 'todos' ? anos : anos.filter((a) => a.ano === anoExport)
   const hoje = new Date().toLocaleDateString('pt-BR')
-
-  function exportarCsv() {
-    const linhas = [['codigo', 'nome', 'oferta', 'carga_horaria', 'pre_requisitos', 'ano']]
-    for (const ano of anosExport) {
-      for (const d of ano.disciplinas) {
-        linhas.push([
-          d.codigo,
-          d.nome,
-          d.oferta,
-          String(d.ch),
-          (d.prereqCodes ?? []).join('; ') || d.prereq || '',
-          ano.ano,
-        ])
-      }
-    }
-    const csv = linhas
-      .map((linha) =>
-        linha
-          .map((campo) => (/[;"\n]/.test(campo) ? `"${campo.replace(/"/g, '""')}"` : campo))
-          .join(';'),
-      )
-      .join('\r\n')
-    const sufixo = anoExport === 'todos' ? 'completa' : slugAno(anoExport)
-    baixar(`grade-${sel.id}-${sufixo}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8')
-    avisar('CSV baixado.')
-  }
-
-  function exportarJson() {
-    const dados = {
-      curso: sel.id,
-      nome: sel.nome,
-      meta,
-      anos: anosExport,
-    }
-    const sufixo = anoExport === 'todos' ? 'completa' : slugAno(anoExport)
-    baixar(
-      `grade-${sel.id}-${sufixo}.json`,
-      JSON.stringify(dados, null, 2) + '\n',
-      'application/json',
-    )
-    avisar('JSON baixado.')
-  }
 
   function exportarPdf() {
     setPrintAno(anoExport === 'todos' ? null : anoExport)
@@ -157,12 +99,6 @@ export default function Grade() {
         <div className="grade-export-botoes">
           <button type="button" className="btn btn-secundario" onClick={exportarPdf}>
             PDF
-          </button>
-          <button type="button" className="btn btn-secundario" onClick={exportarCsv}>
-            CSV
-          </button>
-          <button type="button" className="btn btn-secundario" onClick={exportarJson}>
-            JSON
           </button>
         </div>
         <span className="muted small" role="status">

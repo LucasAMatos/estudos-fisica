@@ -159,6 +159,11 @@ a:hover {
   padding-block: 2.5rem 4rem;
 }
 
+/* O foco vai para o <main> na troca de rota (#72); o anel não faz sentido no container. */
+.main:focus {
+  outline: none;
+}
+
 .hero {
   padding-block: 2.5rem 2rem;
   max-width: 46rem;
@@ -1155,6 +1160,15 @@ h3 {
     --line: #999 !important;
     --accent: #000 !important;
     --on-accent: #fff !important;
+    /* Blocos semânticos (estratégia, passos, resposta, atenção) sempre claros no papel,
+       mesmo com o tema escuro ativo na tela (#69). */
+    --accent-soft: #e7f2f5 !important;
+    --req: #8a5a00 !important;
+    --req-bg: #fdf3c7 !important;
+    --req-ink: #3f2f05 !important;
+    --unl: #1b6e45 !important;
+    --unl-bg: #e6f2ea !important;
+    --unl-ink: #0d3b24 !important;
   }
 
   body {
@@ -1729,6 +1743,12 @@ h3 {
 
 .estado-erro strong {
   color: var(--erro);
+}
+
+.erro-rota-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .estado-sucesso {

@@ -201,7 +201,7 @@ export default function Fluxograma() {
       </div>
 
       <div className={`fluxo-layout ${selecionada ? '' : 'sem-painel'}`}>
-        <div>
+        <div className="fluxo-diagrama">
           <p className="muted small dica-scroll">
             Arraste para o lado para ver {visao === 'semestre' ? 'todos os semestres' : 'todos os anos'} →
           </p>

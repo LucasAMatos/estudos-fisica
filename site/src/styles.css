@@ -552,6 +552,13 @@ h3 {
   white-space: nowrap;
 }
 
+@media (max-width: 640px) {
+  /* No celular o rodapé fixo cobria conteúdo e somava com o header (#91). */
+  .footer {
+    position: static;
+  }
+}
+
 .versao a {
   color: inherit;
 }
@@ -628,6 +635,11 @@ h3 {
 /* Sem disciplina selecionada não há painel: o diagrama usa a largura toda (#58). */
 .fluxo-layout.sem-painel {
   grid-template-columns: 1fr;
+}
+
+/* O grid item precisa poder encolher para o diagrama rolar dentro dele (#88). */
+.fluxo-diagrama {
+  min-width: 0;
 }
 
 .fluxo-dica {
@@ -909,6 +921,9 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.55rem 0.7rem;
+  /* #93: select com opção longa não pode esticar o form no celular. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .field input:focus,
@@ -929,6 +944,10 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+.form-row > * {
+  min-width: 0;
 }
 
 @media (max-width: 640px) {
@@ -1454,7 +1473,7 @@ h3 {
   position: fixed;
   left: 1rem;
   right: 1rem;
-  bottom: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 60;
   display: flex;
   align-items: center;
@@ -2383,6 +2402,9 @@ details.sol[open] > summary {
   flex-direction: column;
   overflow: hidden;
   overscroll-behavior: contain;
+  /* Notch e home indicator no PWA instalado (#89). */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .glossario-drawer-topo {
@@ -3303,4 +3325,77 @@ details.sol[open] > summary {
   .nada-credito {
     padding-inline: 0.75rem;
   }
+}
+
+/* --- alvos de toque e camadas no celular (#89, #90) --- */
+@media (max-width: 640px) {
+  .btn,
+  .tab,
+  .nav-grupo-botao,
+  .nav-item,
+  .abnt-indice a,
+  .footer a,
+  .chip-link,
+  .copiar,
+  .busca-botao,
+  .tema-botao,
+  .glossario-drawer-fechar,
+  .sumario summary,
+  .sumario a,
+  details.sol summary,
+  .ref-group summary {
+    min-height: 44px;
+  }
+
+  .btn,
+  .tab,
+  .nav-grupo-botao,
+  .nav-item,
+  .abnt-indice a,
+  .footer a,
+  .chip-link,
+  .copiar,
+  .busca-botao,
+  .tema-botao,
+  .glossario-drawer-fechar,
+  .sumario a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn,
+  .nav-grupo-botao,
+  .nav-item,
+  .footer a,
+  .chip-link,
+  .busca-botao,
+  .tema-botao,
+  .glossario-drawer-fechar,
+  .glossario-letras a,
+  .glossario-letras button {
+    min-width: 44px;
+  }
+
+  .tema-botao,
+  .glossario-drawer-fechar,
+  .glossario-letras a,
+  .glossario-letras button {
+    height: 44px;
+  }
+
+  .footer-inner {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Diálogo aberto: o toast do PWA fica embaixo do overlay (#89). */
+body:has(.busca-overlay) .pwa-toast {
+  display: none;
 }

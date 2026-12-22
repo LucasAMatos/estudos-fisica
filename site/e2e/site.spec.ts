@@ -65,14 +65,17 @@ test('progresso de exercícios persiste após reload', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })
 
-test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
+test('listas de exercícios: filtro, gabarito e download', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/exercicios/listas')
   await expect(page.getByRole('heading', { name: 'Listas de exercícios' })).toBeVisible()
 
-  await page.getByLabel('Disciplina').selectOption('2MAT165')
+  await page.locator('#filtro-nivel').selectOption('basico')
+  await expect(page.getByRole('link', { name: /Movimento em uma dimensão/ })).toHaveCount(0)
+
+  await page.locator('#filtro-disciplina').selectOption('2MAT165')
   const card = page.getByRole('link', { name: /Limites e derivadas/ })
   await expect(card).toBeVisible()
-  await expect(page.getByRole('link', { name: /Movimento em uma dimensão/ })).toHaveCount(0)
 
   await card.click()
   await expect(page.getByRole('heading', { name: 'Limites e derivadas' })).toBeVisible()
@@ -82,6 +85,13 @@ test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
   await primeiro.getByRole('button', { name: 'Mostrar resposta' }).click()
   await expect(primeiro.getByRole('button', { name: 'Esconder resposta' })).toBeVisible()
   await expect(page.locator('#gabarito-1')).toBeVisible()
+
+  await primeiro.getByRole('button', { name: 'Copiar LaTeX' }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('\\section*{Exercício 1')
+
+  await page.getByRole('button', { name: 'Mostrar todos os gabaritos' }).click()
+  await expect(page.getByRole('button', { name: 'Esconder todos os gabaritos' })).toBeVisible()
+  await expect(page.locator('.ex-gabarito .resposta')).toHaveCount(6)
 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Baixar .md' }).click()
@@ -127,6 +137,21 @@ test('glossário agrupa por letra, filtra e liga à disciplina', async ({ page }
   await page.getByRole('option', { name: /Momento angular/ }).click()
   await expect(page).toHaveURL(/\/glossario#momento-angular/)
   await expect(page.locator('#momento-angular')).toBeInViewport()
+})
+
+test('guia de ABNT copia exemplo e mantém o checklist', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/abnt')
+  await expect(page.getByRole('heading', { name: 'Guia de ABNT' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Copiar exemplo de Livro' }).click()
+  await expect(page.getByRole('button', { name: 'Copiar exemplo de Livro' })).toHaveText('copiado!')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('HALLIDAY, David')
+
+  const primeiro = page.locator('.abnt-checklist input').first()
+  await primeiro.check()
+  await page.reload()
+  await expect(page.locator('.abnt-checklist input').first()).toBeChecked()
 })
 
 test('pwa registra service worker e manifest', async ({ page }) => {

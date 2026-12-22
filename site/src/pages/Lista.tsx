@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import 'katex/dist/katex.min.css'
-import { listaParaMarkdown, listaParaTex, listaPorId, NIVEIS } from '../data/listas'
+import {
+  exercicioParaTex,
+  listaParaMarkdown,
+  listaParaTex,
+  listaPorId,
+  NIVEIS,
+  ExercicioLista,
+} from '../data/listas'
 import { disciplinaPorCodigo } from '../data/grade'
 import { renderizarMath } from '../math'
 import { Vazio } from '../components/Estado'
@@ -22,6 +29,7 @@ export default function Lista() {
   const { lista: listaId } = useParams()
   const lista = listaPorId(listaId)
   const [abertas, setAbertas] = useState<Set<number>>(new Set())
+  const [copiado, setCopiado] = useState<number | null>(null)
 
   if (!lista) {
     return (
@@ -49,6 +57,23 @@ export default function Lista() {
       else proximo.add(numero)
       return proximo
     })
+  }
+
+  const numerosDosExercicios = lista.exercicios.map((e) => e.numero)
+  const todosAbertos = numerosDosExercicios.length > 0 && abertas.size === numerosDosExercicios.length
+
+  function alternarTodos() {
+    setAbertas(todosAbertos ? new Set() : new Set(numerosDosExercicios))
+  }
+
+  async function copiarTex(ex: ExercicioLista) {
+    try {
+      await navigator.clipboard.writeText(exercicioParaTex(ex))
+      setCopiado(ex.numero)
+      window.setTimeout(() => setCopiado(null), 1500)
+    } catch {
+      // sem clipboard (contexto inseguro): ignora
+    }
   }
 
   return (
@@ -116,6 +141,12 @@ export default function Lista() {
         no PDF, abra os painéis antes de imprimir.
       </p>
 
+      <div className="lista-gabaritos">
+        <button type="button" className="btn btn-secundario" onClick={alternarTodos}>
+          {todosAbertos ? 'Esconder todos os gabaritos' : 'Mostrar todos os gabaritos'}
+        </button>
+      </div>
+
       <nav className="lista-indice" aria-label="Exercícios desta lista">
         <h2>Índice</h2>
         <ul>
@@ -136,6 +167,13 @@ export default function Lista() {
             <header className="ex-header">
               <span className="num-ex">Exercício {ex.numero}</span>
               <h2 className="ex-titulo">{ex.titulo}</h2>
+              <a
+                className="ex-link"
+                href={`#ex${ex.numero}`}
+                aria-label={`Link direto para o exercício ${ex.numero}`}
+              >
+                #
+              </a>
               <div className="ex-marcadores">
                 {ex.marcadores.map((m) => (
                   <span key={m}>{m}</span>
@@ -159,15 +197,25 @@ export default function Lista() {
             )}
 
             <div className="ex-gabarito">
-              <button
-                type="button"
-                className="btn btn-secundario"
-                aria-expanded={aberta}
-                aria-controls={`gabarito-${ex.numero}`}
-                onClick={() => alternarResposta(ex.numero)}
-              >
-                {aberta ? 'Esconder resposta' : 'Mostrar resposta'}
-              </button>
+              <div className="ex-acoes">
+                <button
+                  type="button"
+                  className="btn btn-secundario"
+                  aria-expanded={aberta}
+                  aria-controls={`gabarito-${ex.numero}`}
+                  onClick={() => alternarResposta(ex.numero)}
+                >
+                  {aberta ? 'Esconder resposta' : 'Mostrar resposta'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secundario"
+                  onClick={() => copiarTex(ex)}
+                  title="Copia o exercício em LaTeX para colar no seu documento"
+                >
+                  {copiado === ex.numero ? 'copiado!' : 'Copiar LaTeX'}
+                </button>
+              </div>
               {aberta && (
                 <p
                   className="resposta"

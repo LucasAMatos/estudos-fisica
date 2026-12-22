@@ -572,19 +572,39 @@ function normalizar(s: string) {
     .toLowerCase()
 }
 
+export type OrdemListas = 'titulo' | 'disciplina' | 'nivel' | 'exercicios'
+
+export const ORDENS: Record<OrdemListas, string> = {
+  titulo: 'Título (A–Z)',
+  disciplina: 'Disciplina',
+  nivel: 'Nível',
+  exercicios: 'Mais exercícios',
+}
+
+const PESO_NIVEL: Record<Nivel, number> = { basico: 0, medio: 1, avancado: 2 }
+
 export interface FiltroListas {
   disciplina?: string
   topico?: string
+  nivel?: string
   busca?: string
+  ordem?: OrdemListas
 }
 
-/** Filtra as listas por disciplina, tópico e texto livre (título, tópicos e exercícios). */
-export function filtrarListas({ disciplina = '', topico = '', busca = '' }: FiltroListas = {}): Lista[] {
+/** Filtra as listas por disciplina, tópico, nível e texto livre; ordena conforme pedido. */
+export function filtrarListas({
+  disciplina = '',
+  topico = '',
+  nivel = '',
+  busca = '',
+  ordem = 'titulo',
+}: FiltroListas = {}): Lista[] {
   const q = normalizar(busca.trim())
-  return listas.filter(
+  const filtradas = listas.filter(
     (l) =>
       (!disciplina || l.disciplina === disciplina) &&
       (!topico || l.topicos.includes(topico)) &&
+      (!nivel || l.nivel === nivel) &&
       (!q ||
         normalizar(
           `${l.titulo} ${l.subtitulo} ${l.topicos.join(' ')} ${l.exercicios
@@ -592,6 +612,13 @@ export function filtrarListas({ disciplina = '', topico = '', busca = '' }: Filt
             .join(' ')}`,
         ).includes(q)),
   )
+  return filtradas.sort((a, b) => {
+    const porTitulo = a.titulo.localeCompare(b.titulo, 'pt-BR')
+    if (ordem === 'disciplina') return a.disciplina.localeCompare(b.disciplina) || porTitulo
+    if (ordem === 'nivel') return PESO_NIVEL[a.nivel] - PESO_NIVEL[b.nivel] || porTitulo
+    if (ordem === 'exercicios') return b.exercicios.length - a.exercicios.length || porTitulo
+    return porTitulo
+  })
 }
 
 export function disciplinasDasListas(): string[] {
@@ -670,15 +697,17 @@ export function listaParaMarkdown(l: Lista): string {
   return linhas.join('\n')
 }
 
+export function exercicioParaTex(ex: ExercicioLista): string {
+  return [
+    `\\section*{Exercício ${ex.numero} --- ${escaparTex(ex.titulo)}}`,
+    escaparTex(htmlParaTexto(ex.enunciado)),
+    '',
+    `\\textbf{Resposta.} ${escaparTex(htmlParaTexto(ex.resolucao.resposta))}`,
+  ].join('\n')
+}
+
 export function listaParaTex(l: Lista): string {
-  const corpo = l.exercicios.map((ex) =>
-    [
-      `\\section*{Exercício ${ex.numero} --- ${escaparTex(ex.titulo)}}`,
-      escaparTex(htmlParaTexto(ex.enunciado)),
-      '',
-      `\\textbf{Resposta.} ${escaparTex(htmlParaTexto(ex.resolucao.resposta))}`,
-    ].join('\n'),
-  )
+  const corpo = l.exercicios.map(exercicioParaTex)
   return `\\documentclass[11pt]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[T1]{fontenc}

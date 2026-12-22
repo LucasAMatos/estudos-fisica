@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   disciplinasDasListas,
+  exercicioParaTex,
   filtrarListas,
   listaDoCapitulo,
   listaParaMarkdown,
@@ -67,6 +68,21 @@ describe('listas de exercícios', () => {
     expect(filtrarListas({ busca: 'limite por fatoração' }).map((l) => l.id)).toContain('stewart-cap2')
     expect(filtrarListas({ busca: 'zzzznada' })).toEqual([])
     expect(filtrarListas()).toHaveLength(listas.length)
+  })
+
+  it('filtra por nível e ordena', () => {
+    expect(filtrarListas({ nivel: 'basico' }).every((l) => l.nivel === 'basico')).toBe(true)
+    const porTitulo = filtrarListas({ ordem: 'titulo' }).map((l) => l.titulo)
+    expect(porTitulo).toEqual([...porTitulo].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+    const porExercicios = filtrarListas({ ordem: 'exercicios' }).map((l) => l.exercicios.length)
+    expect(porExercicios).toEqual([...porExercicios].sort((a, b) => b - a))
+  })
+
+  it('exporta um exercício isolado em LaTeX', () => {
+    const ex = listas[0].exercicios[0]
+    const tex = exercicioParaTex(ex)
+    expect(tex).toContain(`\\section*{Exercício ${ex.numero}`)
+    expect(tex).toContain('\\textbf{Resposta.}')
   })
 
   it('gera fonte .md e .tex com título, exercícios e respostas', () => {

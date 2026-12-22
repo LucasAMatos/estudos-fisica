@@ -8,6 +8,8 @@ import {
   filtrarListas,
   listas,
   NIVEIS,
+  ORDENS,
+  OrdemListas,
   topicosDasListas,
 } from '../data/listas'
 
@@ -19,16 +21,21 @@ function nomeDaDisciplina(codigo: string) {
 export default function Listas() {
   const [disciplina, setDisciplina] = useState('')
   const [topico, setTopico] = useState('')
+  const [nivel, setNivel] = useState('')
   const [busca, setBusca] = useState('')
+  const [ordem, setOrdem] = useState<OrdemListas>('titulo')
 
   const filtradas = useMemo(
-    () => filtrarListas({ disciplina, topico, busca }),
-    [disciplina, topico, busca],
+    () => filtrarListas({ disciplina, topico, nivel, busca, ordem }),
+    [disciplina, topico, nivel, busca, ordem],
   )
+
+  const totalExercicios = filtradas.reduce((n, l) => n + l.exercicios.length, 0)
 
   function limpar() {
     setDisciplina('')
     setTopico('')
+    setNivel('')
     setBusca('')
   }
 
@@ -45,41 +52,64 @@ export default function Listas() {
       <AbasExercicios ativo="listas" />
 
       <div className="listas-filtros">
-        <label className="field">
+        <label className="field" htmlFor="filtro-disciplina">
           <span>Disciplina</span>
-          <select value={disciplina} onChange={(e) => setDisciplina(e.target.value)}>
+          <select id="filtro-disciplina" value={disciplina} onChange={(e) => setDisciplina(e.target.value)}>
             <option value="">Todas</option>
             {disciplinasDasListas().map((codigo) => (
               <option key={codigo} value={codigo}>
-                {nomeDaDisciplina(codigo)}
+                {nomeDaDisciplina(codigo)} ({listas.filter((l) => l.disciplina === codigo).length})
               </option>
             ))}
           </select>
         </label>
-        <label className="field">
+        <label className="field" htmlFor="filtro-topico">
           <span>Tópico</span>
-          <select value={topico} onChange={(e) => setTopico(e.target.value)}>
+          <select id="filtro-topico" value={topico} onChange={(e) => setTopico(e.target.value)}>
             <option value="">Todos</option>
             {topicosDasListas().map((t) => (
               <option key={t} value={t}>
-                {t}
+                {t} ({listas.filter((l) => l.topicos.includes(t)).length})
               </option>
             ))}
           </select>
         </label>
-        <label className="field">
+        <label className="field" htmlFor="filtro-nivel">
+          <span>Nível</span>
+          <select id="filtro-nivel" value={nivel} onChange={(e) => setNivel(e.target.value)}>
+            <option value="">Todos</option>
+            {(Object.keys(NIVEIS) as Array<keyof typeof NIVEIS>).map((n) => (
+              <option key={n} value={n}>
+                {NIVEIS[n]} ({listas.filter((l) => l.nivel === n).length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field" htmlFor="filtro-busca">
           <span>Buscar</span>
           <input
+            id="filtro-busca"
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="ex.: limites, queda livre"
           />
         </label>
+        <label className="field" htmlFor="filtro-ordem">
+          <span>Ordenar por</span>
+          <select id="filtro-ordem" value={ordem} onChange={(e) => setOrdem(e.target.value as OrdemListas)}>
+            {(Object.keys(ORDENS) as OrdemListas[]).map((o) => (
+              <option key={o} value={o}>
+                {ORDENS[o]}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       <p className="muted small">
-        {filtradas.length} de {listas.length} lista{listas.length === 1 ? '' : 's'}.
+        {filtradas.length} de {listas.length} lista{listas.length === 1 ? '' : 's'} ·{' '}
+        {totalExercicios} exercício{totalExercicios === 1 ? '' : 's'}.
       </p>
 
       {filtradas.length === 0 ? (

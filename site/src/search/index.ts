@@ -46,6 +46,7 @@ export function indice(): Entrada[] {
     ['O que já temos', '/conteudo', 'Mapa do site: páginas e recursos disponíveis'],
     ['Exercícios dos livros', '/exercicios', 'Capítulos do Halliday e do Stewart por volume e tópico'],
     ['Listas de exercícios', '/exercicios/listas', 'Exercícios resolvidos por disciplina e tópico'],
+    ['Guia de ABNT', '/abnt', 'Citações, referências, formatação e checklist do trabalho'],
   ]
   for (const [titulo, to, sub] of paginas) {
     entradas.push({ id: `pagina:${to}`, tipo: 'Página', titulo, sub, to, busca: `${titulo} ${sub}` })

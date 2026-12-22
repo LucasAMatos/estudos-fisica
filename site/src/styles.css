@@ -2333,9 +2333,157 @@ details.sol[open] > summary {
   margin-top: 0.6rem !important;
 }
 
+.ex-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ex-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lista-gabaritos {
+  margin: 0.75rem 0 0;
+}
+
 @media print {
   .lista-downloads,
+  .lista-gabaritos,
+  .ex-link,
   .ex-gabarito .btn {
     display: none !important;
   }
+}
+
+/* --- guia de ABNT --- */
+.abnt-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.abnt-indice a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.abnt-indice a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.abnt-secao {
+  margin: 2rem 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.abnt-norma {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  vertical-align: middle;
+}
+
+.abnt-exemplos {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.abnt-exemplo {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+}
+
+.abnt-tipo {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.abnt-texto {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.abnt-texto code {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.abnt-copiar {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.abnt-erros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.abnt-erros li {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 3px solid var(--line);
+  padding-left: 0.75rem;
+}
+
+.abnt-errado {
+  color: var(--erro);
+  font-size: 0.9rem;
+}
+
+.abnt-certo {
+  color: var(--unl);
+  font-size: 0.9rem;
+}
+
+.abnt-checklist {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.abnt-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.abnt-checklist input {
+  margin-top: 0.35rem;
+  accent-color: var(--accent);
+}
+
+.abnt-fontes {
+  margin: 0.75rem 0 0;
 }

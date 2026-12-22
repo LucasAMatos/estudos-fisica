@@ -25,6 +25,7 @@ const noAr = [
   { titulo: 'Referências sugeridas', desc: `${totalReferenciasUnicas()} obras clássicas por disciplina`, to: '/referencias' },
   { titulo: 'Tábuas de cálculo', desc: `${totalFormulas} fórmulas de derivadas e integrais`, to: '/tabuas' },
   { titulo: 'Listas de exercícios', desc: 'Exercícios resolvidos por disciplina e tópico, com gabarito e download', to: '/exercicios/listas' },
+  { titulo: 'Guia de ABNT', desc: 'Citações, referências, formatação e checklist', to: '/abnt' },
   { titulo: 'Sugestões', desc: 'Mande ideia ou correção (com moderação)', to: '/sugestoes' },
 ]
 
@@ -35,7 +36,6 @@ const emConstrucao = [
   { numero: 5, titulo: 'Ferramentas utilizadas no curso' },
   { numero: 7, titulo: 'Tópicos de cálculo' },
   { numero: 8, titulo: 'Aulas de cálculo em vídeo' },
-  { numero: 9, titulo: 'Guia de ABNT' },
   { numero: 10, titulo: 'Modelos de relatório' },
   { numero: 13, titulo: 'Melhorias de UX' },
   { numero: 22, titulo: 'Modelo de relatório em LaTeX' },

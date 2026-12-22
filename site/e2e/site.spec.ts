@@ -49,6 +49,16 @@ test('envia sugestão pelo formulário', async ({ page }) => {
   await expect(page.getByText('Recebido!')).toBeVisible()
 })
 
+test('envia mensagem pelo formulário de contato', async ({ page }) => {
+  await page.goto('/contato')
+  await page.getByLabel('Nome *').fill('Teste E2E')
+  await page.getByLabel('Seu e-mail *').fill('teste@exemplo.com')
+  await page.getByLabel('Assunto *').selectOption('outro')
+  await page.getByLabel('Mensagem *').fill('Mensagem criada por teste automatizado do contato')
+  await page.getByRole('button', { name: 'Enviar mensagem' }).click()
+  await expect(page.getByText('Mensagem recebida!')).toBeVisible()
+})
+
 test('alterna o tema claro/escuro', async ({ page }) => {
   await page.goto('/')
   const botao = page.getByRole('button', { name: /Tema:/ })
@@ -152,6 +162,28 @@ test('guia de ABNT copia exemplo e mantém o checklist', async ({ page, context 
   await primeiro.check()
   await page.reload()
   await expect(page.locator('.abnt-checklist input').first()).toBeChecked()
+})
+
+test('modelos de relatório: abas, cópia, download e checklist', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/relatorios')
+  await expect(page.getByRole('heading', { name: 'Modelos de relatório' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'LaTeX' }).click()
+  await expect(page.locator('.modelo-codigo')).toContainText('\\documentclass')
+
+  await page.getByRole('button', { name: 'Copiar', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'copiado!' })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('\\documentclass')
+
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Baixar relatorio.tex' }).click()
+  expect((await download).suggestedFilename()).toBe('relatorio.tex')
+
+  const primeiro = page.locator('.relatorios-checklist input').first()
+  await primeiro.check()
+  await page.reload()
+  await expect(page.locator('.relatorios-checklist input').first()).toBeChecked()
 })
 
 test('pwa registra service worker e manifest', async ({ page }) => {

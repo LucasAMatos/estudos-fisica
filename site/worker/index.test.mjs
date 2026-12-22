@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import worker from './index.js'
 
 function mockDb({ total = 0, rows = [], changes = 1 } = {}) {
@@ -147,5 +147,78 @@ describe('moderação (autenticada)', () => {
   it('DELETE inexistente dá 404', async () => {
     const { status } = await call(req('/api/sugestoes/99', { method: 'DELETE', headers: auth }), makeEnv({ DB: mockDb({ changes: 0 }) }))
     expect(status).toBe(404)
+  })
+})
+
+describe('API de contato', () => {
+  const valido = {
+    nome: 'Ana Souza',
+    email: 'ana@exemplo.com',
+    assunto: 'sugestao',
+    mensagem: 'Queria um capítulo novo sobre óptica geométrica',
+  }
+
+  it('aceita mensagem válida e grava no D1', async () => {
+    const env = makeEnv()
+    const { status, body } = await call(req('/api/contato', jsonPost(valido)), env)
+    expect(status).toBe(201)
+    expect(body.ok).toBe(true)
+    expect(env.DB.calls.some((c) => c.sql.includes('INSERT INTO contatos'))).toBe(true)
+  })
+
+  it('rejeita nome curto, e-mail inválido, assunto desconhecido e mensagem curta', async () => {
+    expect((await call(req('/api/contato', jsonPost({ ...valido, nome: 'A' })))).status).toBe(400)
+    expect((await call(req('/api/contato', jsonPost({ ...valido, email: 'nope' })))).status).toBe(400)
+    expect((await call(req('/api/contato', jsonPost({ ...valido, assunto: 'spam' })))).status).toBe(400)
+    expect((await call(req('/api/contato', jsonPost({ ...valido, mensagem: 'oi' })))).status).toBe(400)
+  })
+
+  it('honeypot responde 201 mas não grava', async () => {
+    const env = makeEnv()
+    const { status } = await call(req('/api/contato', jsonPost({ ...valido, site: 'http://x' })), env)
+    expect(status).toBe(201)
+    expect(env.DB.calls).toEqual([])
+  })
+
+  it('rate limit após 3 mensagens na janela', async () => {
+    const { status } = await call(req('/api/contato', jsonPost(valido)), makeEnv({ DB: mockDb({ total: 3 }) }))
+    expect(status).toBe(429)
+  })
+
+  it('não tenta enviar e-mail sem configuração', async () => {
+    const spy = vi.fn()
+    vi.stubGlobal('fetch', spy)
+    try {
+      const { status } = await call(req('/api/contato', jsonPost(valido)), makeEnv())
+      expect(status).toBe(201)
+      expect(spy).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('envia e-mail pelo Resend quando configurado', async () => {
+    const spy = vi.fn(async () => new Response('{}', { status: 200 }))
+    vi.stubGlobal('fetch', spy)
+    try {
+      const { status } = await call(
+        req('/api/contato', jsonPost(valido)),
+        makeEnv({ RESEND_API_KEY: 'chave', CONTATO_EMAIL: 'equipe@exemplo.com' }),
+      )
+      expect(status).toBe(201)
+      expect(spy).toHaveBeenCalledTimes(1)
+      const [url, init] = spy.mock.calls[0]
+      expect(url).toBe('https://api.resend.com/emails')
+      const corpo = JSON.parse(init.body)
+      expect(corpo.to).toEqual(['equipe@exemplo.com'])
+      expect(corpo.reply_to).toBe('ana@exemplo.com')
+      expect(corpo.text).toContain('óptica')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('não permite método não suportado', async () => {
+    expect((await call(req('/api/contato', { method: 'GET' }))).status).toBe(405)
   })
 })

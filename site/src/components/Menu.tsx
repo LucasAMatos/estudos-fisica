@@ -29,6 +29,7 @@ const GRUPOS: Grupo[] = [
       { to: '/tabuas', label: 'Tábuas de cálculo' },
       { to: '/glossario', label: 'Glossário' },
       { to: '/abnt', label: 'Guia de ABNT' },
+      { to: '/relatorios', label: 'Modelos de relatório' },
       { to: '/exercicios', label: 'Exercícios (Halliday/Stewart)' },
     ],
   },
@@ -39,6 +40,7 @@ const GRUPOS: Grupo[] = [
       { to: '/projeto', label: 'Projeto' },
       { to: '/conteudo', label: 'O que já temos' },
       { to: '/sugestoes', label: 'Sugestões' },
+      { to: '/contato', label: 'Contato' },
     ],
   },
 ]

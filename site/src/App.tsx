@@ -5,11 +5,13 @@ import Grade from './pages/Grade'
 import Fluxograma from './pages/Fluxograma'
 import Referencias from './pages/Referencias'
 import Sugestoes from './pages/Sugestoes'
+import Contato from './pages/Contato'
 import Projeto from './pages/Projeto'
 import Conteudo from './pages/Conteudo'
 import Exercicios from './pages/Exercicios'
 import Listas from './pages/Listas'
 import Abnt from './pages/Abnt'
+import Relatorios from './pages/Relatorios'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import NotFound from './pages/NotFound'
@@ -29,7 +31,13 @@ export default function App() {
   const location = useLocation()
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0)
-    const titles: Record<string, string> = { '/': '', '/glossario': 'Glossário', '/abnt': 'Guia de ABNT' }
+    const titles: Record<string, string> = {
+      '/': '',
+      '/glossario': 'Glossário',
+      '/abnt': 'Guia de ABNT',
+      '/contato': 'Fale conosco',
+      '/relatorios': 'Modelos de relatório',
+    }
     const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
     if (t) document.title = `${t} · estudos-física`
     else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
@@ -67,6 +75,7 @@ export default function App() {
             <Route path="/referencias" element={<Referencias />} />
             <Route path="/referencias/:curso" element={<Referencias />} />
             <Route path="/sugestoes" element={<Sugestoes />} />
+            <Route path="/contato" element={<Contato />} />
             <Route path="/projeto" element={<Projeto />} />
             <Route path="/conteudo" element={<Conteudo />} />
             <Route path="/exercicios" element={<Exercicios />} />
@@ -76,6 +85,7 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />
+            <Route path="/relatorios" element={<Relatorios />} />
             <Route path="/glossario" element={<Glossario />} />
             <Route path="/abnt" element={<Abnt />} />
             <Route path="/disciplina/:codigo" element={<Disciplina />} />
@@ -91,7 +101,7 @@ export default function App() {
           </span>
           <span>
             Conteúdo aberto sob licença MIT ·{' '}
-            <Link to="/sugestoes">Sugestões</Link> ·{' '}
+            <Link to="/sugestoes">Sugestões</Link> · <Link to="/contato">Contato</Link> ·{' '}
             <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a>
           </span>
         </div>

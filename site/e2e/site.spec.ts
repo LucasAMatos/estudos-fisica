@@ -17,13 +17,18 @@ test('home e menu agrupado', async ({ page }) => {
 test('rodapé mostra a versão do site', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.footer .versao')).toHaveText(/^v\d+\.\d+\.\d+/)
+  // #52 e #53: o rodapé fica sempre visível, com a licença.
+  await expect(page.locator('.footer')).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Licença MIT' })).toBeVisible()
 })
 
 test('grade lista disciplinas e botões de exportação', async ({ page }) => {
   await page.goto('/grade/licenciatura')
   await expect(page.getByRole('heading', { name: '1º ano', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: /2FIS117/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'CSV' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'PDF' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'CSV' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'JSON' })).toHaveCount(0)
 })
 
 test('tábuas renderizam KaTeX e filtram', async ({ page }) => {
@@ -81,8 +86,7 @@ test('progresso de exercícios persiste após reload', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })
 
-test('listas de exercícios: filtro, gabarito e download', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
   await page.goto('/exercicios/listas')
   await expect(page.getByRole('heading', { name: 'Listas de exercícios' })).toBeVisible()
 
@@ -101,9 +105,8 @@ test('listas de exercícios: filtro, gabarito e download', async ({ page, contex
   await primeiro.getByRole('button', { name: 'Mostrar resposta' }).click()
   await expect(primeiro.getByRole('button', { name: 'Esconder resposta' })).toBeVisible()
   await expect(page.locator('#gabarito-1')).toBeVisible()
-
-  await primeiro.getByRole('button', { name: 'Copiar LaTeX' }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('\\section*{Exercício 1')
+  // “Copiar LaTeX” está implementado, mas oculto por enquanto (#63).
+  await expect(primeiro.getByRole('button', { name: 'Copiar LaTeX' })).toHaveCount(0)
 
   await page.getByRole('button', { name: 'Mostrar todos os gabaritos' }).click()
   await expect(page.getByRole('button', { name: 'Esconder todos os gabaritos' })).toBeVisible()

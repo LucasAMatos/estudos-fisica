@@ -13,6 +13,7 @@
     "typecheck": "npm run grade && tsc --noEmit",
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
+    "prints": "npm run build && playwright test -c playwright.prints.config.ts",
     "e2e:server": "wrangler d1 migrations apply estudos-fisica-db --local && wrangler dev --port 8787 --var ADMIN_PASSWORD:teste"
   },
   "dependencies": {

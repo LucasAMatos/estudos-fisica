@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { tabuas, tabuaPorId, Tabua } from '../data/tabuas'
+import { tabuas, tabuaPorId } from '../data/tabuas'
 import { Vazio } from '../components/Estado'
 
 function render(latex: string) {
@@ -15,47 +15,6 @@ function normalizar(s: string) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-}
-
-function gerarTex(tabua: Tabua) {
-  const corpo = tabua.secoes.map((secao) => {
-    const formulas = secao.formulas
-      .map((f) => `${f.latex}${f.condicao ? `, \\quad ${f.condicao.replace('≠', '\\neq')}` : ''} \\\\`)
-      .join('\n')
-    return `\\section*{${secao.titulo}}\n\\begin{align*}\n${formulas}\n\\end{align*}`
-  })
-  return `\\documentclass[11pt]{article}
-\\usepackage[utf8]{inputenc}
-\\usepackage[T1]{fontenc}
-\\usepackage{amsmath,amssymb}
-\\usepackage[a4paper,margin=2cm]{geometry}
-\\title{${tabua.titulo}}
-\\author{estudos-física -- UEL}
-\\begin{document}
-\\maketitle
-${corpo.join('\n\n')}
-\\end{document}
-`
-}
-
-function gerarMd(tabua: Tabua) {
-  const linhas = tabua.secoes.flatMap((secao) => [
-    `## ${secao.titulo}`,
-    '',
-    ...secao.formulas.map((f) => `- **${f.nome}:** $${f.latex}$${f.condicao ? ` (${f.condicao})` : ''}`),
-    '',
-  ])
-  return `# ${tabua.titulo}\n\n${linhas.join('\n')}`
-}
-
-function baixar(nome: string, conteudo: string, tipo: string) {
-  const blob = new Blob([conteudo], { type: tipo })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nome
-  a.click()
-  URL.revokeObjectURL(url)
 }
 
 export default function Tabuas() {
@@ -118,18 +77,6 @@ export default function Tabuas() {
         <div className="tabuas-botoes">
           <button className="btn btn-secundario" onClick={() => window.print()}>
             Imprimir / PDF
-          </button>
-          <button
-            className="btn btn-secundario"
-            onClick={() => baixar(`${ativa.id}.tex`, gerarTex(ativa), 'application/x-tex')}
-          >
-            Baixar .tex
-          </button>
-          <button
-            className="btn btn-secundario"
-            onClick={() => baixar(`${ativa.id}.md`, gerarMd(ativa), 'text/markdown')}
-          >
-            Baixar .md
           </button>
         </div>
       </div>

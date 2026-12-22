@@ -27,6 +27,7 @@ const noAr = [
   { titulo: 'Listas de exercícios', desc: 'Exercícios resolvidos por disciplina e tópico, com gabarito e download', to: '/exercicios/listas' },
   { titulo: 'Guia de ABNT', desc: 'Citações, referências, formatação e checklist', to: '/abnt' },
   { titulo: 'Contato', desc: 'Formulário que chega na equipe por e-mail', to: '/contato' },
+  { titulo: 'Modelos de relatório', desc: 'Modelos em Markdown e LaTeX + checklist de laboratório', to: '/relatorios' },
   { titulo: 'Sugestões', desc: 'Mande ideia ou correção (com moderação)', to: '/sugestoes' },
 ]
 
@@ -36,9 +37,7 @@ const emConstrucao = [
   { numero: 5, titulo: 'Ferramentas utilizadas no curso' },
   { numero: 7, titulo: 'Tópicos de cálculo' },
   { numero: 8, titulo: 'Aulas de cálculo em vídeo' },
-  { numero: 10, titulo: 'Modelos de relatório' },
   { numero: 13, titulo: 'Melhorias de UX' },
-  { numero: 22, titulo: 'Modelo de relatório em LaTeX' },
 ]
 
 export default function Conteudo() {

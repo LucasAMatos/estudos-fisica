@@ -2959,83 +2959,18 @@ details.sol[open] > summary {
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 3rem 1.25rem;
+  padding: 3rem 1.25rem 4rem;
   border-radius: 20px;
-  background: #04050a;
   color: #ecedf2;
-}
-
-/* estrelas */
-.nada::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    radial-gradient(1px 1px at 22px 34px, rgb(255 255 255 / .7), transparent),
-    radial-gradient(1px 1px at 120px 90px, rgb(255 255 255 / .5), transparent),
-    radial-gradient(1.5px 1.5px at 180px 30px, rgb(255 255 255 / .8), transparent),
-    radial-gradient(1px 1px at 60px 150px, rgb(255 255 255 / .45), transparent),
-    radial-gradient(1px 1px at 200px 170px, rgb(255 255 255 / .6), transparent);
-  background-size: 240px 200px;
-  opacity: .8;
-}
-
-.nada-ceu {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.nada-buraco {
-  position: relative;
-  z-index: 2;
-  width: min(46vw, 250px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #000;
-  box-shadow:
-    0 0 0 1px rgb(255 200 150 / .35),
-    0 0 34px 6px rgb(255 150 70 / .3),
-    0 0 90px 34px rgb(167 139 250 / .14);
-}
-
-.nada-disco {
-  position: absolute;
-  z-index: 1;
-  width: min(78vw, 520px);
-  aspect-ratio: 3.1 / 1;
-  border-radius: 50%;
-  transform: rotate(-14deg);
-  background: conic-gradient(
-    from 90deg,
-    transparent,
-    rgb(255 170 90 / .75),
-    rgb(255 214 160 / .95),
-    rgb(167 139 250 / .65),
-    transparent 72%
-  );
-  -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 60%, #000 80%, transparent 94%);
-  mask: radial-gradient(closest-side, transparent 52%, #000 60%, #000 80%, transparent 94%);
-  filter: blur(6px);
-  animation: nada-gira 80s linear infinite;
-}
-
-@keyframes nada-gira {
-  from {
-    transform: rotate(-14deg);
-  }
-  to {
-    transform: rotate(346deg);
-  }
+  background:
+    linear-gradient(180deg, rgb(4 5 10 / 0.45), rgb(4 5 10 / 0.8)),
+    url('/imagens/buraco-negro-m87.jpg') center / cover no-repeat,
+    #04050a;
 }
 
 .nada-conteudo {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   max-width: 34rem;
 }
 
@@ -3045,7 +2980,7 @@ details.sol[open] > summary {
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(236 237 242 / .55);
+  color: rgb(236 237 242 / 0.6);
 }
 
 .nada h1 {
@@ -3056,11 +2991,12 @@ details.sol[open] > summary {
   letter-spacing: -0.03em;
   line-height: 1.05;
   color: #fff;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
 }
 
 .nada-texto {
   margin: 1rem 0 0;
-  color: rgb(236 237 242 / .7);
+  color: rgb(236 237 242 / 0.78);
 }
 
 .nada-texto a {
@@ -3069,8 +3005,25 @@ details.sol[open] > summary {
   text-underline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nada-disco {
-    animation: none;
+.nada-credito {
+  position: absolute;
+  inset: auto 0 0.55rem;
+  margin: 0;
+  font-size: 0.68rem;
+  color: rgb(236 237 242 / 0.55);
+}
+
+.nada-credito a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .nada {
+    padding-bottom: 5rem;
+  }
+  .nada-credito {
+    padding-inline: 0.75rem;
   }
 }

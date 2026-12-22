@@ -27,3 +27,9 @@ O tom do estudos-física é o de um **mentor informal**: alguém que já passou 
 - Markdown puro, uma página por disciplina.
 - Título com o nome da disciplina e o código, se houver.
 - Seções na ordem do [`_template.md`](disciplinas/_template.md).
+
+## Links
+
+- **Link para site externo abre em nova aba.** No site, use o componente `LinkExterno` (que aplica `target="_blank"` e `rel="noopener noreferrer"`), nunca um `<a href="https://...">` cru.
+- Links internos usam o `Link` do react-router; âncoras da mesma página podem ser `<a href="#...">`.
+- `mailto:` fica como link normal (não é uma aba nova).

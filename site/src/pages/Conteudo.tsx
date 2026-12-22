@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import LinkExterno from '../components/LinkExterno'
 import { cursos, grade, totalDisciplinas } from '../data/grade'
 import { totalReferenciasUnicas } from '../data/referencias'
 import { tabuas } from '../data/tabuas'
@@ -74,9 +75,9 @@ export default function Conteudo() {
         <ul className="construcao">
           {emConstrucao.map((item) => (
             <li key={item.numero}>
-              <a href={`https://github.com/LucasAMatos/estudos-fisica/issues/${item.numero}`}>
+              <LinkExterno href={`https://github.com/LucasAMatos/estudos-fisica/issues/${item.numero}`}>
                 {item.titulo}
-              </a>
+              </LinkExterno>
               <span className="muted small"> · issue #{item.numero}</span>
             </li>
           ))}

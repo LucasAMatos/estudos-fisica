@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import LinkExterno from '../components/LinkExterno'
 
 export default function Projeto() {
   return (
@@ -49,7 +50,7 @@ export default function Projeto() {
         <h2>Contribua</h2>
         <p>
           Achou erro, faltou disciplina, quer mandar um resumo ou um modelo? Abra uma issue no{' '}
-          <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a> ou use o{' '}
+          <LinkExterno href="https://github.com/LucasAMatos/estudos-fisica">GitHub</LinkExterno> ou use o{' '}
           <Link to="/sugestoes">formulário de sugestões</Link>.
         </p>
       </section>

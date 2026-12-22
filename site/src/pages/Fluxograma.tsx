@@ -200,7 +200,7 @@ export default function Fluxograma() {
         <span><i className="dot unl" /> destrava depois</span>
       </div>
 
-      <div className="fluxo-layout">
+      <div className={`fluxo-layout ${selecionada ? '' : 'sem-painel'}`}>
         <div>
           <p className="muted small dica-scroll">
             Arraste para o lado para ver {visao === 'semestre' ? 'todos os semestres' : 'todos os anos'} →
@@ -242,9 +242,13 @@ export default function Fluxograma() {
           </div>
         </div>
         </div>
+        <p className="muted small fluxo-dica">
+          Selecione uma disciplina no fluxograma para ver a cadeia completa: o que precisa vir antes e o
+          que fica liberado depois.
+        </p>
 
-        <aside className="fluxo-panel">
-          {selecionada && chain ? (
+        {selecionada && chain && (
+          <aside className="fluxo-panel">
             <>
               <p className="eyebrow">Selecionada</p>
               <h3>{selecionada.nome}</h3>
@@ -281,13 +285,8 @@ export default function Fluxograma() {
                 Limpar seleção
               </button>
             </>
-          ) : (
-            <p className="muted">
-              Selecione uma disciplina no fluxograma. Vou mostrar a cadeia completa: o que precisa vir antes e
-              o que fica liberado depois.
-            </p>
-          )}
-        </aside>
+          </aside>
+        )}
       </div>
     </>
   )

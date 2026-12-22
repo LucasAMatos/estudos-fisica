@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import BuscaGlobal from './components/BuscaGlobal'
 import ErroRota from './components/ErroRota'
+import GlossarioDrawer from './components/GlossarioDrawer'
 import LinkExterno from './components/LinkExterno'
 import Menu from './components/Menu'
 import Tema from './components/Tema'
@@ -73,6 +74,7 @@ export default function App() {
           </Link>
           <div className="header-acoes">
             <BuscaGlobal />
+            <GlossarioDrawer />
             <Menu />
             <Tema />
           </div>

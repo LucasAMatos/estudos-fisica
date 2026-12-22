@@ -311,3 +311,102 @@ test('troca de rota move o foco para o conteúdo (#72)', async ({ page }) => {
   await expect(page).toHaveURL(/\/grade$/)
   await expect(page.locator('#conteudo')).toBeFocused()
 })
+
+test('home pergunta o curso e a escolha é lembrada (#54, #55)', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'De qual curso você é?' })).toBeVisible()
+
+  await page.locator('.home-cursos').getByRole('link', { name: /Bacharelado/ }).click()
+  await expect(page).toHaveURL(/\/grade\/bacharelado/)
+  await expect(page.locator('.tabs .tab.active')).toHaveText('Bacharelado')
+
+  // Persiste: /grade sem curso abre no curso respondido.
+  await page.goto('/grade')
+  await expect(page.locator('.tabs .tab.active')).toHaveText('Bacharelado')
+
+  // Referências usam a mesma escolha.
+  await page.goto('/referencias')
+  await expect(page.locator('.tabs .tab.active')).toHaveText('Bacharelado')
+
+  // Esquecer volta ao estado inicial.
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Esquecer escolha' }).click()
+  await page.goto('/grade')
+  await expect(page.locator('.cards')).toBeVisible()
+})
+
+test('grade semestral com tabela de anuais (#57)', async ({ page }) => {
+  await page.goto('/grade/bacharelado')
+  await expect(page.getByRole('heading', { name: '1º semestre' }).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2º semestre' }).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Disciplinas anuais' }).first()).toBeVisible()
+  await expect(page.locator('.grade-anuais table').first()).toBeVisible()
+
+  // No celular, os semestres empilham.
+  await page.setViewportSize({ width: 390, height: 800 })
+  const colunas = await page
+    .locator('.grade-semestres')
+    .first()
+    .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+  expect(colunas).toBe(1)
+})
+
+test('fluxograma: dica embaixo e painel só com seleção (#58)', async ({ page }) => {
+  await page.goto('/fluxograma')
+  await expect(page.locator('.fluxo-panel')).toHaveCount(0)
+  const dica = page.locator('.fluxo-dica')
+  await expect(dica).toBeVisible()
+
+  // A dica vem depois do diagrama no DOM.
+  const depois = await page.evaluate(() => {
+    const scroll = document.querySelector('.fluxo-scroll')!
+    const p = document.querySelector('.fluxo-dica')!
+    return !!(scroll.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+  expect(depois).toBe(true)
+
+  await page.locator('.fluxo-node').first().click()
+  await expect(page.locator('.fluxo-panel')).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Exige antes/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Limpar seleção' }).click()
+  await expect(page.locator('.fluxo-panel')).toHaveCount(0)
+  await expect(dica).toBeVisible()
+})
+
+test('glossário abre em drawer em qualquer página (#61)', async ({ page }) => {
+  await page.goto('/grade')
+  await page.getByRole('button', { name: 'Abrir glossário' }).click()
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  await expect(drawer).toBeVisible()
+
+  await drawer.getByLabel('Buscar termo, definição ou sinônimo').fill('momento')
+  await expect(drawer.getByRole('link', { name: /Momento angular/ })).toBeVisible()
+
+  // Filtro por letra.
+  await drawer.getByRole('button', { name: 'V', exact: true }).click()
+  await expect(drawer.getByRole('link', { name: /Momento angular/ })).toHaveCount(0)
+  await drawer.getByRole('button', { name: 'V', exact: true }).click()
+
+  await drawer.getByRole('link', { name: /Momento angular/ }).click()
+  await expect(page).toHaveURL(/\/glossario#momento-angular/)
+  await expect(page.getByRole('dialog', { name: 'Glossário' })).toHaveCount(0)
+
+  // Esc fecha.
+  await page.getByRole('button', { name: 'Abrir glossário' }).click()
+  await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog', { name: 'Glossário' })).toHaveCount(0)
+})
+
+test('sumário "Nesta página" acompanha a rolagem (#47)', async ({ page }) => {
+  await page.goto('/abnt')
+  const sumario = page.locator('details.sumario')
+  await expect(sumario).toBeVisible()
+  await sumario.locator('summary').click()
+
+  const link = sumario.getByRole('link', { name: /Erros comuns/ })
+  await expect(link).toBeVisible()
+  await link.click()
+  await expect(page.getByRole('heading', { name: 'Erros comuns' })).toBeInViewport()
+  await expect(link).toHaveAttribute('aria-current', 'location')
+})

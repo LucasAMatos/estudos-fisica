@@ -631,7 +631,7 @@ export function termoPorId(id: string): Termo | undefined {
 
 export function letraDoTermo(t: Termo): string {
   const c = normalizar(t.termo).charAt(0).toUpperCase()
-  return /[a-z]/.test(c) ? c : '#'
+  return /[A-Z]/.test(c) ? c : '#'
 }
 
 export interface Grupo {

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { buscarVersaoPublicada, rotuloVersao, type VersaoSite } from '../version'
+import { criarVerificadorDeAtualizacao } from '../pwa-update'
 
 interface PromptInstalacao extends Event {
   prompt: () => Promise<void>
@@ -14,11 +15,25 @@ export default function Pwa() {
     () => sessionStorage.getItem(CHAVE_DISPENSA) === 'dispensado',
   )
   const [novaVersao, setNovaVersao] = useState<VersaoSite | null>(null)
+  const verificarAtualizacao = useRef<(() => boolean) | null>(null)
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW()
+  } = useRegisterSW({
+    onRegisteredSW(_swUrl, registration) {
+      if (registration) verificarAtualizacao.current = criarVerificadorDeAtualizacao(registration)
+    },
+  })
+
+  // #92: ao retomar o app, procura SW novo (no máximo 1×/h).
+  useEffect(() => {
+    function aoMudarVisibilidade() {
+      if (document.visibilityState === 'visible') verificarAtualizacao.current?.()
+    }
+    document.addEventListener('visibilitychange', aoMudarVisibilidade)
+    return () => document.removeEventListener('visibilitychange', aoMudarVisibilidade)
+  }, [])
 
   useEffect(() => {
     if (!needRefresh) {

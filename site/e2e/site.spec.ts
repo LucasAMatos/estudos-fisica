@@ -223,6 +223,82 @@ test('navega offline depois de visitar', async ({ page, context }) => {
   await context.setOffline(false)
 })
 
+test.describe('mobile', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('sem overflow horizontal no fluxograma e em /sugestoes (#88, #93)', async ({ page }) => {
+    for (const largura of [320, 360, 390]) {
+      await page.setViewportSize({ width: largura, height: 844 })
+      for (const rota of ['/fluxograma', '/sugestoes']) {
+        await page.goto(rota)
+        const medidas = await page.evaluate(() => ({
+          scroll: document.documentElement.scrollWidth,
+          cliente: document.documentElement.clientWidth,
+        }))
+        expect(medidas.scroll, `${rota} em ${largura}px`).toBe(medidas.cliente)
+      }
+    }
+  })
+
+  test('alvos de toque com pelo menos 44px (#90)', async ({ page }) => {
+    const seletor = [
+      'button:not(.busca-item)',
+      'summary',
+      '.tab',
+      '.header a',
+      '.header button',
+      '.footer a',
+      '.abnt-indice a',
+      '.glossario-letras a',
+      '.glossario-letras button',
+      '.sumario a',
+      'a.chip-link',
+    ].join(', ')
+    for (const rota of [
+      '/',
+      '/tabuas/derivadas',
+      '/abnt',
+      '/referencias/licenciatura',
+      '/exercicios/lista/stewart-cap2',
+      '/glossario',
+    ]) {
+      await page.goto(rota)
+      const pequenos = await page.evaluate((sel) => {
+        const achados: string[] = []
+        for (const el of document.querySelectorAll<HTMLElement>(sel)) {
+          const r = el.getBoundingClientRect()
+          if (!r.width || !r.height) continue
+          if (r.width < 43.5 || r.height < 43.5) {
+            achados.push(
+              `${el.tagName.toLowerCase()}.${el.className} ${Math.round(r.width)}x${Math.round(r.height)}`,
+            )
+          }
+        }
+        return achados
+      }, seletor)
+      expect(pequenos, rota).toEqual([])
+    }
+  })
+
+  test('rodapé não fica fixo no celular (#91)', async ({ page }) => {
+    await page.goto('/grade/licenciatura')
+    await expect(page.locator('.footer')).toHaveCSS('position', 'static')
+  })
+
+  test('toast do PWA some quando o drawer do glossário abre (#89)', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Abrir glossário' })).toBeVisible()
+    await page.evaluate(() =>
+      window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })),
+    )
+    const toast = page.locator('.pwa-toast')
+    await expect(toast).toBeVisible()
+    await page.getByRole('button', { name: 'Abrir glossário' }).click()
+    await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
+    await expect(toast).toBeHidden()
+  })
+})
+
 test('falha ao carregar uma rota lazy mostra erro amigável (#68)', async ({ page }) => {
   await page.route(/\/assets\/Grade-.*\.js$/, (route) => route.abort())
   await page.goto('/grade')

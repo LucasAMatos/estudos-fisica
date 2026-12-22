@@ -101,8 +101,10 @@ export default function App() {
             UEL · Curso de Física · <Versao />
           </span>
           <span>
-            Conteúdo aberto sob licença MIT ·{' '}
-            <Link to="/sugestoes">Sugestões</Link> · <Link to="/contato">Contato</Link> ·{' '}
+            <LinkExterno href="https://github.com/LucasAMatos/estudos-fisica/blob/main/LICENSE">
+              Licença MIT
+            </LinkExterno>{' '}
+            · <Link to="/sugestoes">Sugestões</Link> · <Link to="/contato">Contato</Link> ·{' '}
             <LinkExterno href="https://github.com/LucasAMatos/estudos-fisica">GitHub</LinkExterno>
           </span>
         </div>

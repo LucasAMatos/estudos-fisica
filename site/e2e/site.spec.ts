@@ -17,6 +17,9 @@ test('home e menu agrupado', async ({ page }) => {
 test('rodapé mostra a versão do site', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.footer .versao')).toHaveText(/^v\d+\.\d+\.\d+/)
+  // #52 e #53: o rodapé fica sempre visível, com a licença.
+  await expect(page.locator('.footer')).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Licença MIT' })).toBeVisible()
 })
 
 test('grade lista disciplinas e botões de exportação', async ({ page }) => {

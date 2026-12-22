@@ -454,17 +454,29 @@ h3 {
 
 /* footer */
 .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
   border-top: 1px solid var(--line);
-  padding-block: 1.5rem;
-  font-size: 0.82rem;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding-block: 0.55rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   flex-wrap: wrap;
+}
+
+@media print {
+  .footer {
+    position: static;
+    backdrop-filter: none;
+  }
 }
 
 .versao {

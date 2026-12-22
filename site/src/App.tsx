@@ -1,20 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
-import Grade from './pages/Grade'
-import Fluxograma from './pages/Fluxograma'
-import Referencias from './pages/Referencias'
-import Sugestoes from './pages/Sugestoes'
-import Contato from './pages/Contato'
-import Projeto from './pages/Projeto'
-import Conteudo from './pages/Conteudo'
-import Exercicios from './pages/Exercicios'
-import Listas from './pages/Listas'
-import Abnt from './pages/Abnt'
-import Relatorios from './pages/Relatorios'
-import Admin from './pages/Admin'
-import Disciplina from './pages/Disciplina'
-import NotFound from './pages/NotFound'
 import BuscaGlobal from './components/BuscaGlobal'
 import LinkExterno from './components/LinkExterno'
 import Menu from './components/Menu'
@@ -22,6 +8,22 @@ import Tema from './components/Tema'
 import Pwa from './components/Pwa'
 import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
+
+// Cada rota vira um chunk próprio: só baixa o código (e os dados) da página aberta.
+const Grade = lazy(() => import('./pages/Grade'))
+const Fluxograma = lazy(() => import('./pages/Fluxograma'))
+const Referencias = lazy(() => import('./pages/Referencias'))
+const Sugestoes = lazy(() => import('./pages/Sugestoes'))
+const Contato = lazy(() => import('./pages/Contato'))
+const Projeto = lazy(() => import('./pages/Projeto'))
+const Conteudo = lazy(() => import('./pages/Conteudo'))
+const Exercicios = lazy(() => import('./pages/Exercicios'))
+const Listas = lazy(() => import('./pages/Listas'))
+const Abnt = lazy(() => import('./pages/Abnt'))
+const Relatorios = lazy(() => import('./pages/Relatorios'))
+const Admin = lazy(() => import('./pages/Admin'))
+const Disciplina = lazy(() => import('./pages/Disciplina'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 // KaTeX é pesado: só carrega quando o usuário abre as tábuas, o glossário ou uma lista.
 const Tabuas = lazy(() => import('./pages/Tabuas'))

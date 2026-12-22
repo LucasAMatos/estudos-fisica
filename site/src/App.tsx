@@ -10,6 +10,7 @@ import Conteudo from './pages/Conteudo'
 import Exercicios from './pages/Exercicios'
 import Listas from './pages/Listas'
 import Abnt from './pages/Abnt'
+import Relatorios from './pages/Relatorios'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import NotFound from './pages/NotFound'
@@ -29,7 +30,7 @@ export default function App() {
   const location = useLocation()
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0)
-    const titles: Record<string, string> = { '/': '', '/glossario': 'Glossário', '/abnt': 'Guia de ABNT' }
+    const titles: Record<string, string> = { '/': '', '/glossario': 'Glossário', '/abnt': 'Guia de ABNT', '/relatorios': 'Modelos de relatório' }
     const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
     if (t) document.title = `${t} · estudos-física`
     else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
@@ -76,6 +77,7 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />
+            <Route path="/relatorios" element={<Relatorios />} />
             <Route path="/glossario" element={<Glossario />} />
             <Route path="/abnt" element={<Abnt />} />
             <Route path="/disciplina/:codigo" element={<Disciplina />} />

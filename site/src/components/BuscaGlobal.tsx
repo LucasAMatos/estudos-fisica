@@ -1,19 +1,34 @@
 import { KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Dialog } from '@base-ui/react/dialog'
-import { buscar, Resultado, Tipo } from '../search'
+import type { Resultado, Tipo } from '../search'
 
 const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Termo', 'Página']
+
+type Buscar = typeof import('../search')['buscar']
 
 export default function BuscaGlobal() {
   const [aberto, setAberto] = useState(false)
   const [q, setQ] = useState('')
   const [ativo, setAtivo] = useState(0)
+  const [buscar, setBuscar] = useState<Buscar | null>(null)
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
   const navegou = useRef(false)
 
-  const resultados = useMemo(() => buscar(q), [q])
+  // O índice de busca carrega os dados do site: baixa só quando a busca abre.
+  useEffect(() => {
+    if (!aberto || buscar) return
+    let vivo = true
+    import('../search').then((m) => {
+      if (vivo) setBuscar(() => m.buscar)
+    })
+    return () => {
+      vivo = false
+    }
+  }, [aberto, buscar])
+
+  const resultados = useMemo(() => (buscar ? buscar(q) : []), [buscar, q])
 
   const grupos = useMemo(() => {
     const mapa = new Map<Tipo, Resultado[]>()

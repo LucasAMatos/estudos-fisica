@@ -108,6 +108,8 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
+  /* Notch/status bar do celular (#52). */
+  padding-top: env(safe-area-inset-top);
 }
 
 .header-inner {
@@ -466,6 +468,8 @@ h3 {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(8px);
   padding-block: 0.55rem;
+  /* Home indicator do celular (#52). */
+  padding-bottom: calc(0.55rem + env(safe-area-inset-bottom));
   font-size: 0.75rem;
   color: var(--muted);
 }

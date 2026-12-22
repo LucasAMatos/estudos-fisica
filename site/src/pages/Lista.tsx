@@ -3,8 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import 'katex/dist/katex.min.css'
 import {
   exercicioParaTex,
-  listaParaMarkdown,
-  listaParaTex,
   listaPorId,
   NIVEIS,
   ExercicioLista,
@@ -17,16 +15,6 @@ const nomeDoLivro: Record<string, string> = { halliday: 'Halliday', stewart: 'St
 
 // Recurso implementado, mas oculto na interface por enquanto (#63).
 const MOSTRAR_COPIAR_LATEX = false
-
-function baixar(nome: string, conteudo: string, tipo: string) {
-  const blob = new Blob([conteudo], { type: tipo })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nome
-  a.click()
-  URL.revokeObjectURL(url)
-}
 
 export default function Lista() {
   const { lista: listaId } = useParams()
@@ -111,20 +99,6 @@ export default function Lista() {
         <div className="lista-downloads">
           <button type="button" className="btn btn-secundario" onClick={() => window.print()}>
             Imprimir / PDF
-          </button>
-          <button
-            type="button"
-            className="btn btn-secundario"
-            onClick={() => baixar(`${lista.id}.tex`, listaParaTex(lista), 'application/x-tex')}
-          >
-            Baixar .tex
-          </button>
-          <button
-            type="button"
-            className="btn btn-secundario"
-            onClick={() => baixar(`${lista.id}.md`, listaParaMarkdown(lista), 'text/markdown')}
-          >
-            Baixar .md
           </button>
         </div>
       </header>

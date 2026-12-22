@@ -86,7 +86,7 @@ test('progresso de exercícios persiste após reload', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })
 
-test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
+test('listas de exercícios: filtro e gabarito', async ({ page }) => {
   await page.goto('/exercicios/listas')
   await expect(page.getByRole('heading', { name: 'Listas de exercícios' })).toBeVisible()
 
@@ -112,9 +112,9 @@ test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Esconder todos os gabaritos' })).toBeVisible()
   await expect(page.locator('.ex-gabarito .resposta')).toHaveCount(6)
 
-  const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Baixar .md' }).click()
-  expect((await download).suggestedFilename()).toBe('stewart-cap2.md')
+  // #62: a lista só oferece impressão/PDF.
+  await expect(page.getByRole('button', { name: 'Imprimir / PDF' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Baixar / })).toHaveCount(0)
 })
 
 test('lista de exercícios abre com resolução recolhível', async ({ page }) => {

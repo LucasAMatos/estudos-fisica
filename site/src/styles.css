@@ -454,17 +454,29 @@ h3 {
 
 /* footer */
 .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
   border-top: 1px solid var(--line);
-  padding-block: 1.5rem;
-  font-size: 0.82rem;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding-block: 0.55rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   flex-wrap: wrap;
+}
+
+@media print {
+  .footer {
+    position: static;
+    backdrop-filter: none;
+  }
 }
 
 .versao {
@@ -2935,5 +2947,83 @@ details.sol[open] > summary {
     margin-left: 0;
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* --- 404: buraco negro --- */
+.nada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(70vh, 620px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 3rem 1.25rem 4rem;
+  border-radius: 20px;
+  color: #ecedf2;
+  background:
+    linear-gradient(180deg, rgb(4 5 10 / 0.45), rgb(4 5 10 / 0.8)),
+    url('/imagens/buraco-negro-m87.jpg') center / cover no-repeat,
+    #04050a;
+}
+
+.nada-conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+}
+
+.nada-codigo {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(236 237 242 / 0.6);
+}
+
+.nada h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
+}
+
+.nada-texto {
+  margin: 1rem 0 0;
+  color: rgb(236 237 242 / 0.78);
+}
+
+.nada-texto a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nada-credito {
+  position: absolute;
+  inset: auto 0 0.55rem;
+  margin: 0;
+  font-size: 0.68rem;
+  color: rgb(236 237 242 / 0.55);
+}
+
+.nada-credito a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .nada {
+    padding-bottom: 5rem;
+  }
+  .nada-credito {
+    padding-inline: 0.75rem;
   }
 }

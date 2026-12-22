@@ -19,15 +19,16 @@ import Pwa from './components/Pwa'
 import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
 
-// KaTeX é pesado: só carrega quando o usuário abre as tábuas ou uma lista.
+// KaTeX é pesado: só carrega quando o usuário abre as tábuas, o glossário ou uma lista.
 const Tabuas = lazy(() => import('./pages/Tabuas'))
+const Glossario = lazy(() => import('./pages/Glossario'))
 const Lista = lazy(() => import('./pages/Lista'))
 
 export default function App() {
   const location = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0)
-    const titles: Record<string, string> = { '/': '' }
+    if (!location.hash) window.scrollTo(0, 0)
+    const titles: Record<string, string> = { '/': '', '/glossario': 'Glossário' }
     const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
     if (t) document.title = `${t} · estudos-física`
     else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
@@ -74,6 +75,7 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/tabuas" element={<Tabuas />} />
             <Route path="/tabuas/:tabua" element={<Tabuas />} />
+            <Route path="/glossario" element={<Glossario />} />
             <Route path="/disciplina/:codigo" element={<Disciplina />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

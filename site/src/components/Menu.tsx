@@ -27,6 +27,7 @@ const GRUPOS: Grupo[] = [
     titulo: 'Ferramentas',
     itens: [
       { to: '/tabuas', label: 'Tábuas de cálculo' },
+      { to: '/glossario', label: 'Glossário' },
       { to: '/exercicios', label: 'Exercícios (Halliday/Stewart)' },
     ],
   },

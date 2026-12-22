@@ -104,6 +104,31 @@ test('404 amigável', async ({ page }) => {
   await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()
 })
 
+test('glossário agrupa por letra, filtra e liga à disciplina', async ({ page }) => {
+  await page.goto('/glossario')
+  await expect(page.getByRole('heading', { name: 'Glossário de Física' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Momento angular/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Vetor/ })).toBeVisible()
+
+  const busca = page.getByLabel('Buscar termo, definição ou sinônimo')
+  await busca.fill('momento angular')
+  await expect(page.getByRole('heading', { name: /Momento angular/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Vetor/ })).toHaveCount(0)
+
+  await busca.fill('')
+  await page.locator('#vetor').getByRole('link', { name: 'Física Geral I' }).click()
+  await expect(page).toHaveURL(/\/disciplina\/2FIS117/)
+
+  // A busca global leva ao termo certo dentro do glossário.
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: /Abrir busca/ })).toBeVisible()
+  await page.keyboard.press('Control+k')
+  await page.getByRole('combobox').fill('momento angular')
+  await page.getByRole('option', { name: /Momento angular/ }).click()
+  await expect(page).toHaveURL(/\/glossario#momento-angular/)
+  await expect(page.locator('#momento-angular')).toBeInViewport()
+})
+
 test('pwa registra service worker e manifest', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /manifest/)

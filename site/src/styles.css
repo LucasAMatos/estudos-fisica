@@ -2228,6 +2228,84 @@ details.sol[open] > summary {
   }
 }
 
+/* glossário */
+.glossario-busca {
+  max-width: 34rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.glossario-letras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 1.25rem;
+}
+
+.glossario-letras a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.glossario-letras a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.glossario-secao {
+  scroll-margin-top: 4.5rem;
+}
+
+.glossario-letra {
+  margin: 2rem 0 0.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--line);
+  font-size: 1.25rem;
+}
+
+.glossario-termo {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  scroll-margin-top: 4.5rem;
+}
+
+.glossario-termo h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+}
+
+.glossario-termo p {
+  margin: 0.35rem 0;
+}
+
+.glossario-termo:target {
+  background: var(--accent-soft);
+}
+
+.glossario-ingles {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.glossario-formula {
+  margin: 0.4rem 0;
+  overflow-x: auto;
+}
+
+.glossario-fim {
+  margin-top: 2rem;
+}
+
 /* --- listas: filtros, gabarito e downloads --- */
 .listas-filtros {
   display: grid;

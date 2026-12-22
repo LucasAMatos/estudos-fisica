@@ -222,3 +222,92 @@ test('navega offline depois de visitar', async ({ page, context }) => {
   await expect(page.getByRole('heading', { name: 'Tábuas de cálculo' })).toBeVisible()
   await context.setOffline(false)
 })
+
+test('falha ao carregar uma rota lazy mostra erro amigável (#68)', async ({ page }) => {
+  await page.route(/\/assets\/Grade-.*\.js$/, (route) => route.abort())
+  await page.goto('/grade')
+  await expect(page.getByText('Não foi possível carregar esta página.')).toBeVisible()
+  // Header e footer continuam no lugar.
+  await expect(page.locator('.header')).toBeVisible()
+  await expect(page.locator('.footer')).toBeVisible()
+  await page.getByRole('link', { name: 'Voltar ao início' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('impressão força tema claro mesmo no tema escuro (#69)', async ({ page }) => {
+  await page.goto('/exercicios/lista/stewart-cap2')
+  const botao = page.getByRole('button', { name: /Tema:/ })
+  while ((await page.locator('html').getAttribute('data-theme')) !== 'dark') await botao.click()
+
+  await page.locator('details.sol').first().locator('summary').click()
+  await expect(page.locator('.estrategia').first()).toBeVisible()
+  await expect(page.locator('.passos > li').first()).toBeVisible()
+  await page.locator('.ex').first().getByRole('button', { name: 'Mostrar resposta' }).click()
+  await expect(page.locator('.resposta').first()).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+
+  const luminancias = await page.evaluate(() => {
+    const lum = (cor: string) => {
+      const [r, g, b] = (cor.match(/\d+/g) ?? ['0', '0', '0']).map(Number)
+      const lin = (v: number) => {
+        v /= 255
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      }
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    const estrategia = document.querySelector('.estrategia') as HTMLElement
+    const passo = document.querySelector('.passos > li') as HTMLElement
+    const resposta = document.querySelector('.resposta') as HTMLElement
+    return {
+      estrategia: lum(getComputedStyle(estrategia).backgroundColor),
+      passo: lum(getComputedStyle(passo, '::before').backgroundColor),
+      resposta: lum(getComputedStyle(resposta).backgroundColor),
+    }
+  })
+  expect(luminancias.estrategia).toBeGreaterThan(0.5)
+  expect(luminancias.passo).toBeGreaterThan(0.5)
+  expect(luminancias.resposta).toBeGreaterThan(0.5)
+})
+
+test('grade: trocar de curso reseta o ano da exportação (#70)', async ({ page }) => {
+  await page.goto('/grade/licenciatura')
+  const select = page.locator('.grade-export select')
+  await select.selectOption('5º ano')
+  await page.getByRole('link', { name: 'Bacharelado' }).click()
+  await expect(page).toHaveURL(/\/grade\/bacharelado/)
+  await expect(select).toHaveValue('todos')
+})
+
+test('busca: setas mantêm a opção ativa visível (#71)', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: /Abrir busca/ })).toBeVisible()
+  await page.keyboard.press('Control+k')
+  const input = page.getByRole('combobox')
+  await input.fill('de')
+  await expect(page.getByRole('option').first()).toBeVisible()
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const lista = document.getElementById('busca-lista') as HTMLElement
+        return lista.scrollHeight > lista.clientHeight
+      }),
+    )
+    .toBe(true)
+  for (let i = 0; i < 15; i++) await page.keyboard.press('ArrowDown')
+  const visivel = await page.evaluate(() => {
+    const ativo = document.querySelector('.busca-item.ativo') as HTMLElement
+    const lista = document.getElementById('busca-lista') as HTMLElement
+    const a = ativo.getBoundingClientRect()
+    const l = lista.getBoundingClientRect()
+    return a.top >= l.top && a.bottom <= l.bottom
+  })
+  expect(visivel).toBe(true)
+})
+
+test('troca de rota move o foco para o conteúdo (#72)', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Curso' }).click()
+  await page.getByRole('menuitem', { name: 'Grade curricular' }).click()
+  await expect(page).toHaveURL(/\/grade$/)
+  await expect(page.locator('#conteudo')).toBeFocused()
+})

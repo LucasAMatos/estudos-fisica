@@ -65,6 +65,12 @@ export default function BuscaGlobal() {
 
   useEffect(() => setAtivo(0), [q])
 
+  // Mantém a opção ativa visível quando as setas passam da dobra (#71).
+  useEffect(() => {
+    if (!aberto) return
+    document.getElementById(`busca-op-${ativo}`)?.scrollIntoView({ block: 'nearest' })
+  }, [aberto, ativo])
+
   function abrirResultado(r?: Resultado) {
     if (!r) return
     navegou.current = true

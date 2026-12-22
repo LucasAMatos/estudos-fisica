@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import BuscaGlobal from './components/BuscaGlobal'
+import ErroRota from './components/ErroRota'
 import LinkExterno from './components/LinkExterno'
 import Menu from './components/Menu'
 import Tema from './components/Tema'
@@ -32,6 +33,17 @@ const Lista = lazy(() => import('./pages/Lista'))
 
 export default function App() {
   const location = useLocation()
+  const mainRef = useRef<HTMLElement>(null)
+  const rotaAnterior = useRef(location.pathname)
+
+  // #72: navegação de SPA não move o foco; leva para o conteúdo, menos em âncoras.
+  useEffect(() => {
+    const mudou = rotaAnterior.current !== location.pathname
+    rotaAnterior.current = location.pathname
+    if (!mudou || location.hash) return
+    mainRef.current?.focus({ preventScroll: true })
+  }, [location.pathname, location.hash])
+
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0)
     const titles: Record<string, string> = {
@@ -67,34 +79,36 @@ export default function App() {
         </div>
       </header>
 
-      <main className="container main" id="conteudo">
-        <Suspense fallback={<Carregando />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/grade" element={<Grade />} />
-            <Route path="/grade/:curso" element={<Grade />} />
-            <Route path="/fluxograma" element={<Fluxograma />} />
-            <Route path="/fluxograma/:curso" element={<Fluxograma />} />
-            <Route path="/referencias" element={<Referencias />} />
-            <Route path="/referencias/:curso" element={<Referencias />} />
-            <Route path="/sugestoes" element={<Sugestoes />} />
-            <Route path="/contato" element={<Contato />} />
-            <Route path="/projeto" element={<Projeto />} />
-            <Route path="/conteudo" element={<Conteudo />} />
-            <Route path="/exercicios" element={<Exercicios />} />
-            <Route path="/exercicios/listas" element={<Listas />} />
-            <Route path="/exercicios/lista/:lista" element={<Lista />} />
-            <Route path="/exercicios/:livro" element={<Exercicios />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/tabuas" element={<Tabuas />} />
-            <Route path="/tabuas/:tabua" element={<Tabuas />} />
-            <Route path="/relatorios" element={<Relatorios />} />
-            <Route path="/glossario" element={<Glossario />} />
-            <Route path="/abnt" element={<Abnt />} />
-            <Route path="/disciplina/:codigo" element={<Disciplina />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+      <main className="container main" id="conteudo" ref={mainRef} tabIndex={-1}>
+        <ErroRota resetKey={location.pathname}>
+          <Suspense fallback={<Carregando />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/grade" element={<Grade />} />
+              <Route path="/grade/:curso" element={<Grade />} />
+              <Route path="/fluxograma" element={<Fluxograma />} />
+              <Route path="/fluxograma/:curso" element={<Fluxograma />} />
+              <Route path="/referencias" element={<Referencias />} />
+              <Route path="/referencias/:curso" element={<Referencias />} />
+              <Route path="/sugestoes" element={<Sugestoes />} />
+              <Route path="/contato" element={<Contato />} />
+              <Route path="/projeto" element={<Projeto />} />
+              <Route path="/conteudo" element={<Conteudo />} />
+              <Route path="/exercicios" element={<Exercicios />} />
+              <Route path="/exercicios/listas" element={<Listas />} />
+              <Route path="/exercicios/lista/:lista" element={<Lista />} />
+              <Route path="/exercicios/:livro" element={<Exercicios />} />
+              <Route path="/admin" element={<Admin />} />
+              <Route path="/tabuas" element={<Tabuas />} />
+              <Route path="/tabuas/:tabua" element={<Tabuas />} />
+              <Route path="/relatorios" element={<Relatorios />} />
+              <Route path="/glossario" element={<Glossario />} />
+              <Route path="/abnt" element={<Abnt />} />
+              <Route path="/disciplina/:codigo" element={<Disciplina />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErroRota>
       </main>
 
       <footer className="footer">

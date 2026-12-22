@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { cursos, grade } from '../data/grade'
 
@@ -13,6 +13,13 @@ export default function Grade() {
     setExportado(msg)
     window.setTimeout(() => setExportado(null), 2200)
   }
+
+  // #70: /grade/:curso troca de curso sem remontar o componente; zera a exportação.
+  useEffect(() => {
+    setAnoExport('todos')
+    setPrintAno(null)
+    setExportado(null)
+  }, [curso])
 
   if (!selecionado) {
     return (
@@ -50,6 +57,10 @@ export default function Grade() {
   const hoje = new Date().toLocaleDateString('pt-BR')
 
   function exportarPdf() {
+    if (anoExport !== 'todos' && !anos.some((a) => a.ano === anoExport)) {
+      avisar('Nada para exportar neste curso.')
+      return
+    }
     setPrintAno(anoExport === 'todos' ? null : anoExport)
     window.setTimeout(() => {
       window.print()

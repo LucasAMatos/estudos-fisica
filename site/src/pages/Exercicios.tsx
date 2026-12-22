@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CHAVE_PROGRESSO, livroPorId, livros } from '../data/exercicios'
-import { listaDoCapitulo, listasDoLivro } from '../data/listas'
+import { CHAVE_PROGRESSO, livroPorId } from '../data/exercicios'
+import { listaDoCapitulo, listasDoLivro, NIVEIS } from '../data/listas'
 import { disciplinaPorCodigo } from '../data/grade'
+import AbasExercicios from '../components/AbasExercicios'
 
 function normalizar(s: string) {
   return s
@@ -70,18 +71,7 @@ export default function Exercicios() {
         </p>
       </div>
 
-      <div className="tabs">
-        {livros.map((l) => (
-          <Link
-            key={l.id}
-            to={`/exercicios/${l.id}`}
-            className={`tab ${ativo.id === l.id ? 'active' : ''}`}
-            aria-current={ativo.id === l.id ? 'page' : undefined}
-          >
-            {l.id === 'halliday' ? 'Halliday' : 'Stewart'}
-          </Link>
-        ))}
-      </div>
+      <AbasExercicios ativo={ativo.id} />
 
       <div className="curso-meta">
         <span className="chip">{ativo.autores}</span>
@@ -99,7 +89,8 @@ export default function Exercicios() {
               <Link key={l.id} to={`/exercicios/lista/${l.id}`} className="card">
                 <h3>{l.titulo}</h3>
                 <p className="muted small">
-                  Capítulo {l.capitulo} · {l.exercicios.length} exercícios com resoluções
+                  Capítulo {l.capitulo} · {l.exercicios.length} exercícios com resoluções ·{' '}
+                  {NIVEIS[l.nivel]}
                 </p>
                 <span className="card-cta">Abrir lista →</span>
               </Link>

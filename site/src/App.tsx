@@ -8,7 +8,7 @@ import Sugestoes from './pages/Sugestoes'
 import Projeto from './pages/Projeto'
 import Conteudo from './pages/Conteudo'
 import Exercicios from './pages/Exercicios'
-import Lista from './pages/Lista'
+import Listas from './pages/Listas'
 import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import NotFound from './pages/NotFound'
@@ -19,8 +19,9 @@ import Pwa from './components/Pwa'
 import Versao from './components/Versao'
 import { Carregando } from './components/Estado'
 
-// KaTeX é pesado: só carrega quando o usuário abre as tábuas.
+// KaTeX é pesado: só carrega quando o usuário abre as tábuas ou uma lista.
 const Tabuas = lazy(() => import('./pages/Tabuas'))
+const Lista = lazy(() => import('./pages/Lista'))
 
 export default function App() {
   const location = useLocation()
@@ -30,6 +31,7 @@ export default function App() {
     const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
     if (t) document.title = `${t} · estudos-física`
     else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
+    else if (location.pathname === '/exercicios/listas') document.title = 'Listas de exercícios · estudos-física'
     else if (location.pathname.startsWith('/exercicios/lista')) document.title = 'Lista de exercícios · estudos-física'
     else document.title = 'estudos-física'
   }, [location.pathname])
@@ -66,6 +68,7 @@ export default function App() {
             <Route path="/projeto" element={<Projeto />} />
             <Route path="/conteudo" element={<Conteudo />} />
             <Route path="/exercicios" element={<Exercicios />} />
+            <Route path="/exercicios/listas" element={<Listas />} />
             <Route path="/exercicios/lista/:lista" element={<Lista />} />
             <Route path="/exercicios/:livro" element={<Exercicios />} />
             <Route path="/admin" element={<Admin />} />

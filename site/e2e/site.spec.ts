@@ -65,6 +65,29 @@ test('progresso de exercícios persiste após reload', async ({ page }) => {
   await expect(page.getByRole('checkbox').first()).toBeChecked()
 })
 
+test('listas de exercícios: filtro, gabarito e download', async ({ page }) => {
+  await page.goto('/exercicios/listas')
+  await expect(page.getByRole('heading', { name: 'Listas de exercícios' })).toBeVisible()
+
+  await page.getByLabel('Disciplina').selectOption('2MAT165')
+  const card = page.getByRole('link', { name: /Limites e derivadas/ })
+  await expect(card).toBeVisible()
+  await expect(page.getByRole('link', { name: /Movimento em uma dimensão/ })).toHaveCount(0)
+
+  await card.click()
+  await expect(page.getByRole('heading', { name: 'Limites e derivadas' })).toBeVisible()
+  await expect(page.locator('.katex').first()).toBeVisible()
+
+  const primeiro = page.locator('.ex').first()
+  await primeiro.getByRole('button', { name: 'Mostrar resposta' }).click()
+  await expect(primeiro.getByRole('button', { name: 'Esconder resposta' })).toBeVisible()
+  await expect(page.locator('#gabarito-1')).toBeVisible()
+
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Baixar .md' }).click()
+  expect((await download).suggestedFilename()).toBe('stewart-cap2.md')
+})
+
 test('lista de exercícios abre com resolução recolhível', async ({ page }) => {
   await page.goto('/exercicios/halliday')
   await page.getByRole('link', { name: /Movimento em uma dimensão/ }).first().click()

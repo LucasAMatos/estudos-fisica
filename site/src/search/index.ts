@@ -44,6 +44,7 @@ export function indice(): Entrada[] {
     ['Projeto', '/projeto', 'O que é o estudos-física, para quem e como funciona'],
     ['O que já temos', '/conteudo', 'Mapa do site: páginas e recursos disponíveis'],
     ['Exercícios dos livros', '/exercicios', 'Capítulos do Halliday e do Stewart por volume e tópico'],
+    ['Listas de exercícios', '/exercicios/listas', 'Exercícios resolvidos por disciplina e tópico'],
   ]
   for (const [titulo, to, sub] of paginas) {
     entradas.push({ id: `pagina:${to}`, tipo: 'Página', titulo, sub, to, busca: `${titulo} ${sub}` })
@@ -105,11 +106,11 @@ export function indice(): Entrada[] {
       id: `lista:${l.id}`,
       tipo: 'Lista',
       titulo: l.titulo,
-      sub: `Lista · cap. ${l.capitulo} · ${l.exercicios.length} exercícios com resoluções`,
+      sub: `Lista · ${l.topicos.join(', ')} · ${l.exercicios.length} exercícios`,
       to: `/exercicios/lista/${l.id}`,
-      busca: `${l.titulo} ${l.subtitulo} halliday capítulo ${l.capitulo} lista exercícios resoluções ${l.exercicios
-        .map((e) => e.titulo)
-        .join(' ')}`,
+      busca: `${l.titulo} ${l.subtitulo} ${l.topicos.join(' ')} ${l.nivel} ${
+        porCodigo.get(l.disciplina)?.nome ?? ''
+      } lista exercícios resoluções ${l.exercicios.map((e) => e.titulo).join(' ')}`,
     })
   }
 

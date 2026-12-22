@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>estudos-física · piloto da home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist+Mono:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #2415D6;
+    --azul-esc: #1809A6;
+    --azul-cl: #E8E6FF;
+    --amarelo: #FFE84A;
+    --amarelo-esc: #7A6400;
+    --tinta: #17171A;
+    --tx-2: #5C5C64;
+    --tx-3: #8A8A92;
+    --fundo: #F5F4F1;
+    --card: #FFFFFF;
+    --card-2: #F1EFEA;
+    --linha: #E7E5E0;
+    --linha-2: #D3D0C9;
+    --verde: #2E8F5B;
+    --verde-cl: #E6F2EA;
+    --vermelho: #C1121F;
+    --vermelho-cl: #FDE8E8;
+    --f-display: "Big Shoulders Display", Impact, sans-serif;
+    --f-corpo: "Instrument Sans", system-ui, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --r: 18px;
+    --r-p: 999px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font: 400 16px/1.5 var(--f-corpo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* topo */
+  .topo { position: sticky; top: 0; z-index: 20; background: var(--azul); color: #fff; }
+  .topo .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+  .marca { font: 900 26px/1 var(--f-display); text-transform: uppercase; text-decoration: none; color: #fff; white-space: nowrap; letter-spacing: .01em; }
+  .marca span { color: var(--amarelo); }
+  .secs { display: flex; gap: 22px; }
+  .secs a { font: 700 14px/1 var(--f-corpo); text-decoration: none; color: rgb(255 255 255 / .72); padding: 8px 0; border-bottom: 2px solid transparent; }
+  .secs a:hover { color: #fff; }
+  .secs a.on { color: #fff; border-bottom-color: var(--amarelo); }
+  .busca-botao {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+    background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28); color: #fff;
+    border-radius: var(--r-p); padding: 8px 14px; font: 600 13px/1 var(--f-corpo); cursor: pointer;
+  }
+  .busca-botao:hover { background: rgb(255 255 255 / .2); }
+  kbd { font: 600 11px/1 var(--f-mono); border: 1px solid rgb(255 255 255 / .45); border-bottom-width: 2px; border-radius: 5px; padding: 3px 5px; }
+
+  /* fita */
+  .fita { background: var(--tinta); color: #F2EFEA; overflow: hidden; position: relative; }
+  .fita-trilho { display: flex; width: max-content; animation: rolar 60s linear infinite; }
+  .fita:hover .fita-trilho { animation-play-state: paused; }
+  @keyframes rolar { to { transform: translateX(-50%); } }
+  .tk { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 18px; white-space: nowrap; border-right: 1px solid #2E2E34; font: 600 13px/1 var(--f-corpo); }
+  .tk i { width: 7px; height: 7px; border-radius: 50%; align-self: center; }
+  .tk em { font-style: normal; font-family: var(--f-mono); font-size: 11px; color: #B9B9C2; }
+  @media (prefers-reduced-motion: reduce) { .fita-trilho { animation: none; } .fita { overflow-x: auto; } }
+
+  /* abertura */
+  .abre { padding: 46px 0 10px; }
+  .selo { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1 var(--f-corpo); letter-spacing: .08em; text-transform: uppercase; color: var(--azul); }
+  .selo::before { content: ""; width: 24px; height: 3px; background: var(--azul); }
+  h1 {
+    font: 900 clamp(44px, 7.2vw, 92px)/.9 var(--f-display);
+    text-transform: uppercase; letter-spacing: .005em; margin: 16px 0 0; max-width: 16ch;
+  }
+  .grifo { color: var(--azul); white-space: nowrap; background: linear-gradient(transparent 64%, var(--amarelo) 64%); }
+  .abre-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr); gap: 34px; align-items: end; }
+  .lead { font-size: 18px; color: var(--tx-2); max-width: 36rem; margin: 18px 0 0; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    border-radius: var(--r-p); padding: 13px 20px; font: 700 15px/1 var(--f-corpo); border: 1.5px solid transparent;
+  }
+  .btn-primario { background: var(--azul); color: #fff; }
+  .btn-primario:hover { background: var(--azul-esc); }
+  .btn-sec { border-color: var(--linha-2); background: var(--card); }
+  .btn-sec:hover { border-color: var(--tinta); }
+
+  /* painel de atalhos */
+  .painel { background: var(--card); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: 0 18px 40px -28px rgb(36 21 214 / .5); overflow: hidden; }
+  .painel-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--linha); }
+  .painel-cab b { font: 800 13px/1 var(--f-corpo); text-transform: uppercase; letter-spacing: .07em; }
+  .painel-cab span { font: 500 11px/1 var(--f-mono); color: var(--tx-3); }
+  .atalho { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--linha); text-decoration: none; }
+  .atalho:last-child { border-bottom: 0; }
+  .atalho:hover { background: var(--card-2); }
+  .atalho .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 16px; background: var(--azul-cl); color: var(--azul); }
+  .atalho b { display: block; font: 600 14px/1.2 var(--f-corpo); }
+  .atalho small { color: var(--tx-3); font-size: 12px; }
+  .atalho .n { font: 700 12px/1 var(--f-mono); color: var(--tx-3); }
+  .atalho .seta { color: var(--azul); font-weight: 800; }
+
+  /* números */
+  .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linha); border-block: 1px solid var(--linha); margin-top: 40px; }
+  .numero { background: var(--fundo); padding: 20px 20px 18px; }
+  .numero b { display: block; font: 900 clamp(34px, 4vw, 52px)/.9 var(--f-display); font-variant-numeric: tabular-nums; }
+  .numero span { display: block; margin-top: 6px; font: 700 11px/1.3 var(--f-corpo); text-transform: uppercase; letter-spacing: .07em; color: var(--tx-3); }
+  .numero:nth-child(2) b { color: var(--azul); }
+  .numero:nth-child(4) b { color: var(--verde); }
+
+  /* seções */
+  .secao { padding: 44px 0 8px; }
+  .secao-h { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .secao-h h2 { font: 900 clamp(32px, 4.4vw, 52px)/.92 var(--f-display); text-transform: uppercase; margin: 0; }
+  .secao-h p { margin: 0; color: var(--tx-3); font-size: 14px; }
+  .secao-h p b { color: var(--tinta); }
+
+  /* cards de ferramentas */
+  .grade-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--linha);
+    border-radius: var(--r); padding: 18px 18px 16px; text-decoration: none; min-height: 150px;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--linha-2); box-shadow: 0 12px 24px -16px rgb(23 23 26 / .35); }
+  .card-topo { display: flex; justify-content: space-between; align-items: center; }
+  .card .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; background: var(--card-2); }
+  .card .tag { font: 700 10px/1 var(--f-corpo); text-transform: uppercase; letter-spacing: .08em; padding: 4px 7px; border-radius: 4px; background: var(--card-2); color: var(--tx-2); }
+  .card .tag.novo { background: var(--amarelo); color: #4A3C00; }
+  .card .tag.lab { background: var(--verde-cl); color: var(--verde); }
+  .card h3 { margin: 4px 0 0; font: 700 18px/1.2 var(--f-corpo); letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--tx-2); font-size: 13.5px; line-height: 1.45; }
+  .card .cta { margin-top: auto; padding-top: 10px; font: 700 13px/1 var(--f-corpo); color: var(--azul); }
+
+  /* guias coloridos */
+  .guias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .guia { border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; text-decoration: none; border: 1px solid transparent; }
+  .guia:hover { filter: brightness(.98); }
+  .guia .selo-g { font: 800 10px/1 var(--f-corpo); text-transform: uppercase; letter-spacing: .09em; align-self: flex-start; padding: 5px 8px; border-radius: var(--r-p); background: rgb(255 255 255 / .65); }
+  .guia h3 { margin: 4px 0 0; font: 900 30px/.95 var(--f-display); text-transform: uppercase; }
+  .guia p { margin: 0; font-size: 14px; line-height: 1.45; }
+  .guia .cta { margin-top: auto; font: 700 13px/1 var(--f-corpo); }
+  .g-amarelo { background: var(--amarelo); color: #2B2300; }
+  .g-azul { background: var(--azul-cl); color: #140A66; }
+  .g-verde { background: var(--verde-cl); color: #0D3B24; }
+
+  /* listas */
+  .duplas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .lista-card { background: var(--card); border: 1px solid var(--linha); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+  .lista-card:hover { border-color: var(--azul); }
+  .lista-card .topo-l { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .lista-card h3 { margin: 0; font: 900 28px/.95 var(--f-display); text-transform: uppercase; }
+  .lista-card .nivel { font: 700 10px/1 var(--f-corpo); text-transform: uppercase; letter-spacing: .07em; padding: 5px 8px; border-radius: 4px; background: var(--amarelo); color: #4A3C00; }
+  .lista-card .nivel.medio { background: var(--azul-cl); color: var(--azul); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: 600 12px/1 var(--f-corpo); padding: 6px 9px; border-radius: var(--r-p); background: var(--card-2); color: var(--tx-2); }
+  .chip.azul { background: var(--azul-cl); color: var(--azul); }
+  .lista-card .pe { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--linha); font-size: 13px; color: var(--tx-3); }
+  .lista-card .pe b { color: var(--tinta); }
+
+  /* busca */
+  .busca-sec { margin: 46px 0 10px; background: var(--azul); color: #fff; border-radius: 22px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; }
+  .busca-sec h2 { font: 900 clamp(28px, 3.6vw, 44px)/.92 var(--f-display); text-transform: uppercase; margin: 0; }
+  .busca-sec p { margin: 8px 0 0; color: rgb(255 255 255 / .75); font-size: 14px; max-width: 40em; }
+  .busca-fake { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--tx-3); border-radius: var(--r-p); padding: 12px 16px; min-width: 320px; font-size: 14px; }
+  .busca-fake kbd { color: var(--tx-2); border-color: var(--linha-2); margin-left: auto; }
+
+  /* rodapé */
+  footer { margin-top: 46px; border-top: 1px solid var(--linha); padding: 22px 0 40px; color: var(--tx-3); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer b { color: var(--tinta); font: 900 18px/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+  footer nav { display: flex; gap: 16px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--tinta); }
+
+  @media (max-width: 900px) {
+    .abre-grid { grid-template-columns: minmax(0, 1fr); }
+    .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guias { grid-template-columns: minmax(0, 1fr); }
+    .duplas { grid-template-columns: minmax(0, 1fr); }
+    .busca-sec { grid-template-columns: minmax(0, 1fr); }
+    .busca-fake { min-width: 0; }
+  }
+  @media (max-width: 720px) {
+    .topo .wrap { flex-wrap: wrap; row-gap: 8px; padding-block: 10px; }
+    .secs { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .secs::-webkit-scrollbar { display: none; }
+    .busca-botao { margin-left: auto; }
+    .abre { padding-top: 30px; }
+    h1 { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#">estudos<span>-</span>física</a>
+    <nav class="secs" aria-label="Principal">
+      <a href="#" class="on">Início</a>
+      <a href="#">Grade</a>
+      <a href="#">Fluxograma</a>
+      <a href="#">Ferramentas</a>
+      <a href="#">Guias</a>
+    </nav>
+    <button class="busca-botao" type="button">⌕ Buscar <kbd>Ctrl K</kbd></button>
+  </div>
+</header>
+
+<div class="fita" aria-hidden="true">
+  <div class="fita-trilho">
+    <span class="tk"><i style="background:#8B8BFF"></i><em>2FIS117</em> Física Geral I</span>
+    <span class="tk"><i style="background:#FFE84A"></i><em>2MAT165</em> Cálculo I</span>
+    <span class="tk"><i style="background:#5FD08F"></i><em>2FIS118</em> Laboratório de Física I</span>
+    <span class="tk"><i style="background:#8B8BFF"></i><em>2FIS123</em> Física Geral III</span>
+    <span class="tk"><i style="background:#FF8C78"></i><em>2FIS142</em> Termodinâmica</span>
+    <span class="tk"><i style="background:#FFE84A"></i><em>2MAT167</em> Álgebra Linear</span>
+    <span class="tk"><i style="background:#5FD08F"></i><em>60</em> termos no glossário</span>
+    <span class="tk"><i style="background:#8B8BFF"></i><em>ABNT</em> guia de citações</span>
+    <span class="tk"><i style="background:#FFE84A"></i><em>2FIS117</em> Física Geral I</span>
+    <span class="tk"><i style="background:#FFE84A"></i><em>2MAT165</em> Cálculo I</span>
+    <span class="tk"><i style="background:#5FD08F"></i><em>2FIS118</em> Laboratório de Física I</span>
+    <span class="tk"><i style="background:#8B8BFF"></i><em>2FIS123</em> Física Geral III</span>
+    <span class="tk"><i style="background:#FF8C78"></i><em>2FIS142</em> Termodinâmica</span>
+    <span class="tk"><i style="background:#FFE84A"></i><em>2MAT167</em> Álgebra Linear</span>
+    <span class="tk"><i style="background:#5FD08F"></i><em>60</em> termos no glossário</span>
+    <span class="tk"><i style="background:#8B8BFF"></i><em>ABNT</em> guia de citações</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="abre">
+    <div class="abre-grid">
+      <div>
+        <p class="selo">UEL · Curso de Física</p>
+        <h1>O curso de Física, do jeito que a gente precisava na <span class="grifo">primeira semana</span>.</h1>
+        <p class="lead">
+          Grade completa, matérias organizadas e o que cai em cada disciplina. Direto de estudante
+          para estudante, sem enrolação.
+        </p>
+        <div class="acoes">
+          <a class="btn btn-primario" href="#">Explorar a grade →</a>
+          <a class="btn btn-sec" href="#">Abrir o glossário</a>
+        </div>
+      </div>
+
+      <aside class="painel" aria-label="Atalhos">
+        <div class="painel-cab">
+          <b>Atalhos do semestre</b>
+          <span>06 itens</span>
+        </div>
+        <a class="atalho" href="#">
+          <span class="ico">∑</span>
+          <span><b>Grade curricular</b><small>75 disciplinas · 2 habilitações</small></span>
+          <span class="n">01</span>
+        </a>
+        <a class="atalho" href="#">
+          <span class="ico">⌁</span>
+          <span><b>Fluxograma</b><small>Quem trava quem, por pré-requisito</small></span>
+          <span class="n">02</span>
+        </a>
+        <a class="atalho" href="#">
+          <span class="ico">ƒ</span>
+          <span><b>Tábuas de cálculo</b><small>Derivadas e integrais para imprimir</small></span>
+          <span class="n">03</span>
+        </a>
+        <a class="atalho" href="#">
+          <span class="ico">Aa</span>
+          <span><b>Glossário</b><small>60 termos de Física, com busca</small></span>
+          <span class="n">04</span>
+        </a>
+        <a class="atalho" href="#">
+          <span class="ico">✎</span>
+          <span><b>Listas resolvidas</b><small>Gabarito escondido e download</small></span>
+          <span class="n">05</span>
+        </a>
+        <a class="atalho" href="#">
+          <span class="ico">§</span>
+          <span><b>Guia de ABNT</b><small>Citação, referência e checklist</small></span>
+          <span class="n">06</span>
+        </a>
+      </aside>
+    </div>
+
+    <div class="numeros">
+      <div class="numero"><b>75</b><span>disciplinas mapeadas</span></div>
+      <div class="numero"><b>2</b><span>habilitações</span></div>
+      <div class="numero"><b>60</b><span>termos no glossário</span></div>
+      <div class="numero"><b>2023</b><span>currículo vigente</span></div>
+    </div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <div class="secao-h">
+      <h2>Ferramentas</h2>
+      <p>Tudo que já está no ar, <b>feito para o curso da UEL</b>.</p>
+    </div>
+    <div class="grade-cards">
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">∑</span><span class="tag">curso</span></div>
+        <h3>Grade curricular</h3>
+        <p>As disciplinas da Licenciatura e do Bacharelado, com ementa e pré-requisitos.</p>
+        <span class="cta">Ver disciplinas →</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">⌁</span><span class="tag">curso</span></div>
+        <h3>Fluxograma</h3>
+        <p>O que trava o quê, por ano e por pré-requisito. Para montar seu semestre sem surpresa.</p>
+        <span class="cta">Abrir fluxograma →</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">ƒ</span><span class="tag">ferramenta</span></div>
+        <h3>Tábuas de cálculo</h3>
+        <p>Derivadas e integrais em KaTeX, com filtro e download em .tex ou .md.</p>
+        <span class="cta">Consultar fórmulas →</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">Aa</span><span class="tag novo">novo</span></div>
+        <h3>Glossário</h3>
+        <p>60 termos de Física ligados às disciplinas e entre si, com busca e fórmulas.</p>
+        <span class="cta">Explorar termos →</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">✎</span><span class="tag">exercícios</span></div>
+        <h3>Listas de exercícios</h3>
+        <p>Exercícios resolvidos por disciplina e tópico, com gabarito e download.</p>
+        <span class="cta">Abrir listas →</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-topo"><span class="ico">⌂</span><span class="tag">contato</span></div>
+        <h3>Fale conosco</h3>
+        <p>Dúvida, correção ou ideia: manda pelo formulário que chega na equipe.</p>
+        <span class="cta">Enviar mensagem →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="secao" id="guias">
+    <div class="secao-h">
+      <h2>Guias</h2>
+      <p>Para entregar melhor: <b>escrever, referenciar, relatar</b>.</p>
+    </div>
+    <div class="guias">
+      <a class="guia g-amarelo" href="#">
+        <span class="selo-g">NBR 14724 · 10520 · 6023</span>
+        <h3>Guia de ABNT</h3>
+        <p>Citação, referências, formatação e o checklist antes de entregar o trabalho.</p>
+        <span class="cta">Abrir guia →</span>
+      </a>
+      <a class="guia g-azul" href="#">
+        <span class="selo-g">laboratório</span>
+        <h3>Modelos de relatório</h3>
+        <p>Modelos em Markdown e LaTeX, com nota de cada seção e checklist de entrega.</p>
+        <span class="cta">Ver modelos →</span>
+      </a>
+      <a class="guia g-verde" href="#">
+        <span class="selo-g">novo</span>
+        <h3>Glossário</h3>
+        <p>Os termos que aparecem nas provas, com fórmula e link para a disciplina.</p>
+        <span class="cta">Abrir glossário →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="secao" id="listas">
+    <div class="secao-h">
+      <h2>Listas resolvidas</h2>
+      <p>Gabarito escondido até você pedir. <b>Baixe em .tex, .md ou PDF.</b></p>
+    </div>
+    <div class="duplas">
+      <a class="lista-card" href="#">
+        <div class="topo-l"><h3>Movimento em uma dimensão</h3><span class="nivel medio">Médio</span></div>
+        <div class="chips">
+          <span class="chip azul">Física Geral I</span>
+          <span class="chip">Cinemática 1D</span>
+          <span class="chip">Gráficos x×t</span>
+          <span class="chip">Queda livre</span>
+        </div>
+        <div class="pe"><span>Halliday · cap. 2</span><span><b>13</b> exercícios →</span></div>
+      </a>
+      <a class="lista-card" href="#">
+        <div class="topo-l"><h3>Limites e derivadas</h3><span class="nivel">Básico</span></div>
+        <div class="chips">
+          <span class="chip azul">Cálculo I</span>
+          <span class="chip">Limites</span>
+          <span class="chip">Derivadas</span>
+          <span class="chip">Regras de derivação</span>
+        </div>
+        <div class="pe"><span>Stewart · cap. 2</span><span><b>6</b> exercícios →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="busca-sec">
+    <div>
+      <h2>Achar qualquer coisa</h2>
+      <p>A busca global indexa disciplinas, tábua, referências, listas e termos do glossário. Um atalho, tudo junto.</p>
+    </div>
+    <div class="busca-fake" role="presentation">⌕ Buscar disciplina, termo, tábua… <kbd>Ctrl K</kbd></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>estudos-física</b>
+    <nav>
+      <a href="#">Grade</a><a href="#">Glossário</a><a href="#">ABNT</a><a href="#">Contato</a><a href="#">GitHub</a>
+    </nav>
+    <span>UEL · Curso de Física · v0.3.0 · MIT</span>
+  </div>
+</footer>
+
+</body>
+</html>

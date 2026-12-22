@@ -16,6 +16,7 @@ import Admin from './pages/Admin'
 import Disciplina from './pages/Disciplina'
 import NotFound from './pages/NotFound'
 import BuscaGlobal from './components/BuscaGlobal'
+import LinkExterno from './components/LinkExterno'
 import Menu from './components/Menu'
 import Tema from './components/Tema'
 import Pwa from './components/Pwa'
@@ -102,7 +103,7 @@ export default function App() {
           <span>
             Conteúdo aberto sob licença MIT ·{' '}
             <Link to="/sugestoes">Sugestões</Link> · <Link to="/contato">Contato</Link> ·{' '}
-            <a href="https://github.com/LucasAMatos/estudos-fisica">GitHub</a>
+            <LinkExterno href="https://github.com/LucasAMatos/estudos-fisica">GitHub</LinkExterno>
           </span>
         </div>
       </footer>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import LinkExterno from '../components/LinkExterno'
 import {
   CHAVE_CHECKLIST_ABNT,
   checklistAbnt,
@@ -142,7 +143,7 @@ export default function Abnt() {
         <ul className="abnt-fontes">
           {fontesAbnt.map((f) => (
             <li key={f.url}>
-              <a href={f.url}>{f.titulo}</a>
+              <LinkExterno href={f.url}>{f.titulo}</LinkExterno>
               <span className="muted"> — {f.descricao}</span>
             </li>
           ))}

@@ -3,8 +3,14 @@ import { expect, test } from '@playwright/test'
 test('home e menu agrupado', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  // A faixa de busca da home abre o mesmo painel do Ctrl+K.
+  await page.getByRole('button', { name: /Buscar disciplina, termo/ }).click()
+  await expect(page.getByRole('combobox')).toBeVisible()
+  await page.keyboard.press('Escape')
+
   await page.getByRole('button', { name: 'Curso' }).click()
-  await page.getByRole('link', { name: 'Grade curricular' }).click()
+  await page.getByRole('menuitem', { name: 'Grade curricular' }).click()
   await expect(page).toHaveURL(/\/grade$/)
 })
 

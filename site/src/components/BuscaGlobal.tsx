@@ -1,6 +1,6 @@
 import { KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
+import { Dialog } from '@base-ui/react/dialog'
 import { buscar, Resultado, Tipo } from '../search'
 
 const ORDEM: Tipo[] = ['Disciplina', 'Curso', 'Tábua', 'Referência', 'Lista', 'Termo', 'Página']
@@ -11,7 +11,6 @@ export default function BuscaGlobal() {
   const [ativo, setAtivo] = useState(0)
   const navigate = useNavigate()
   const inputRef = useRef<HTMLInputElement>(null)
-  const focoAnterior = useRef<HTMLElement | null>(null)
   const navegou = useRef(false)
 
   const resultados = useMemo(() => buscar(q), [q])
@@ -36,26 +35,17 @@ export default function BuscaGlobal() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !editavel) {
         e.preventDefault()
         setAberto((a) => !a)
-      } else if (e.key === 'Escape' && aberto) {
-        setAberto(false)
       }
     }
     window.addEventListener('keydown', aoTeclar)
     return () => window.removeEventListener('keydown', aoTeclar)
-  }, [aberto])
+  }, [])
 
   useEffect(() => {
     if (aberto) {
-      focoAnterior.current = document.activeElement as HTMLElement
       setQ('')
       setAtivo(0)
-      window.setTimeout(() => inputRef.current?.focus(), 0)
-    } else if (!navegou.current) {
-      // Ao abrir um resultado, o foco vai para a página de destino; restaurar
-      // o foco aqui rolaria a página de volta ao topo e perderia a âncora.
-      focoAnterior.current?.focus()
     }
-    navegou.current = false
   }, [aberto])
 
   useEffect(() => setAtivo(0), [q])
@@ -80,88 +70,93 @@ export default function BuscaGlobal() {
     }
   }
 
-  if (!aberto) {
-    return (
-      <button className="busca-botao" onClick={() => setAberto(true)} aria-label="Abrir busca (Ctrl+K)">
+  return (
+    <Dialog.Root open={aberto} onOpenChange={(open) => setAberto(open)}>
+      <Dialog.Trigger className="busca-botao" aria-label="Abrir busca (Ctrl+K)">
         <span aria-hidden="true">⌕</span>
         <span className="busca-botao-texto">Buscar</span>
         <kbd>Ctrl K</kbd>
-      </button>
-    )
-  }
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="busca-overlay" />
+        <Dialog.Popup
+          className="busca-modal"
+          aria-label="Busca global"
+          initialFocus={inputRef}
+          finalFocus={() => {
+            // Ao abrir um resultado, não devolve o foco ao botão do cabeçalho:
+            // isso rolaria a página para o topo e perderia a âncora do destino.
+            if (navegou.current) {
+              navegou.current = false
+              return false
+            }
+            return true
+          }}
+        >
+          <input
+            ref={inputRef}
+            className="busca-input"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={aoTeclarNoInput}
+            placeholder="Buscar disciplina, termo, tábua, referência…"
+            role="combobox"
+            aria-expanded={flat.length > 0}
+            aria-controls="busca-lista"
+            aria-activedescendant={flat.length ? `busca-op-${ativo}` : undefined}
+            aria-autocomplete="list"
+          />
 
-  return createPortal(
-    <div
-      className="busca-overlay"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) setAberto(false)
-      }}
-    >
-      <div className="busca-modal" role="dialog" aria-modal="true" aria-label="Busca global">
-        <input
-          ref={inputRef}
-          className="busca-input"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          onKeyDown={aoTeclarNoInput}
-          placeholder="Buscar disciplina, termo, tábua, lista, referência…"
-          role="combobox"
-          aria-expanded={flat.length > 0}
-          aria-controls="busca-lista"
-          aria-activedescendant={flat.length ? `busca-op-${ativo}` : undefined}
-          aria-autocomplete="list"
-        />
+          <div className="busca-lista" id="busca-lista" role="listbox" aria-label="Resultados">
+            {q.length < 2 && (
+              <p className="busca-vazio">
+                Digite pelo menos 2 letras. Ex.: "cálculo", "2FIS117", "gaussiana".
+              </p>
+            )}
+            {q.length >= 2 && flat.length === 0 && (
+              <p className="busca-vazio">Nada encontrado para "{q}".</p>
+            )}
 
-        <div className="busca-lista" id="busca-lista" role="listbox" aria-label="Resultados">
-          {q.length < 2 && (
-            <p className="busca-vazio">
-              Digite pelo menos 2 letras. Ex.: "cálculo", "2FIS117", "gaussiana".
-            </p>
-          )}
-          {q.length >= 2 && flat.length === 0 && (
-            <p className="busca-vazio">Nada encontrado para "{q}".</p>
-          )}
+            {grupos.map(([tipo, itens]) => (
+              <div key={tipo} role="group" aria-label={tipo} className="busca-grupo">
+                <span className="busca-grupo-titulo" aria-hidden="true">
+                  {tipo}
+                </span>
+                {itens.map((r) => {
+                  const idx = flat.indexOf(r)
+                  return (
+                    <div
+                      key={r.id}
+                      id={`busca-op-${idx}`}
+                      role="option"
+                      aria-selected={idx === ativo}
+                      className={`busca-item ${idx === ativo ? 'ativo' : ''}`}
+                      onMouseEnter={() => setAtivo(idx)}
+                      onClick={() => abrirResultado(r)}
+                    >
+                      <span className="busca-titulo">{r.titulo}</span>
+                      <span className="busca-sub">{r.sub}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
 
-          {grupos.map(([tipo, itens]) => (
-            <div key={tipo} role="group" aria-label={tipo} className="busca-grupo">
-              <span className="busca-grupo-titulo" aria-hidden="true">
-                {tipo}
-              </span>
-              {itens.map((r) => {
-                const idx = flat.indexOf(r)
-                return (
-                  <div
-                    key={r.id}
-                    id={`busca-op-${idx}`}
-                    role="option"
-                    aria-selected={idx === ativo}
-                    className={`busca-item ${idx === ativo ? 'ativo' : ''}`}
-                    onMouseEnter={() => setAtivo(idx)}
-                    onClick={() => abrirResultado(r)}
-                  >
-                    <span className="busca-titulo">{r.titulo}</span>
-                    <span className="busca-sub">{r.sub}</span>
-                  </div>
-                )
-              })}
-            </div>
-          ))}
-        </div>
-
-        <footer className="busca-rodape">
-          <span>
-            <kbd>↑</kbd>
-            <kbd>↓</kbd> navegar
-          </span>
-          <span>
-            <kbd>Enter</kbd> abrir
-          </span>
-          <span>
-            <kbd>Esc</kbd> fechar
-          </span>
-        </footer>
-      </div>
-    </div>,
-    document.body,
+          <footer className="busca-rodape">
+            <span>
+              <kbd>↑</kbd>
+              <kbd>↓</kbd> navegar
+            </span>
+            <span>
+              <kbd>Enter</kbd> abrir
+            </span>
+            <span>
+              <kbd>Esc</kbd> fechar
+            </span>
+          </footer>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

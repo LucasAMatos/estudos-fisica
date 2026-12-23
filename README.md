@@ -32,6 +32,7 @@ estudos-fisica/
 │   ├── index.md
 │   ├── guia-de-tom.md
 │   ├── grade-curricular.md
+│   ├── noticias.md
 │   └── disciplinas/
 │       └── _template.md
 └── site/                  # SPA + API (Vite + React + TypeScript)
@@ -67,7 +68,7 @@ npx wrangler d1 migrations apply estudos-fisica-db --local   # banco local (dev)
 npx wrangler d1 migrations apply estudos-fisica-db --remote  # produção
 ```
 
-A API fica em `site/worker/index.js` e responde em `/api/sugestoes` e `/api/contato`. Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
+A API fica em `site/worker/index.js` e responde em `/api/sugestoes`, `/api/contato`, `/api/glossario` e `/api/noticias` (notícias de física agregadas de feeds RSS, com cache de 15 minutos; detalhes em [`docs/noticias.md`](docs/noticias.md)). Para desenvolver com a API, rode `npx wrangler dev` (porta 8787) em um terminal e `npm run dev` em outro — o Vite faz proxy de `/api`.
 
 ### Moderação
 

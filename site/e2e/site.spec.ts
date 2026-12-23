@@ -221,6 +221,80 @@ test('drawer mostra erro da API e permite tentar de novo (#85)', async ({ page }
   await expect(drawer.getByRole('button', { name: /^Vetor/ })).toBeVisible()
 })
 
+const noticiasFake = {
+  ok: true,
+  atualizadoEm: '2026-12-22T00:00:00.000Z',
+  noticias: [
+    {
+      titulo: 'Buracos negros se fundem',
+      fonte: 'Physics World',
+      data: '2026-12-22T12:00:00.000Z',
+      resumo: 'Um resumo de teste.',
+      link: 'https://exemplo.com/a',
+    },
+    {
+      titulo: 'Qubits mais estáveis',
+      fonte: 'Quanta Magazine',
+      data: '2026-12-21T12:00:00.000Z',
+      resumo: 'Outro resumo.',
+      link: 'https://exemplo.com/b',
+    },
+    {
+      titulo: 'Fusão nuclear avança',
+      fonte: 'ScienceDaily',
+      data: '2026-12-20T12:00:00.000Z',
+      resumo: '',
+      link: 'https://exemplo.com/c',
+    },
+  ],
+}
+
+test('notícias na home: ocultar persiste e o rodapé reexibe (#86)', async ({ page }) => {
+  await page.route('**/api/noticias', (route) => route.fulfill({ json: noticiasFake }))
+  await page.goto('/')
+
+  const secao = page.locator('.home-noticias')
+  await expect(secao.getByRole('heading', { name: 'Notícias de física' })).toBeVisible()
+  const link = secao.getByRole('link', { name: 'Buracos negros se fundem' })
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', /noopener/)
+
+  await page.getByRole('button', { name: 'Ocultar notícias da home' }).click()
+  await expect(secao).toHaveCount(0)
+  // O foco vai para o reexibir, que fica no rodapé.
+  await expect(page.getByRole('button', { name: 'Mostrar notícias' })).toBeFocused()
+
+  await page.reload()
+  await expect(page.locator('.home-noticias')).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Mostrar notícias' }).click()
+  await expect(page.locator('.home-noticias')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Mostrar notícias' })).toHaveCount(0)
+})
+
+test('notícias: erro não quebra a home e o retry carrega (#86)', async ({ page }) => {
+  let falhas = 1
+  await page.route('**/api/noticias', (route) => {
+    if (falhas-- > 0) return route.fulfill({ status: 502, json: { ok: false } })
+    return route.fulfill({ json: noticiasFake })
+  })
+
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByText('Não foi possível carregar as notícias.')).toBeVisible()
+  await page.getByRole('button', { name: 'Tentar de novo' }).click()
+  await expect(page.getByRole('link', { name: 'Buracos negros se fundem' })).toBeVisible()
+})
+
+test('notícias: estado vazio (#86)', async ({ page }) => {
+  await page.route('**/api/noticias', (route) =>
+    route.fulfill({ json: { ok: true, noticias: [] } }),
+  )
+  await page.goto('/')
+  await expect(page.getByText('Nenhuma notícia agora.')).toBeVisible()
+})
+
 test('guia de ABNT copia exemplo e mantém o checklist', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/abnt')

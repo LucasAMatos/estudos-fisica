@@ -3101,6 +3101,64 @@ details.sol[open] > summary {
   padding: 0.2rem 0.35rem;
 }
 
+/* notícias de física na home (#86) */
+.home-noticias .home-secao-h {
+  align-items: center;
+}
+
+.noticias-ocultar {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.noticias-ocultar:hover {
+  color: var(--accent);
+}
+
+.noticias-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.noticia-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.noticia-titulo {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.noticia-titulo:hover {
+  color: var(--accent);
+}
+
+.noticia-meta {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.noticia-resumo {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
 .home-cursos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3225,14 +3283,16 @@ details.sol[open] > summary {
   .home-orbita svg {
     width: min(100%, 260px);
   }
-  .home-grade {
+  .home-grade,
+  .noticias-lista {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .home-grade,
-  .home-cursos {
+  .home-cursos,
+  .noticias-lista {
     grid-template-columns: minmax(0, 1fr);
   }
   .home-busca-caixa {
@@ -3328,6 +3388,8 @@ details.sol[open] > summary {
   .nav-item,
   .abnt-indice a,
   .footer a,
+  .footer .link-botao,
+  .noticias-ocultar,
   .chip-link,
   .copiar,
   .busca-botao,
@@ -3346,6 +3408,8 @@ details.sol[open] > summary {
   .nav-item,
   .abnt-indice a,
   .footer a,
+  .footer .link-botao,
+  .noticias-ocultar,
   .chip-link,
   .copiar,
   .busca-botao,

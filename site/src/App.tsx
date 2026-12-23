@@ -6,6 +6,7 @@ import ErroRota from './components/ErroRota'
 import GlossarioDrawer from './components/GlossarioDrawer'
 import LinkExterno from './components/LinkExterno'
 import Menu from './components/Menu'
+import { ReexibirNoticias } from './components/Noticias'
 import Tema from './components/Tema'
 import Pwa from './components/Pwa'
 import Versao from './components/Versao'
@@ -134,6 +135,7 @@ export default function App() {
               Licença MIT
             </LinkExterno>{' '}
             · <Link to="/sugestoes">Sugestões</Link> · <Link to="/contato">Contato</Link> ·{' '}
+            <ReexibirNoticias />
             <LinkExterno href="https://github.com/LucasAMatos/estudos-fisica">GitHub</LinkExterno>
           </span>
         </div>

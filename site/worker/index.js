@@ -2,6 +2,7 @@
 // Regras de segurança: validação no servidor, prepared statements no D1,
 // comparação de senha em tempo constante, nunca ecoar texto do usuário como HTML.
 import { glossario } from '../src/data/glossario'
+import { responderNoticias } from './noticias.js'
 
 const LIMITE_MENSAGEM = 2000
 const MINIMO_MENSAGEM = 10
@@ -18,7 +19,7 @@ const ASSUNTOS_CONTATO = {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
 
     if (url.pathname === '/api/sugestoes') {
@@ -41,6 +42,8 @@ export default {
     }
 
     if (url.pathname === '/api/glossario') return responderGlossario(request)
+
+    if (url.pathname === '/api/noticias') return responderNoticias(request, ctx)
 
     return json({ ok: false, erro: 'Rota não encontrada.' }, 404)
   },

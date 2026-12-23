@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cursos, grade, totalDisciplinas, type CursoId } from '../data/grade'
 import { listas } from '../data/listas'
+import Noticias from '../components/Noticias'
 import { limparCurso, lerCurso, salvarCurso } from '../curso'
 
 const ferramentas = [
@@ -152,6 +153,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <Noticias />
 
       <section className="section">
         <div className="home-secao-h">

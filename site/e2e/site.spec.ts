@@ -17,8 +17,14 @@ test('home e menu agrupado', async ({ page }) => {
 test('rodapé mostra a versão do site', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.footer .versao')).toHaveText(/^v\d+\.\d+\.\d+/)
-  // #52 e #53: o rodapé fica sempre visível, com a licença.
-  await expect(page.locator('.footer')).toBeInViewport()
+  // #52 e #53: no desktop o rodapé fica sempre visível, com a licença.
+  // No celular ele é static de propósito (#91): só aparece ao rolar.
+  if ((page.viewportSize()?.width ?? 0) > 640) {
+    await expect(page.locator('.footer')).toBeInViewport()
+  } else {
+    await page.locator('.footer').scrollIntoViewIfNeeded()
+    await expect(page.locator('.footer')).toBeInViewport()
+  }
   await expect(page.getByRole('link', { name: 'Licença MIT' })).toBeVisible()
 })
 
@@ -524,14 +530,20 @@ test('busca: setas mantêm a opção ativa visível (#71)', async ({ page }) => 
     )
     .toBe(true)
   for (let i = 0; i < 15; i++) await page.keyboard.press('ArrowDown')
-  const visivel = await page.evaluate(() => {
-    const ativo = document.querySelector('.busca-item.ativo') as HTMLElement
-    const lista = document.getElementById('busca-lista') as HTMLElement
-    const a = ativo.getBoundingClientRect()
-    const l = lista.getBoundingClientRect()
-    return a.top >= l.top && a.bottom <= l.bottom
-  })
-  expect(visivel).toBe(true)
+  // A rolagem acontece no efeito do React depois do último ArrowDown: espera
+  // o item ativo entrar nos limites da lista em vez de ler na hora. A
+  // tolerância de 1px cobre o arredondamento do scrollTop (sobra < 1px físico).
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const ativo = document.querySelector('.busca-item.ativo') as HTMLElement
+        const lista = document.getElementById('busca-lista') as HTMLElement
+        const a = ativo.getBoundingClientRect()
+        const l = lista.getBoundingClientRect()
+        return a.top >= l.top - 1 && a.bottom <= l.bottom + 1
+      }),
+    )
+    .toBe(true)
 })
 
 test('troca de rota move o foco para o conteúdo (#72)', async ({ page }) => {

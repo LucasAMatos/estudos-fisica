@@ -44,9 +44,14 @@ Resposta `200`:
 - **Erros:** se nenhuma fonte responder, `502` com `{ "ok": false, "erro": "…" }`.
 - **Offline:** no service worker, `/api/*` é `NetworkOnly`; sem rede a seção mostra erro (com "tentar de novo") e a home continua funcionando.
 
+## No celular
+
+- Até 640px de largura, só as 3 primeiras notícias aparecem, com o resumo cortado em 2 linhas. O botão **Ver mais notícias (N)** expande a lista (`aria-expanded`) e vira **Ver menos notícias**.
+- Em telas maiores todas as notícias carregadas aparecem de uma vez.
+
 ## Ocultar e reexibir
 
 - O botão **Ocultar** na seção grava a preferência `estudos-fisica-noticias-ocultas=1` no `localStorage` (mesmo padrão do tema e do curso escolhido).
-- Ocultada, a seção não renderiza (e nem busca a API) e o rodapé mostra o link **Mostrar notícias**.
-- **Mostrar notícias** limpa a preferência. Em outra página o link só reativa a seção (ela existe apenas na home); ao voltar para a home as notícias aparecem de novo.
-- Ao ocultar, o foco vai para o botão de reexibir no rodapé, para não se perder no teclado.
+- Ocultada, a seção continua no lugar com a mensagem **Notícias ocultas** e um botão **Mostrar** (e nem busca a API); o rodapé também mostra o link **Mostrar notícias**.
+- Ao ocultar, o foco vai para o **Mostrar** da seção com `preventScroll`: a página não salta para o rodapé.
+- **Mostrar** (ou **Mostrar notícias** no rodapé) limpa a preferência e rola de volta até a seção. Em outra página o link só reativa a seção (ela existe apenas na home); ao voltar para a home as notícias aparecem de novo.

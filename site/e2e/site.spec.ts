@@ -255,7 +255,7 @@ const noticiasFake = {
   ],
 }
 
-test('notícias na home: ocultar persiste e o rodapé reexibe (#86)', async ({ page }) => {
+test('notícias na home: ocultar sem salto e reexibir volta à seção (#86, #110)', async ({ page }) => {
   await page.route('**/api/noticias', (route) => route.fulfill({ json: noticiasFake }))
   await page.goto('/')
 
@@ -266,17 +266,44 @@ test('notícias na home: ocultar persiste e o rodapé reexibe (#86)', async ({ p
   await expect(link).toHaveAttribute('target', '_blank')
   await expect(link).toHaveAttribute('rel', /noopener/)
 
-  await page.getByRole('button', { name: 'Ocultar notícias da home' }).click()
-  await expect(secao).toHaveCount(0)
-  // O foco vai para o reexibir, que fica no rodapé.
-  await expect(page.getByRole('button', { name: 'Mostrar notícias' })).toBeFocused()
+  const ocultar = page.getByRole('button', { name: 'Ocultar notícias da home' })
+  await ocultar.scrollIntoViewIfNeeded()
+  await ocultar.click()
+  const mostrar = secao.getByRole('button', { name: 'Mostrar', exact: true })
+  await expect(mostrar).toBeVisible()
+  // O foco vai para o Mostrar sem rolar a página: a seção continua na tela.
+  await expect(mostrar).toBeFocused()
+  await expect(secao).toBeInViewport()
 
   await page.reload()
-  await expect(page.locator('.home-noticias')).toHaveCount(0)
+  await expect(page.getByText('Notícias ocultas.')).toBeVisible()
 
+  await page.locator('.footer').scrollIntoViewIfNeeded()
   await page.getByRole('button', { name: 'Mostrar notícias' }).click()
-  await expect(page.locator('.home-noticias')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Notícias de física' })).toBeInViewport()
   await expect(page.getByRole('button', { name: 'Mostrar notícias' })).toHaveCount(0)
+})
+
+test('card de notícia é clicável no card inteiro pelo link do título (#109)', async ({ page }) => {
+  await page.route('**/api/noticias', (route) => route.fulfill({ json: noticiasFake }))
+  await page.goto('/')
+
+  const card = page.locator('.noticia-card').first()
+  // Centraliza o card: o rodapé fixo do desktop/tablet não pode cobrir o ponto.
+  await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  // Um único link por card.
+  await expect(card.getByRole('link')).toHaveCount(1)
+
+  const caixa = await card.boundingBox()
+  expect(caixa).not.toBeNull()
+  const alvo = await page.evaluate(
+    ({ x, y }) => {
+      const el = document.elementFromPoint(x, y)
+      return el?.closest('a')?.className ?? null
+    },
+    { x: caixa!.x + caixa!.width / 2, y: caixa!.y + caixa!.height / 2 },
+  )
+  expect(alvo).toContain('noticia-titulo')
 })
 
 test('notícias: erro não quebra a home e o retry carrega (#86)', async ({ page }) => {
@@ -387,10 +414,17 @@ test('glossário abre offline depois de visitado (#85)', async ({ page, context 
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('sem overflow horizontal no fluxograma e em /sugestoes (#88, #93)', async ({ page }) => {
+  test('sem overflow horizontal no fluxograma, /sugestoes e grades (#88, #93, #106)', async ({
+    page,
+  }) => {
     for (const largura of [320, 360, 390]) {
       await page.setViewportSize({ width: largura, height: 844 })
-      for (const rota of ['/fluxograma', '/sugestoes']) {
+      for (const rota of [
+        '/fluxograma',
+        '/sugestoes',
+        '/grade/licenciatura',
+        '/grade/bacharelado',
+      ]) {
         await page.goto(rota)
         const medidas = await page.evaluate(() => ({
           scroll: document.documentElement.scrollWidth,
@@ -401,7 +435,7 @@ test.describe('mobile', () => {
     }
   })
 
-  test('alvos de toque com pelo menos 44px (#90)', async ({ page }) => {
+  test('alvos de toque com pelo menos 44px (#90, #112)', async ({ page }) => {
     const seletor = [
       'button:not(.busca-item)',
       'summary',
@@ -413,6 +447,7 @@ test.describe('mobile', () => {
       '.glossario-letras button',
       '.sumario a',
       'a.chip-link',
+      '.ex-link',
     ].join(', ')
     for (const rota of [
       '/',
@@ -456,6 +491,187 @@ test.describe('mobile', () => {
     await page.getByRole('button', { name: 'Abrir glossário' }).click()
     await expect(page.getByRole('dialog', { name: 'Glossário' })).toBeVisible()
     await expect(toast).toBeHidden()
+  })
+
+  test('cabeçalho do celular compacto, no máximo duas linhas (#104)', async ({ page }) => {
+    await page.goto('/')
+    const altura = await page.locator('.header').evaluate((el) => el.getBoundingClientRect().height)
+    expect(altura).toBeLessThan(120)
+    // Nada escondido: marca, busca, glossário, curso, ferramentas, sobre e tema.
+    const cabecalho = page.locator('.header')
+    await expect(cabecalho.getByRole('link', { name: /estudos-física/ })).toBeVisible()
+    await expect(cabecalho.getByRole('button', { name: 'Abrir busca (Ctrl+K)' })).toBeVisible()
+    await expect(cabecalho.getByRole('button', { name: 'Abrir glossário' })).toBeVisible()
+    for (const grupo of ['Curso', 'Ferramentas', 'Sobre']) {
+      await expect(cabecalho.getByRole('button', { name: grupo })).toBeAttached()
+    }
+    await expect(cabecalho.getByRole('button', { name: /Tema:/ })).toBeVisible()
+  })
+
+  test('âncora interna fica abaixo do cabeçalho fixo (#107)', async ({ page }) => {
+    await page.goto('/abnt')
+    const sumario = page.locator('details.sumario')
+    await sumario.locator('summary').click()
+    await sumario.getByRole('link', { name: /Erros comuns/ }).click()
+
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const cabecalho = document.querySelector('.header')!.getBoundingClientRect()
+          const titulo = [...document.querySelectorAll<HTMLElement>('#conteudo h2')].find((h) =>
+            h.textContent?.includes('Erros comuns'),
+          )
+          if (!titulo) return false
+          return titulo.getBoundingClientRect().top >= cabecalho.bottom
+        }),
+      )
+      .toBe(true)
+  })
+
+  test('44px e 16px valem em paisagem e tablet (#105)', async ({ page }) => {
+    for (const tela of [
+      { width: 851, height: 393 },
+      { width: 768, height: 1024 },
+    ]) {
+      const nome = `${tela.width}x${tela.height}`
+      await page.setViewportSize(tela)
+      await page.goto('/contato')
+      await expect(page.locator('.field input').first()).toBeVisible()
+      const medida = await page.evaluate(() => {
+        const tamanho = (sel: string) => {
+          const el = document.querySelector<HTMLElement>(sel)
+          if (!el) return null
+          const r = el.getBoundingClientRect()
+          return { w: r.width, h: r.height }
+        }
+        const campo = document.querySelector<HTMLElement>('.field input')
+        return {
+          tema: tamanho('.tema-botao'),
+          nav: tamanho('.nav-grupo-botao'),
+          busca: tamanho('.busca-botao'),
+          fonte: campo ? parseFloat(getComputedStyle(campo).fontSize) : 0,
+        }
+      })
+      for (const [alvo, tamanho] of [
+        ['tema', medida.tema],
+        ['nav', medida.nav],
+        ['busca', medida.busca],
+      ] as const) {
+        expect(tamanho, `${alvo} em ${nome}`).not.toBeNull()
+        expect(tamanho!.w, `${alvo} em ${nome}`).toBeGreaterThanOrEqual(43.5)
+        expect(tamanho!.h, `${alvo} em ${nome}`).toBeGreaterThanOrEqual(43.5)
+      }
+      expect(medida.fonte, `input em ${nome}`).toBeGreaterThanOrEqual(16)
+
+      await page.goto('/?glossario=1')
+      for (const [alvo, seletor] of [
+        ['fechar do glossário', '.glossario-drawer-fechar'],
+        ['letra do glossário', '.glossario-letras button'],
+      ] as const) {
+        const caixa = await page.locator(seletor).first().boundingBox()
+        expect(caixa, `${alvo} em ${nome}`).not.toBeNull()
+        expect(caixa!.width, `${alvo} em ${nome}`).toBeGreaterThanOrEqual(43.5)
+        expect(caixa!.height, `${alvo} em ${nome}`).toBeGreaterThanOrEqual(43.5)
+      }
+
+      await page.goto('/exercicios/lista/stewart-cap2')
+      const exLink = await page.locator('.ex-link').first().boundingBox()
+      expect(exLink, `ex-link em ${nome}`).not.toBeNull()
+      expect(exLink!.width, `ex-link em ${nome}`).toBeGreaterThanOrEqual(43.5)
+      expect(exLink!.height, `ex-link em ${nome}`).toBeGreaterThanOrEqual(43.5)
+    }
+  })
+
+  test('notícias: 3 no celular com ver mais (#108)', async ({ page }) => {
+    const muitas = {
+      ...noticiasFake,
+      noticias: [
+        ...noticiasFake.noticias,
+        {
+          titulo: 'Nova descoberta',
+          fonte: 'Phys.org',
+          data: '2026-12-19T12:00:00.000Z',
+          resumo: 'Mais um resumo.',
+          link: 'https://exemplo.com/d',
+        },
+        {
+          titulo: 'Outra notícia',
+          fonte: 'Physics World',
+          data: '2026-12-18T12:00:00.000Z',
+          resumo: 'Resumo final.',
+          link: 'https://exemplo.com/e',
+        },
+      ],
+    }
+    await page.route('**/api/noticias', (route) => route.fulfill({ json: muitas }))
+    await page.goto('/')
+
+    const secao = page.locator('.home-noticias')
+    await expect(secao.locator('.noticia-card')).toHaveCount(3)
+    const verMais = secao.getByRole('button', { name: 'Ver mais notícias (2)' })
+    await expect(verMais).toHaveAttribute('aria-expanded', 'false')
+
+    // O resumo fica limitado a 2 linhas no celular.
+    await expect
+      .poll(() =>
+        secao
+          .locator('.noticia-resumo')
+          .first()
+          .evaluate((el) => getComputedStyle(el).getPropertyValue('-webkit-line-clamp').trim()),
+      )
+      .toBe('2')
+
+    await verMais.click()
+    await expect(secao.locator('.noticia-card')).toHaveCount(5)
+    await expect(secao.getByRole('button', { name: 'Ver menos notícias' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  test('drawer do glossário sobra lista em paisagem (#111)', async ({ page }) => {
+    await page.setViewportSize({ width: 851, height: 393 })
+    await page.goto('/?glossario=1')
+    const drawer = page.getByRole('dialog', { name: 'Glossário' })
+    await expect(drawer.locator('.glossario-drawer-item').first()).toBeVisible()
+
+    const altura = await drawer
+      .locator('.glossario-drawer-lista')
+      .evaluate((el) => el.getBoundingClientRect().height)
+    expect(altura).toBeGreaterThan(180)
+    await expect(drawer.locator('.glossario-drawer-rodape')).toBeHidden()
+    // As letras ficam numa fileira rolável.
+    await expect
+      .poll(() =>
+        drawer
+          .locator('.glossario-letras')
+          .evaluate((el) => getComputedStyle(el).flexWrap),
+      )
+      .toBe('nowrap')
+  })
+
+  test('busca global no celular: fechar e sem atalhos de teclado (#113)', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: /Abrir busca/ }).click()
+    const modal = page.getByRole('dialog', { name: 'Busca global' })
+    await expect(modal).toBeVisible()
+    await expect(modal.getByRole('combobox', { name: 'Buscar no site' })).toBeVisible()
+
+    const fechar = modal.getByRole('button', { name: 'Fechar busca' })
+    const caixa = await fechar.boundingBox()
+    expect(caixa).not.toBeNull()
+    expect(caixa!.width).toBeGreaterThanOrEqual(43.5)
+    expect(caixa!.height).toBeGreaterThanOrEqual(43.5)
+
+    await expect(modal.locator('.busca-rodape')).toBeHidden()
+    await fechar.click()
+    await expect(modal).toBeHidden()
+  })
+
+  test('home em paisagem mostra o h1 na primeira dobra (#115)', async ({ page }) => {
+    await page.setViewportSize({ width: 851, height: 393 })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 })
   })
 })
 

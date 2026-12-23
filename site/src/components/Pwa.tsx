@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { buscarVersaoPublicada, rotuloVersao, type VersaoSite } from '../version'
 import { criarVerificadorDeAtualizacao } from '../pwa-update'
+import { deveMostrarDicaIos } from '../pwa-install'
 
 interface PromptInstalacao extends Event {
   prompt: () => Promise<void>
@@ -11,6 +12,7 @@ const CHAVE_DISPENSA = 'estudos-fisica-instalar'
 
 export default function Pwa() {
   const [instalavel, setInstalavel] = useState<PromptInstalacao | null>(null)
+  const [dicaIos, setDicaIos] = useState(false)
   const [dispensado, setDispensado] = useState(
     () => sessionStorage.getItem(CHAVE_DISPENSA) === 'dispensado',
   )
@@ -65,6 +67,21 @@ export default function Pwa() {
     }
   }, [])
 
+  // #114: iOS/Safari não tem beforeinstallprompt; a dica é manual.
+  useEffect(() => {
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true
+    setDicaIos(
+      deveMostrarDicaIos({
+        userAgent: navigator.userAgent,
+        maxTouchPoints: navigator.maxTouchPoints,
+        standalone,
+        dispensado: sessionStorage.getItem(CHAVE_DISPENSA) === 'dispensado',
+      }),
+    )
+  }, [])
+
   async function instalar() {
     if (!instalavel) return
     await instalavel.prompt()
@@ -97,6 +114,14 @@ export default function Pwa() {
           <button className="btn" onClick={instalar}>
             Instalar
           </button>
+          <button className="btn btn-secundario" onClick={dispensar}>
+            Agora não
+          </button>
+        </div>
+      )}
+      {!instalavel && dicaIos && !dispensado && !needRefresh && (
+        <div className="pwa-toast" role="status">
+          <span>Instalar na tela inicial: Compartilhar → Adicionar à Tela de Início.</span>
           <button className="btn btn-secundario" onClick={dispensar}>
             Agora não
           </button>

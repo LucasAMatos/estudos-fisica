@@ -20,6 +20,8 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Altura do cabeçalho fixo: âncoras internas descontam esse valor (#107). */
+  --header-h: 3.5rem;
 }
 
 /* Tema escuro: por escolha explícita (data-theme) ou pelo sistema. */
@@ -69,6 +71,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* #107: âncora para abaixo do cabeçalho fixo, na altura real dele (#104). */
+  scroll-padding-top: calc(var(--header-h) + 0.75rem + env(safe-area-inset-top));
 }
 
 body {
@@ -355,7 +359,7 @@ h3 {
 
 .disciplina-row {
   display: grid;
-  grid-template-columns: 6.5rem 1fr auto 4.5rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto 4.5rem;
   gap: 0.75rem;
   align-items: center;
   padding: 0.65rem 1rem;
@@ -369,7 +373,13 @@ h3 {
 }
 
 .disciplina-row.compacta {
-  grid-template-columns: 6.5rem 1fr 4.5rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 4.5rem;
+}
+
+/* #106: nome longo quebra em vez de esticar a grade (min-content). */
+.disciplina-row .nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* grade semestral (#57) */
@@ -378,6 +388,10 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.grade-semestre {
+  min-width: 0;
 }
 
 .grade-semestre h3,
@@ -394,6 +408,11 @@ h3 {
   padding: 0.65rem 1rem;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
+}
+
+.grade-anuais {
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .grade-anuais table {
@@ -424,7 +443,7 @@ h3 {
 
 @media (max-width: 640px) {
   .grade-semestres {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -452,7 +471,7 @@ h3 {
 
 @media (max-width: 640px) {
   .disciplina-row {
-    grid-template-columns: 5.5rem 1fr auto;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
   }
   .oferta {
     display: none;
@@ -1228,18 +1247,37 @@ h3 {
   }
 }
 
-/* cabeçalho em telas pequenas: permite quebrar em duas linhas */
+/* cabeçalho compacto no celular (#104): no máximo duas linhas. */
 @media (max-width: 640px) {
+  :root {
+    /* marca + ações, cada linha com alvo de 44px, e os paddings. */
+    --header-h: 6.75rem;
+  }
   .header-inner {
     height: auto;
     padding-block: 0.5rem;
     flex-wrap: wrap;
     row-gap: 0.25rem;
   }
-  .nav {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.9rem;
+  .brand {
+    flex: 1 1 auto;
+  }
+  .header-acoes {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .header-acoes .nav {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.9rem;
     font-size: 0.85rem;
+    scrollbar-width: none;
+  }
+  .nav-grupo-botao {
+    flex: 0 0 auto;
   }
 }
 
@@ -1394,6 +1432,42 @@ h3 {
   outline: none;
 }
 
+/* #113: linha do input com o botão de fechar no topo do modal. */
+.busca-topo {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.busca-topo .busca-input {
+  flex: 1;
+  min-width: 0;
+  border-bottom: none;
+}
+
+.busca-fechar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin-right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.busca-fechar:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
 .busca-lista {
   overflow-y: auto;
   padding: 0.5rem;
@@ -1455,16 +1529,19 @@ h3 {
 }
 
 @media (max-width: 640px) {
-  .header-acoes {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
   .busca-botao-texto,
   .busca-botao kbd {
     display: none;
   }
   .busca-overlay {
     padding-top: 4vh;
+  }
+}
+
+/* #113: atalhos de teclado não fazem sentido sem teclado. */
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .busca-rodape {
+    display: none;
   }
 }
 
@@ -1863,15 +1940,8 @@ h3 {
   }
 }
 
-@media (max-width: 640px) {
-  .header-acoes {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .nav {
-    gap: 0.25rem 0.9rem;
-    font-size: 0.88rem;
-  }
+/* #105: alvos e campos por capacidade (toque), não só por largura. */
+@media (pointer: coarse), (hover: none), (max-width: 900px) {
   .nav-grupo-botao {
     min-height: 44px;
     font-size: 0.88rem;
@@ -1886,9 +1956,6 @@ h3 {
   }
   .tabs {
     flex-wrap: wrap;
-  }
-  .tab {
-    min-height: 40px;
   }
   .btn,
   .fluxo-node,
@@ -2033,7 +2100,6 @@ h3 {
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem;
   margin: 1rem 0;
-  scroll-margin-top: 5rem;
 }
 
 .ex-header {
@@ -2505,6 +2571,38 @@ details.sol[open] > summary {
   font-size: 0.9rem;
 }
 
+/* Altura curta (celular deitado): letras numa fileira rolável e sem rodapé
+   para sobrar lista útil (#111). */
+@media (max-height: 500px) {
+  .glossario-drawer-topo {
+    padding: 0.35rem 1rem;
+  }
+
+  .glossario-drawer-filtros {
+    padding: 0.35rem 1rem;
+  }
+
+  .glossario-drawer-filtros .glossario-letras {
+    margin-top: 0.35rem;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .glossario-letras button {
+    flex: 0 0 auto;
+  }
+
+  .glossario-drawer-lista {
+    padding-top: 0.25rem;
+  }
+
+  .glossario-drawer-rodape {
+    display: none;
+  }
+}
+
 .glossario-letra {
   margin: 2rem 0 0.25rem;
   padding-bottom: 0.35rem;
@@ -2599,7 +2697,6 @@ details.sol[open] > summary {
 
 .abnt-secao {
   margin: 2rem 0;
-  scroll-margin-top: 4.5rem;
 }
 
 .abnt-norma {
@@ -3125,6 +3222,7 @@ details.sol[open] > summary {
 }
 
 .noticia-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -3132,6 +3230,23 @@ details.sol[open] > summary {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+}
+
+/* #109: o link do título cobre o card inteiro (um único link). */
+.noticia-titulo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.noticia-card:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.noticia-card:hover {
+  border-color: var(--accent);
 }
 
 .noticia-titulo {
@@ -3143,6 +3258,21 @@ details.sol[open] > summary {
 
 .noticia-titulo:hover {
   color: var(--accent);
+}
+
+.noticias-ver-mais {
+  margin-top: 0.9rem;
+}
+
+/* #108: no celular o resumo ocupa no máximo duas linhas. */
+@media (max-width: 640px) {
+  .noticia-resumo {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
 }
 
 .noticia-meta {
@@ -3243,11 +3373,6 @@ details.sol[open] > summary {
   font-weight: 600;
 }
 
-#conteudo h2,
-#conteudo h3 {
-  scroll-margin-top: 5rem;
-}
-
 @media (min-width: 1400px) {
   .sumario {
     position: fixed;
@@ -3286,6 +3411,31 @@ details.sol[open] > summary {
   .home-grade,
   .noticias-lista {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* #115: em paisagem curta a órbita decorativa não pode empurrar o h1 para
+   fora da primeira dobra (vence o order: -1 acima). */
+@media (max-height: 500px) {
+  .home-hero {
+    padding: 0.75rem 0 0.5rem;
+  }
+  .home-hero .eyebrow {
+    margin-bottom: 0.25rem;
+  }
+  .home-hero h1 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+  }
+  .home-orbita {
+    order: 1;
+  }
+  .home-orbita svg {
+    width: min(100%, 120px);
+  }
+  .home-acoes,
+  .home-meta {
+    margin-top: 0.75rem;
   }
 }
 
@@ -3380,8 +3530,8 @@ details.sol[open] > summary {
   }
 }
 
-/* --- alvos de toque e camadas no celular (#89, #90) --- */
-@media (max-width: 640px) {
+/* --- alvos de toque e camadas (#89, #90, #105, #112) --- */
+@media (pointer: coarse), (hover: none), (max-width: 900px) {
   .btn,
   .tab,
   .nav-grupo-botao,
@@ -3395,6 +3545,7 @@ details.sol[open] > summary {
   .busca-botao,
   .tema-botao,
   .glossario-drawer-fechar,
+  .ex-link,
   .sumario summary,
   .sumario a,
   details.sol summary,
@@ -3415,6 +3566,7 @@ details.sol[open] > summary {
   .busca-botao,
   .tema-botao,
   .glossario-drawer-fechar,
+  .ex-link,
   .sumario a {
     display: inline-flex;
     align-items: center;
@@ -3429,7 +3581,8 @@ details.sol[open] > summary {
   .busca-botao,
   .tema-botao,
   .glossario-drawer-fechar,
-  .glossario-letras button {
+  .glossario-letras button,
+  .ex-link {
     min-width: 44px;
   }
 

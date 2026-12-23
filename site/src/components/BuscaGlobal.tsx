@@ -130,19 +130,25 @@ export default function BuscaGlobal() {
             return true
           }}
         >
-          <input
-            ref={inputRef}
-            className="busca-input"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={aoTeclarNoInput}
-            placeholder="Buscar disciplina, termo, tábua, referência…"
-            role="combobox"
-            aria-expanded={flat.length > 0}
-            aria-controls="busca-lista"
-            aria-activedescendant={flat.length ? `busca-op-${ativo}` : undefined}
-            aria-autocomplete="list"
-          />
+          <div className="busca-topo">
+            <input
+              ref={inputRef}
+              className="busca-input"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={aoTeclarNoInput}
+              placeholder="Buscar disciplina, termo, tábua, referência…"
+              aria-label="Buscar no site"
+              role="combobox"
+              aria-expanded={flat.length > 0}
+              aria-controls="busca-lista"
+              aria-activedescendant={flat.length ? `busca-op-${ativo}` : undefined}
+              aria-autocomplete="list"
+            />
+            <Dialog.Close className="busca-fechar" aria-label="Fechar busca">
+              ×
+            </Dialog.Close>
+          </div>
 
           <div className="busca-lista" id="busca-lista" role="listbox" aria-label="Resultados">
             {q.length < 2 && (

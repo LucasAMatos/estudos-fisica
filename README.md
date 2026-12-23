@@ -105,12 +105,16 @@ O site segue [SemVer](https://semver.org/lang/pt-BR/). A versão fica em `site/p
 
 Para publicar uma release:
 
-1. Suba a versão em `site/package.json` (ex.: `npm version minor --no-git-tag-version` dentro de `site/`).
-2. Faça o merge na `main`: o deploy publica automaticamente.
-3. Com o deploy no ar, crie a tag e a release no commit da `main`:
+1. Crie a branch de release a partir da `main`, com o SemVer no nome: `git switch -c chore/release-0.5.0 main`.
+2. Suba a versão em `site/package.json` (ex.: `npm version minor --no-git-tag-version` dentro de `site/`).
+3. Abra o pull request e faça o merge na `main`: a versão na `main` fica atualizada e o deploy publica automaticamente.
+4. Com o deploy no ar, crie a tag e a release no commit da `main`:
    ```bash
-   gh release create v0.2.0 --target main --generate-notes
+   gh release create v0.5.0 --target main --generate-notes
    ```
+5. A branch de release é excluída no merge.
+
+As regras completas de branches estão em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### PWA
 

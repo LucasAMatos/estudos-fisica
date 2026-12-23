@@ -67,6 +67,26 @@ export default function Pwa() {
     }
   }, [])
 
+  // #120: a altura do rodapé sticky varia com a quebra do texto. O toast usa
+  // --rodape-h para ficar sempre acima dele.
+  useEffect(() => {
+    const rodape = document.querySelector('.footer')
+    if (!rodape) return
+    const medir = () => {
+      document.documentElement.style.setProperty(
+        '--rodape-h',
+        `${rodape.getBoundingClientRect().height}px`,
+      )
+    }
+    medir()
+    const observador = new ResizeObserver(medir)
+    observador.observe(rodape)
+    return () => {
+      observador.disconnect()
+      document.documentElement.style.removeProperty('--rodape-h')
+    }
+  }, [])
+
   // #114: iOS/Safari não tem beforeinstallprompt; a dica é manual.
   useEffect(() => {
     const standalone =

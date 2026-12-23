@@ -1571,10 +1571,12 @@ h3 {
   min-width: 200px;
 }
 
-/* #120: acima de 640px o rodapé é sticky (38px): o toast fica em cima dele. */
+/* #120: acima de 640px o rodapé é sticky: o toast fica em cima dele. A altura
+   do rodapé varia (o texto quebra em duas linhas em telas médias), então o
+   Pwa mede o rodapé real e publica em --rodape-h. */
 @media (min-width: 641px) {
   .pwa-toast {
-    bottom: calc(1rem + 38px + env(safe-area-inset-bottom));
+    bottom: calc(1rem + var(--rodape-h, 38px) + env(safe-area-inset-bottom));
   }
 }
 

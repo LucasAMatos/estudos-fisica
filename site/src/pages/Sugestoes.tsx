@@ -121,6 +121,7 @@ export default function Sugestoes() {
               value={contato}
               onChange={(e) => setContato(e.target.value)}
               maxLength={200}
+              autoComplete="email"
               placeholder="seu@email.com"
             />
           </label>

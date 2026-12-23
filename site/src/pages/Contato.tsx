@@ -95,6 +95,7 @@ export default function Contato() {
               onChange={(e) => setNome(e.target.value)}
               maxLength={80}
               required
+              autoComplete="name"
               placeholder="Como quer ser chamado"
             />
           </label>
@@ -106,6 +107,7 @@ export default function Contato() {
               onChange={(e) => setEmail(e.target.value)}
               maxLength={200}
               required
+              autoComplete="email"
               placeholder="seu@email.com"
             />
           </label>

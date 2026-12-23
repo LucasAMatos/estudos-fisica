@@ -1571,6 +1571,13 @@ h3 {
   min-width: 200px;
 }
 
+/* #120: acima de 640px o rodapé é sticky (38px): o toast fica em cima dele. */
+@media (min-width: 641px) {
+  .pwa-toast {
+    bottom: calc(1rem + 38px + env(safe-area-inset-bottom));
+  }
+}
+
 /* --- acessibilidade --- */
 .skip-link {
   position: absolute;
@@ -1930,13 +1937,14 @@ h3 {
 
 /* --- mobile-first --- */
 .dica-scroll {
-  display: none;
+  margin: 0 0 0.5rem;
 }
 
-@media (max-width: 900px) {
-  .dica-scroll {
-    display: block;
-    margin: 0 0 0.5rem;
+/* #117: no desktop o fluxograma usa a largura livre da página (o resto do site
+   continua no container de 980px) sem criar overflow horizontal. */
+@media (min-width: 1000px) {
+  .main:has(.fluxo-layout) {
+    width: min(100% - 2.5rem, 1400px);
   }
 }
 

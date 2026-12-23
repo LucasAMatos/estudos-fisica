@@ -14,6 +14,20 @@ test('home e menu agrupado', async ({ page }) => {
   await expect(page).toHaveURL(/\/grade$/)
 })
 
+test('menu do cabeçalho: abrir pelo teclado foca o primeiro item (#121)', async ({ page }) => {
+  await page.goto('/')
+  const gatilho = page.getByRole('button', { name: 'Curso' })
+  await gatilho.focus()
+
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('menuitem', { name: 'Grade curricular' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(gatilho).toBeFocused()
+
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('menuitem', { name: 'Grade curricular' })).toBeFocused()
+})
+
 test('rodapé mostra a versão do site', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.footer .versao')).toHaveText(/^v\d+\.\d+\.\d+/)
@@ -35,6 +49,8 @@ test('grade lista disciplinas e botões de exportação', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'PDF' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'CSV' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'JSON' })).toHaveCount(0)
+  // #119: o seletor de exportação tem nome acessível.
+  await expect(page.getByRole('combobox', { name: 'Ano para exportar' })).toBeVisible()
 })
 
 test('tábuas renderizam KaTeX e filtram', async ({ page }) => {
@@ -74,6 +90,15 @@ test('envia mensagem pelo formulário de contato', async ({ page }) => {
   await page.getByLabel('Mensagem *').fill('Mensagem criada por teste automatizado do contato')
   await page.getByRole('button', { name: 'Enviar mensagem' }).click()
   await expect(page.getByText('Mensagem recebida!')).toBeVisible()
+})
+
+test('formulários de contato e sugestões usam autocomplete (#123)', async ({ page }) => {
+  await page.goto('/contato')
+  await expect(page.getByLabel('Nome *')).toHaveAttribute('autocomplete', 'name')
+  await expect(page.getByLabel('Seu e-mail *')).toHaveAttribute('autocomplete', 'email')
+
+  await page.goto('/sugestoes')
+  await expect(page.getByLabel('Contato (opcional)')).toHaveAttribute('autocomplete', 'email')
 })
 
 test('alterna o tema claro/escuro', async ({ page }) => {
@@ -143,6 +168,23 @@ test('lista de exercícios abre com resolução recolhível', async ({ page }) =
 test('404 amigável', async ({ page }) => {
   await page.goto('/nao-existe')
   await expect(page.getByText('Essa página sumiu no vácuo.')).toBeVisible()
+})
+
+test('título da aba muda em todas as rotas (#118)', async ({ page }) => {
+  const rotas: [string, string][] = [
+    ['/fluxograma', 'Fluxograma · estudos-física'],
+    ['/tabuas', 'Tábuas de cálculo · estudos-física'],
+    ['/referencias', 'Referências · estudos-física'],
+    ['/admin', 'Moderação · estudos-física'],
+    ['/conteudo', 'Mapa do site · estudos-física'],
+    ['/exercicios', 'Exercícios · estudos-física'],
+    ['/grade', 'Grade curricular · estudos-física'],
+    ['/nao-existe', 'Página não encontrada · estudos-física'],
+  ]
+  for (const [rota, titulo] of rotas) {
+    await page.goto(rota)
+    await expect(page, rota).toHaveTitle(titulo)
+  }
 })
 
 test('glossário no drawer agrupa, filtra, expande e liga à disciplina (#83)', async ({ page }) => {
@@ -378,6 +420,32 @@ test('pwa registra service worker e manifest', async ({ page }) => {
       { timeout: 10_000 },
     )
     .toBe('activated')
+})
+
+test('toast do PWA fica acima do rodapé fixo (#120)', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() =>
+    window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })),
+  )
+  const toast = page.locator('.pwa-toast')
+  await expect(toast).toBeVisible()
+
+  const caixas = await page.evaluate(() => {
+    const toast = document.querySelector('.pwa-toast')!.getBoundingClientRect()
+    const rodape = document.querySelector('.footer')!.getBoundingClientRect()
+    return {
+      toastBottom: toast.bottom,
+      rodapeTop: rodape.top,
+      rodapePosicao: getComputedStyle(document.querySelector('.footer')!).position,
+    }
+  })
+  // Acima de 640px o rodapé é sticky; abaixo é static e o toast pode ficar no chão.
+  if ((page.viewportSize()?.width ?? 0) > 640) {
+    expect(caixas.rodapePosicao).toBe('sticky')
+    expect(caixas.toastBottom).toBeLessThanOrEqual(caixas.rodapeTop + 0.5)
+  } else {
+    expect(caixas.rodapePosicao).toBe('static')
+  }
 })
 
 test('navega offline depois de visitar', async ({ page, context }) => {
@@ -809,7 +877,7 @@ test('grade semestral com tabela de anuais (#57)', async ({ page }) => {
   expect(colunas).toBe(1)
 })
 
-test('fluxograma: dica embaixo e painel só com seleção (#58)', async ({ page }) => {
+test('fluxograma: dica embaixo e painel só com seleção (#58, #116)', async ({ page }) => {
   await page.goto('/fluxograma')
   await expect(page.locator('.fluxo-panel')).toHaveCount(0)
   const dica = page.locator('.fluxo-dica')
@@ -826,9 +894,61 @@ test('fluxograma: dica embaixo e painel só com seleção (#58)', async ({ page 
   await page.locator('.fluxo-node').first().click()
   await expect(page.locator('.fluxo-panel')).toBeVisible()
   await expect(page.getByRole('heading', { name: /Exige antes/ })).toBeVisible()
+
+  // #116: com a seleção a dica some e o painel fica na coluna da direita.
+  await expect(dica).toHaveCount(0)
+  if ((page.viewportSize()?.width ?? 0) > 900) {
+    const caixas = await page.evaluate(() => {
+      const layout = document.querySelector('.fluxo-layout')!.getBoundingClientRect()
+      const diagrama = document.querySelector('.fluxo-diagrama')!.getBoundingClientRect()
+      const painel = document.querySelector('.fluxo-panel')!.getBoundingClientRect()
+      return {
+        layout: { top: layout.top, width: layout.width },
+        diagrama: { right: diagrama.right, width: diagrama.width },
+        painel: { left: painel.left, top: painel.top },
+      }
+    })
+    // Mesma linha do diagrama, à direita, e o board fica com o 1fr do layout.
+    expect(Math.abs(caixas.painel.top - caixas.layout.top)).toBeLessThan(2)
+    expect(caixas.painel.left).toBeGreaterThanOrEqual(caixas.diagrama.right)
+    expect(caixas.diagrama.width).toBeGreaterThan(caixas.layout.width / 2)
+  }
+
   await page.getByRole('button', { name: 'Limpar seleção' }).click()
   await expect(page.locator('.fluxo-panel')).toHaveCount(0)
   await expect(dica).toBeVisible()
+})
+
+test.describe('desktop', () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test('fluxograma usa a largura do desktop, sem overflow e com dica (#117)', async ({ page }) => {
+    await page.goto('/fluxograma')
+    const scroll = page.locator('.fluxo-scroll')
+    await expect(scroll).toBeVisible()
+
+    const medidas = await scroll.evaluate((el) => ({
+      cliente: el.clientWidth,
+      conteudo: el.scrollWidth,
+    }))
+    // O fluxograma usa o container largo (1400px), não os 980px do resto do site.
+    expect(medidas.cliente).toBeGreaterThan(1100)
+    expect(medidas.conteudo).toBeGreaterThan(medidas.cliente)
+
+    // A dica de arrastar aparece no desktop também quando há colunas fora da tela.
+    await expect(page.locator('.dica-scroll')).toBeVisible()
+
+    // A página em si não ganha rolagem horizontal.
+    const pagina = await page.evaluate(() => ({
+      conteudo: document.documentElement.scrollWidth,
+      cliente: document.documentElement.clientWidth,
+    }))
+    expect(pagina.conteudo).toBe(pagina.cliente)
+
+    // Na visão por ano tudo cabe: a dica some.
+    await page.getByRole('button', { name: 'Por ano' }).click()
+    await expect(page.locator('.dica-scroll')).toHaveCount(0)
+  })
 })
 
 test('glossário abre em drawer em qualquer página (#61)', async ({ page }) => {
@@ -858,6 +978,23 @@ test('glossário abre em drawer em qualquer página (#61)', async ({ page }) => 
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'Glossário' })).toHaveCount(0)
   await expect(page).toHaveURL(/\/grade$/)
+})
+
+test('drawer do glossário é modal e prende o foco (#122)', async ({ page }) => {
+  await page.goto('/grade')
+  await page.getByRole('button', { name: 'Abrir glossário' }).click()
+  const drawer = page.getByRole('dialog', { name: 'Glossário' })
+  await expect(drawer).toHaveAttribute('aria-modal', 'true')
+  // O fundo sai da árvore de acessibilidade enquanto o drawer está aberto.
+  await expect(page.locator('#root')).toHaveAttribute('aria-hidden', 'true')
+
+  // Tab percorre o drawer e não escapa para o fundo.
+  for (let i = 0; i < 30; i++) await page.keyboard.press('Tab')
+  expect(await drawer.evaluate((el) => el.contains(document.activeElement))).toBe(true)
+
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#root')).not.toHaveAttribute('aria-hidden', 'true')
+  await expect(page.getByRole('button', { name: 'Abrir glossário' })).toBeFocused()
 })
 
 test('sumário "Nesta página" acompanha a rolagem (#47)', async ({ page }) => {

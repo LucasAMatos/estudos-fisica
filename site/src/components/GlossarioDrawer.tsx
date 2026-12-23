@@ -177,14 +177,19 @@ export default function GlossarioDrawer() {
   }
 
   return (
-    <Dialog.Root open={aberto} onOpenChange={(open) => (open ? irParaUrl('1') : fechar())}>
+    <Dialog.Root open={aberto} modal onOpenChange={(open) => (open ? irParaUrl('1') : fechar())}>
       <Dialog.Trigger className="busca-botao" aria-label="Abrir glossário">
         <span aria-hidden="true">Aa</span>
         <span className="busca-botao-texto">Glossário</span>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="busca-overlay" />
-        <Dialog.Popup className="glossario-drawer" aria-label="Glossário" initialFocus={inputRef}>
+        <Dialog.Popup
+          className="glossario-drawer"
+          aria-label="Glossário"
+          aria-modal="true"
+          initialFocus={inputRef}
+        >
           <header className="glossario-drawer-topo">
             <h2>Glossário</h2>
             <Dialog.Close className="glossario-drawer-fechar" aria-label="Fechar glossário">

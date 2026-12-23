@@ -101,7 +101,7 @@ export default function Grade() {
 
       <div className="grade-export">
         <label className="field field-inline">
-          <span>Exportar</span>
+          <span>Ano para exportar</span>
           <select value={anoExport} onChange={(e) => setAnoExport(e.target.value)}>
             <option value="todos">Grade completa</option>
             {anos.map((a) => (

@@ -45,6 +45,37 @@ function GlossarioRedirect() {
   return <Navigate to={id ? `/?glossario=${encodeURIComponent(id)}` : '/?glossario=1'} replace />
 }
 
+// #118: título da aba por rota (WCAG 2.4.2). Rotas com parâmetro caem no prefixo.
+const TITULOS: Record<string, string> = {
+  '/grade': 'Grade curricular',
+  '/fluxograma': 'Fluxograma',
+  '/tabuas': 'Tábuas de cálculo',
+  '/referencias': 'Referências',
+  '/projeto': 'Projeto',
+  '/sugestoes': 'Sugestões',
+  '/admin': 'Moderação',
+  '/conteudo': 'Mapa do site',
+  '/exercicios': 'Exercícios',
+  '/exercicios/listas': 'Listas de exercícios',
+  '/abnt': 'Guia de ABNT',
+  '/contato': 'Fale conosco',
+  '/relatorios': 'Modelos de relatório',
+}
+
+function tituloDaRota(pathname: string): string {
+  const rota = pathname.replace(/\/+$/, '') || '/'
+  const exato = TITULOS[rota]
+  if (exato) return exato
+  if (rota.startsWith('/grade')) return 'Grade curricular'
+  if (rota.startsWith('/fluxograma')) return 'Fluxograma'
+  if (rota.startsWith('/tabuas')) return 'Tábuas de cálculo'
+  if (rota.startsWith('/referencias')) return 'Referências'
+  if (rota.startsWith('/exercicios/lista/')) return 'Lista de exercícios'
+  if (rota.startsWith('/exercicios/')) return 'Exercícios'
+  if (rota.startsWith('/disciplina/')) return 'Disciplina'
+  return 'Página não encontrada'
+}
+
 export default function App() {
   const location = useLocation()
   const mainRef = useRef<HTMLElement>(null)
@@ -60,18 +91,8 @@ export default function App() {
 
   useEffect(() => {
     if (!location.hash) window.scrollTo(0, 0)
-    const titles: Record<string, string> = {
-      '/': '',
-      '/abnt': 'Guia de ABNT',
-      '/contato': 'Fale conosco',
-      '/relatorios': 'Modelos de relatório',
-    }
-    const t = titles[location.pathname] ?? (location.pathname.startsWith('/grade') ? 'Grade curricular' : '')
-    if (t) document.title = `${t} · estudos-física`
-    else if (location.pathname.startsWith('/disciplina')) document.title = 'Disciplina · estudos-física'
-    else if (location.pathname === '/exercicios/listas') document.title = 'Listas de exercícios · estudos-física'
-    else if (location.pathname.startsWith('/exercicios/lista')) document.title = 'Lista de exercícios · estudos-física'
-    else document.title = 'estudos-física'
+    const t = location.pathname === '/' ? '' : tituloDaRota(location.pathname)
+    document.title = t ? `${t} · estudos-física` : 'estudos-física'
   }, [location.pathname])
 
   return (

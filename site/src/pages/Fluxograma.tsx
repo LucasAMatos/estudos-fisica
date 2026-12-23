@@ -11,7 +11,10 @@ export default function Fluxograma() {
   const [selected, setSelected] = useState<string | null>(null)
   const [visao, setVisao] = useState<'semestre' | 'ano'>('semestre')
   const [positions, setPositions] = useState<Record<string, Pos>>({})
+  // #117: a dica de arrastar só faz sentido quando as colunas passam da tela.
+  const [transborda, setTransborda] = useState(false)
   const canvasRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef(new Map<string, HTMLButtonElement>())
 
   useEffect(() => setSelected(null), [selecionado.id])
@@ -115,6 +118,19 @@ export default function Fluxograma() {
     }
   }, [])
 
+  // #117: mede o transbordo horizontal do diagrama (largura da janela, painel e visão mudam).
+  useLayoutEffect(() => {
+    const scroll = scrollRef.current
+    const canvas = canvasRef.current
+    if (!scroll || !canvas) return
+    const medir = () => setTransborda(scroll.scrollWidth > scroll.clientWidth + 1)
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(scroll)
+    ro.observe(canvas)
+    return () => ro.disconnect()
+  }, [visao, selecionado.id, selected])
+
   const size = useMemo(() => {
     const vals = Object.values(positions)
     if (!vals.length) return { w: 0, h: 0 }
@@ -202,10 +218,12 @@ export default function Fluxograma() {
 
       <div className={`fluxo-layout ${selecionada ? '' : 'sem-painel'}`}>
         <div className="fluxo-diagrama">
-          <p className="muted small dica-scroll">
-            Arraste para o lado para ver {visao === 'semestre' ? 'todos os semestres' : 'todos os anos'} →
-          </p>
-          <div className="fluxo-scroll">
+          {transborda && (
+            <p className="muted small dica-scroll">
+              Arraste para o lado para ver {visao === 'semestre' ? 'todos os semestres' : 'todos os anos'} →
+            </p>
+          )}
+          <div className="fluxo-scroll" ref={scrollRef}>
           <div className="fluxo-canvas" ref={canvasRef}>
             <svg className="fluxo-svg" width={size.w} height={size.h} aria-hidden="true">
               {edges.map((e) => (
@@ -242,10 +260,12 @@ export default function Fluxograma() {
           </div>
         </div>
         </div>
-        <p className="muted small fluxo-dica">
-          Selecione uma disciplina no fluxograma para ver a cadeia completa: o que precisa vir antes e o
-          que fica liberado depois.
-        </p>
+        {!selecionada && (
+          <p className="muted small fluxo-dica">
+            Selecione uma disciplina no fluxograma para ver a cadeia completa: o que precisa vir antes e o
+            que fica liberado depois.
+          </p>
+        )}
 
         {selecionada && chain && (
           <aside className="fluxo-panel">

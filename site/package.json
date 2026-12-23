@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
     "prints": "npm run build && playwright test -c playwright.prints.config.ts",
-    "e2e:server": "wrangler d1 migrations apply estudos-fisica-db --local && wrangler dev --port 8787 --var ADMIN_PASSWORD:teste"
+    "e2e:server": "node -e \"require('node:fs').rmSync('.wrangler/e2e', { recursive: true, force: true })\" && wrangler d1 migrations apply estudos-fisica-db --local --persist-to .wrangler/e2e && wrangler dev --port 8787 --var ADMIN_PASSWORD:teste --persist-to .wrangler/e2e"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
